@@ -1,0 +1,75 @@
+# Framework scripts
+
+This directory contains OpenCollab framework launchers and provider diagnostics.
+[OpenCollab-Eval](https://github.com/RISE-X-Lab/OpenCollab-Eval) contains the
+benchmark generation, evaluation, reporting, and remote execution commands.
+
+Use `uv run opencollab` as the standard development entry point.
+`start_opencollab.sh` remains a compatibility launcher for callers that need
+its physical-path handling.
+`check_dashscope.py` performs an explicit provider connectivity check using the
+caller's configuration. It retains the configured thinking mode and reasoning
+effort, with a short output allowance sized to the model's minimum requirement.
+
+`generate_benchmark_assets.py` renders the README charts and results-table SVGs
+from [`docs/benchmark-results.json`](../docs/benchmark-results.json). Run it with
+`python3 scripts/generate_benchmark_assets.py` after updating the published
+summary. The light and dark assets share this source.
+
+`benchmark_tool_loop.py` compares framework tool-processing overhead between two
+explicit source checkouts using mock providers and disposable local workspaces.
+See [the tool-loop measurement guide](../docs/development/tool-loop-progress.md)
+for scenarios and result fields.
+
+`demo_team_issue.sh` copies a tiny failing Python fixture to a disposable
+workspace and runs it through the explicit three-role `analyst`, `coder`, and
+`tester` TUI demo. See [the team-issue example](../examples/team-issue/README.md)
+for the interaction flow. Its dynamically spawned teammates require the explicit host-shell option.
+
+`run_collab_team.py` runs the reusable three-role team in
+`configs/team.collab.yaml` against a workspace. The script passes
+`prebuild_team=True` to seat the full roster before the first model call. The
+same option is available through `OpenCollab.team()`. The interactive CLI lacks
+a prebuild option, and this configuration relies on the prebuilt Coder and
+Tester because its roles hold no `spawn_agent` tool.
+
+```bash
+uv run scripts/run_collab_team.py --workspace ./repo --prompt "fix the failing test" \
+    --allow-unisolated-shell
+```
+
+The handoff payload between roles is a commit sha, so the roles need a shell
+that can run `git`. Outside a sandboxed environment that requires
+`--allow-unisolated-shell`, which lets the roles execute commands on the host:
+pass it only for a workspace you trust.
+
+Experiment cards, their templates, and `analyst_cards.py` are maintained in
+[OpenCollab-Eval's framework experiments](https://github.com/RISE-X-Lab/OpenCollab-Eval/tree/main/experiment/framework). Historical batches keep their
+original OpenCollab commit and card paths; use that pinned checkout to reproduce
+them. The framework's built-in team and `team.collab.yaml` remain here.
+
+## Repository maintenance commands
+
+`scripts/check_doc_translations.py BASE HEAD` checks the PR's net changes from
+its Git merge base. A changed English document with an existing Chinese version
+requires that translation to change in the same PR. It discovers `NAME.md` and
+`NAME.zh-CN.md` pairs and includes the Duo guide's separate translation directory.
+Documents without a Chinese version and Chinese-only corrections pass.
+
+`scripts/check_added_files.py BASE HEAD` measures changed regular files. It
+rejects additions or growth past 512,000 bytes and reports an advisory warning
+when a Python module crosses 800 lines. CI uses an empty-tree base with
+`--require-files` for the complete-tree check on `main`.
+`scripts/check_interface_width.py` is a local diagnostic for public top-level
+names. Its current command returns a nonzero result for modules above its
+configured width limit. It is separate from the Hygiene workflow.
+
+`scripts/check_conventional_title.py` checks Conventional Commit syntax and
+rejects Chinese prose in a supplied title or a non-merge commit subject. English
+wording, commit bodies, and PR descriptions remain author/reviewer responsibilities. `scripts/check_secret_history.py` implements the existing
+trusted-baseline history scan used by the Security workflow. Contribution and
+baseline-update procedures are in [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+`scripts/generate_brand_assets.py` regenerates tracked brand SVG sources using
+its declared standalone fonttools environment. Generated assets and font
+provenance are documented in [assets/README.md](../assets/README.md).

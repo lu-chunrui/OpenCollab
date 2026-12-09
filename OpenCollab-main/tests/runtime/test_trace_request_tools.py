@@ -1,0 +1,132 @@
+"""Persist the tools and tool_choice offered for each request before provider adaptation.
+
+Steering can narrow this list after the team's initial tool assignment.
+"""
+
+from __future__ import annotations
+
+import json
+
+from opencollab.adapters.trace import Tracer
+from opencollab.application.steering import READS_NUDGE_HARD
+from opencollab.domain.session import SessionState, TurnEnforcementState
+from tests.support.session_run_loop_test_support import (
+    FakeAgent,
+    FakeLLM,
+    FakeTracer,
+    _agent_with_tool_schemas,
+    build_runner,
+    llm_response,
+    run,
+)
+
+
+def _llm_payloads(tracer: FakeTracer) -> list[dict]:
+    return [step["payload"] for step in tracer.steps if step["step_type"] == "llm_call"]
+
+def test_llm_call_records_the_sent_tool_names_sorted():
+    tracer = FakeTracer()
+    runner = build_runner(
+        tracer=tracer,
+        llm=FakeLLM([llm_response(content="done")]),
+        agent=_agent_with_tool_schemas("grep", "file_read", "message_agent"),
+    )
+
+    run(runner.run_loop())
+
+    payloads = _llm_payloads(tracer)
+    assert len(payloads) == 1
+    assert payloads[0]["request_tool_names"] == ["file_read", "grep", "message_agent"]
+    assert payloads[0]["request_tool_choice"] is None
+
+def test_llm_call_records_the_hard_write_gate_dropping_message_agent():
+    tracer = FakeTracer()
+    state = SessionState(
+        messages=[{"role": "tool", "content": "prev"}],
+        used_tokens=1_000,
+        step_count=1,
+        turn=TurnEnforcementState(reads_since_last_edit=READS_NUDGE_HARD),
+    )
+    runner = build_runner(
+        state=state,
+        tracer=tracer,
+        # A text response to a required tool call triggers one nudge and a second call.
+        llm=FakeLLM([llm_response(content="done"), llm_response(content="done")]),
+        agent=_agent_with_tool_schemas("file_read", "apply_patch", "message_agent"),
+        max_budget_tokens=100_000,
+        max_steps=40,
+    )
+
+    run(runner.run_loop())
+
+    payloads = _llm_payloads(tracer)
+    assert payloads[0]["request_tool_names"] == ["apply_patch"]
+    assert "message_agent" not in payloads[0]["request_tool_names"]
+    assert payloads[0]["request_tool_choice"] == "required"
+
+def test_llm_call_records_a_named_function_tool_choice_verbatim():
+    tracer = FakeTracer()
+    state = SessionState(
+        messages=[{"role": "tool", "content": "prev"}],
+        used_tokens=1_000,
+        step_count=1,
+        turn=TurnEnforcementState(reads_since_last_edit=READS_NUDGE_HARD),
+    )
+    runner = build_runner(
+        state=state,
+        tracer=tracer,
+        llm=FakeLLM([llm_response(content="done"), llm_response(content="done")]),
+        agent=_agent_with_tool_schemas("structured_output", "file_read", "grep"),
+        max_budget_tokens=100_000,
+        max_steps=40,
+    )
+
+    run(runner.run_loop())
+
+    payloads = _llm_payloads(tracer)
+    assert payloads[0]["request_tool_names"] == ["structured_output"]
+    assert payloads[0]["request_tool_choice"] == {
+        "type": "function",
+        "function": {"name": "structured_output"},
+    }
+
+def test_llm_call_records_an_empty_list_when_no_tools_are_sent():
+    tracer = FakeTracer()
+    runner = build_runner(
+        tracer=tracer,
+        llm=FakeLLM([llm_response(content="done")]),
+        agent=FakeAgent(),
+    )
+
+    run(runner.run_loop())
+
+    assert _llm_payloads(tracer)[0]["request_tool_names"] == []
+
+def test_the_record_carries_names_only_not_the_schemas(tmp_path):
+    tracer = Tracer(run_id="request-tools", output_dir=str(tmp_path))
+    path = tracer.path
+    try:
+        runner = build_runner(
+            tracer=tracer,
+            llm=FakeLLM([llm_response(content="done")]),
+            agent=_agent_with_tool_schemas("grep", "file_read"),
+        )
+        assert run(runner.run_loop()) == "done"
+        tracer.flush()
+    finally:
+        tracer.close()
+
+    with open(path, encoding="utf-8") as handle:
+        records = [json.loads(line) for line in handle if line.strip()]
+    payloads = [r["payload"] for r in records if r["type"] == "llm_call"]
+    assert len(payloads) == 1
+    names = payloads[0]["request_tool_names"]
+    assert names == ["file_read", "grep"]
+    assert all(isinstance(name, str) for name in names)
+    assert "parameters" not in json.dumps(payloads[0])
+
+def test_tool_observation_identifies_the_application_stage():
+    tracer = FakeTracer()
+    runner = build_runner(tracer=tracer, llm=FakeLLM([llm_response(content="done")]))
+    run(runner.run_loop())
+    assert _llm_payloads(tracer)[0]["request_observation_stage"] == "application"

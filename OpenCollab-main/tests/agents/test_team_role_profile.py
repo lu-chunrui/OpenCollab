@@ -1,0 +1,219 @@
+"""Team role profiles provide prompts, output caps, history shaping, and safety wrappers."""
+
+from __future__ import annotations
+
+import asyncio
+
+import pytest
+
+from opencollab.adapters.tools.single2 import SINGLE2_BASH_OUTPUT_CHARS
+from opencollab.application.event_bus import EventBus
+from opencollab.bootstrap.context_builder import ContextBuilder, SpawnConfig
+from opencollab.bootstrap.single2_prompt import SINGLE2_SYSTEM_PROMPT
+from opencollab.bootstrap.team_config import RoleConfig, TeamConfig, load_team_config
+from opencollab.domain.team import Topology
+from opencollab.teams import declared_role_profiles
+
+#: Single2's six tools in the order it was evaluated with, plus the three a
+#: team seat needs to take part at all. The order is the file's, and it is not
+#: alphabetical on purpose — a tool list reaches the model in this order.
+SEAT_TOOLS = [
+    "bash", "file_read", "file_write", "apply_patch", "git_diff", "grep",
+    "message_agent", "team_status", "submit",
+]
+
+
+#: The tools only store the scheduler they are bound to; nothing here calls it.
+SCHED = object()
+
+
+def _cfg():
+    return SpawnConfig(
+        model="default-model",
+        provider="openai",
+        api_key="k",
+        base_url=None,
+        llm_timeout=600.0,
+        tracer=None,
+        event_bus=EventBus(None),
+        permission_policy=None,
+    )
+
+
+def _team(profile: str | None, *, tool_limits: dict | None = None) -> TeamConfig:
+    return TeamConfig(
+        roles={
+            "adopter": RoleConfig(
+                prompt="Adopter card.", model=None, tools=list(SEAT_TOOLS),
+                profile=profile,
+            ),
+            "coder_a": RoleConfig(
+                prompt="Coder A card.", model=None, tools=list(SEAT_TOOLS),
+                profile=profile,
+            ),
+        },
+        entry="adopter",
+        topology=Topology(edges={"adopter": frozenset({"coder_a"}),
+                                "coder_a": frozenset({"adopter"})}),
+        tool_limits=tool_limits or {},
+    )
+
+
+def _builder(profile: str | None, **kwargs) -> ContextBuilder:
+    return ContextBuilder(_team(profile, **kwargs), _cfg())
+
+
+# --- The prompt ----------------------------------------------------------------
+
+
+def test_the_profile_leads_and_the_card_follows() -> None:
+    """The seat is that profile's agent first and this team's role second."""
+    prompt = _builder("single2").build_plan("adopter").system_prompt()
+    assert prompt.startswith(SINGLE2_SYSTEM_PROMPT)
+    card_at = prompt.index("Adopter card.")
+    assert card_at > len(SINGLE2_SYSTEM_PROMPT)
+    assert prompt.index("## Your team") > card_at
+
+
+def test_the_profile_prompt_is_carried_byte_for_byte() -> None:
+    sources = _builder("single2").build_plan("adopter").sources
+    profile_source = next(s for s in sources if s.name == "profile")
+    assert profile_source.content == SINGLE2_SYSTEM_PROMPT
+
+
+def test_a_role_without_a_profile_is_unchanged() -> None:
+    """The regression that matters: every existing team file still reads the same."""
+    plan = _builder(None).build_plan("adopter")
+    assert [s.name for s in plan.sources] == ["identity", "team"]
+    assert plan.system_prompt().startswith("Adopter card.")
+
+
+# --- The tools -----------------------------------------------------------------
+
+
+def test_the_seat_gets_the_profiles_output_caps() -> None:
+    agent = _builder("single2").build_agent("adopter", scheduler=SCHED)
+    bash = next(tool for tool in agent.tools if tool.name == "bash")
+    assert bash.max_output_chars == SINGLE2_BASH_OUTPUT_CHARS
+
+    plain = _builder(None).build_agent("adopter", scheduler=SCHED)
+    plain_bash = next(tool for tool in plain.tools if tool.name == "bash")
+    assert plain_bash.max_output_chars != SINGLE2_BASH_OUTPUT_CHARS
+
+
+def test_a_team_file_may_still_state_its_own_cap() -> None:
+    """An explicit limit beats the profile default, as it does on the SDK path."""
+    builder = _builder("single2", tool_limits={"bash": {"max_output_chars": 4_242}})
+    bash = next(t for t in builder.build_agent("adopter", scheduler=SCHED).tools if t.name == "bash")
+    assert bash.max_output_chars == 4_242
+
+
+def test_the_declared_tool_order_survives() -> None:
+    """The order a seat's tools reach the model is the file's, profile or not."""
+    agent = _builder("single2").build_agent("adopter", scheduler=SCHED)
+    assert [tool.name for tool in agent.tools] == SEAT_TOOLS
+
+
+# --- The other half: shaper and safety -----------------------------------------
+
+
+def test_both_seats_carry_the_profile_into_their_session(monkeypatch, tmp_path) -> None:
+    from opencollab.application.scheduler import LaunchSpec
+    from opencollab.bootstrap import session_factory
+
+    def _launch() -> LaunchSpec:
+        return LaunchSpec(session_file=None, auto_save_path=None)
+
+    seen: dict[str, object] = {}
+
+    def capture(**kwargs):
+        seen[kwargs["agent"].name] = kwargs.get("agent_profile")
+        return object()
+
+    monkeypatch.setattr(session_factory, "build_session", capture)
+    factory = session_factory.DefaultSessionFactory(
+        _cfg(), team_cfg=_team("single2"), lead_workspace=str(tmp_path),
+    )
+    try:
+        factory.create_lead_session(scheduler=SCHED, launch=_launch(), budget=1_000)
+        assert seen["adopter"] is not None
+        assert seen["adopter"].name == "single2"
+    finally:
+        asyncio.run(factory.lead_environment.cleanup())
+
+
+# --- Declaration and validation ------------------------------------------------
+
+
+def test_an_unknown_profile_is_refused_at_load(tmp_path) -> None:
+    """Fail at startup, not by seating an agent nobody asked for."""
+    path = tmp_path / "team.yaml"
+    path.write_text(
+        "entry: solo\nroles:\n  solo:\n    prompt: hi\n    profile: single3\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(Exception, match="single2"):
+        load_team_config(path=str(path))
+
+
+def test_a_team_file_reports_the_profile_each_seat_declares(tmp_path) -> None:
+    """The profile identifies the base agent independently of the appended role card."""
+    path = tmp_path / "team.yaml"
+    path.write_text(
+        "entry: adopter\n"
+        "roles:\n"
+        "  adopter:\n    prompt: a\n    profile: single2\n"
+        "  coder_a:\n    prompt: b\n",
+        encoding="utf-8",
+    )
+    assert declared_role_profiles(str(path)) == {
+        "adopter": "single2", "coder_a": None,
+    }
+
+
+# --- The whole wiring, on the file a batch actually launches -------------------
+
+
+def test_a_declared_team_seats_single2_through_the_scheduler(tmp_path, monkeypatch) -> None:
+    """The configuration must reach the scheduler with the selected profile.
+
+    The self-contained fixture preserves the former experiment's role and tool
+    declarations without making framework regressions depend on research assets.
+    """
+    from pathlib import Path
+
+    from opencollab.bootstrap import build_runtime_context, build_scheduler
+
+    workspace = tmp_path / "ws"
+    workspace.mkdir()
+    (workspace / "README.md").write_text("hi", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    team_file = Path(__file__).resolve().parents[1] / "fixtures" / "teams" / "team.s2dual-plain.yaml"
+    ctx = build_runtime_context(
+        str(workspace),
+        {
+            "model": "gpt-4o", "provider": "openai",
+            "api_key": "test-key",  # pragma: allowlist secret
+            "base_url": None, "budget": 100_000,
+        },
+        trace=False,
+    )
+    scheduler = build_scheduler(
+        ctx,
+        use_worktrees=False,
+        interactive=False,
+        auto_save=False,
+        team_config_path=str(team_file),
+    )
+    try:
+        lead = scheduler.lead_session
+
+        assert lead.agent.name == "adopter"
+        assert lead.agent.system_prompt.startswith(SINGLE2_SYSTEM_PROMPT)
+        assert "## You are on a team" in lead.agent.system_prompt
+        assert [tool.name for tool in lead.agent.tools] == list(SEAT_TOOLS)
+        bash = next(tool for tool in lead.agent.tools if tool.name == "bash")
+        assert bash.max_output_chars == SINGLE2_BASH_OUTPUT_CHARS
+    finally:
+        asyncio.run(scheduler.cleanup())

@@ -1,0 +1,123 @@
+"""Persist budget refusals and escapes while preserving their execution behavior."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from opencollab.adapters.trace import Tracer
+from opencollab.application.workflow import (
+    UNBOUNDED_SESSION_BUDGET,
+    WorkflowBudgetExceeded,
+    WorkflowContext,
+)
+from tests.support.workflow_context_test_support import FakeFactory, FakeSession
+
+
+def _payloads(path: str, step_type: str) -> list[dict]:
+    with open(path, encoding="utf-8") as handle:
+        records = [json.loads(line) for line in handle if line.strip()]
+    return [record["payload"] for record in records if record["type"] == step_type]
+
+@pytest.mark.asyncio
+async def test_a_refused_call_records_who_was_refused_and_by_how_much(tmp_path):
+    tracer = Tracer(run_id="budget-refusal", output_dir=str(tmp_path))
+    # Spend 150 tokens against a 100-token pool before the next call.
+    factory = FakeFactory([FakeSession(reply="a", tokens=150)])
+    ctx = WorkflowContext(factory, tracer=tracer, budget_total=100)
+    try:
+        assert await ctx.agent("first", label="scout") == "a"
+        assert ctx.budget.spent() == 150
+        assert ctx.budget.remaining() == -50
+
+        with pytest.raises(WorkflowBudgetExceeded):
+            await ctx.agent("second", label="coder", budget=40)
+        tracer.flush()
+    finally:
+        tracer.close()
+
+    assert len(factory.builds) == 1
+
+    payloads = _payloads(tracer.path, "budget_refusal")
+    assert len(payloads) == 1
+    assert payloads[0] == {
+        "seq": 1,
+        "agent_id": None,
+        "label": "coder",
+        "requested_cap": 40,
+        "remaining": -50,
+        "spent": 150,
+        "total": 100,
+        "would_exceed_by": 90,
+    }
+    assert _payloads(tracer.path, "budget_escape") == []
+
+@pytest.mark.asyncio
+async def test_an_over_budget_escape_records_the_call_it_waved_through(tmp_path):
+    tracer = Tracer(run_id="budget-escape", output_dir=str(tmp_path))
+    factory = FakeFactory(
+        [FakeSession(reply="a", tokens=150), FakeSession(reply="forced write", tokens=0)]
+    )
+    ctx = WorkflowContext(factory, tracer=tracer, budget_total=100)
+    try:
+        assert await ctx.agent("first", label="scout") == "a"
+        result = await ctx.agent(
+            "final write", label="closer", budget=25, over_budget_ok=True
+        )
+        tracer.flush()
+    finally:
+        tracer.close()
+
+    assert result == "forced write"
+    assert len(factory.builds) == 2
+    assert factory.builds[1]["budget"] == 25
+
+    payloads = _payloads(tracer.path, "budget_escape")
+    assert len(payloads) == 1
+    assert payloads[0] == {
+        "seq": 1,
+        "agent_id": None,
+        "label": "closer",
+        "requested_cap": 25,
+        "remaining": -50,
+        "spent": 150,
+        "total": 100,
+        "would_exceed_by": 75,
+        "over_budget_ok": True,
+    }
+    assert _payloads(tracer.path, "budget_refusal") == []
+
+@pytest.mark.asyncio
+async def test_an_uncapped_escape_records_a_null_overshoot_not_an_invented_number(
+    tmp_path,
+):
+    """An uncapped escape has no requested amount from which to calculate overshoot."""
+    tracer = Tracer(run_id="budget-escape-uncapped", output_dir=str(tmp_path))
+    factory = FakeFactory(
+        [FakeSession(reply="a", tokens=150), FakeSession(reply="forced write", tokens=0)]
+    )
+    ctx = WorkflowContext(factory, tracer=tracer, budget_total=100)
+    try:
+        assert await ctx.agent("first", label="scout") == "a"
+        result = await ctx.agent("final write", over_budget_ok=True)
+        tracer.flush()
+    finally:
+        tracer.close()
+
+    assert result == "forced write"
+    assert factory.builds[1]["budget"] == UNBOUNDED_SESSION_BUDGET
+
+    payloads = _payloads(tracer.path, "budget_escape")
+    assert len(payloads) == 1
+    assert payloads[0] == {
+        "seq": 1,
+        "agent_id": None,
+        "label": None,
+        "requested_cap": None,
+        "remaining": -50,
+        "spent": 150,
+        "total": 100,
+        "would_exceed_by": None,
+        "over_budget_ok": True,
+    }

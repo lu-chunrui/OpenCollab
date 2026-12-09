@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Report each Python module's public top-level names to assess proposed splits."""
+from __future__ import annotations
+
+import ast
+import sys
+from pathlib import Path
+
+# Keep the ceiling close to the widest public module as interfaces narrow.
+MAX_WIDTH = 20
+EXEMPT = {"__init__.py", "ports.py"}
+
+def width(path: Path) -> int:
+    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    names = 0
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            names += not node.name.startswith("_")
+        elif isinstance(node, ast.Assign):
+            names += sum(
+                isinstance(t, ast.Name) and not t.id.startswith("_")
+                for t in node.targets
+            )
+    return names
+
+def main(root: str = "opencollab") -> int:
+    failed = False
+    for path in sorted(Path(root).rglob("*.py")):
+        if path.name in EXEMPT or "__pycache__" in path.parts:
+            continue
+        n = width(path)
+        if n > MAX_WIDTH:
+            print(f"::warning file={path}::public surface is {n} names, limit is {MAX_WIDTH}")
+            failed = True
+    return 1 if failed else 0
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:]))
