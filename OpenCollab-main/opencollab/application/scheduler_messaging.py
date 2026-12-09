@@ -94,6 +94,8 @@ class MessagingMixin:
             return refuse(
                 "scheduler_shutting_down", "Error: scheduler is shutting down."
             )
+        if self.verified_team_delivery is not None:
+            return refuse("team_already_delivered", "Error: the team has already delivered a verified result.")
         if self._sessions.get(from_aid) is None or self.table.get(from_aid) is None:
             return refuse(
                 "unknown_sender", f"Error: no sending agent with aid {from_aid}."
@@ -136,6 +138,16 @@ class MessagingMixin:
                     f"{MAX_TEAMMATE_MESSAGE_BYTES}-byte limit.",
                     **observed,
                 )
+            if self._team_message_handler is not None:
+                decision = await self._team_message_handler(from_role, to_role, summary, content)
+                if decision is not None:
+                    if decision.delivery is not None:
+                        self.verified_team_delivery = decision.delivery
+                    self._trace_message_decision(
+                        "message_handled", from_aid=from_aid, to_aid=to_aid,
+                        summary=summary, content=content, **observed,
+                    )
+                    return decision.reply
             inbox = self._message_inbox.get(to_aid, [])
             # Accepted and refused sends describe the same queue state before appending.
             observed["inbox_messages"] = len(inbox)

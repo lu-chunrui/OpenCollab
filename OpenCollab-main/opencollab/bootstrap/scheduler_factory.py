@@ -18,6 +18,7 @@ from opencollab.adapters.worktree_pool import WorktreePool
 from opencollab.application.event_bus import EventBus
 from opencollab.application.hooks import HookEventSubscriber
 from opencollab.application.scheduler import LaunchSpec, Scheduler
+from opencollab.application.scheduler_types import TeamMessageHandler
 from opencollab.bootstrap.config import (
     DEFAULT_TEMPERATURE,
     DEFAULT_THINKING,
@@ -93,6 +94,8 @@ def build_scheduler(
     resolved_team_config: TeamConfig | None = None,
     save_dir: str | os.PathLike[str] | None = None,
     prebuild_team: bool = False,
+    seat_budget: str = "shared",
+    team_message_handler: TeamMessageHandler | None = None,
     allow_unisolated_shell: bool | None = None,
     allow_unisolated_child_shell: bool = False,
     max_steps: int | None = SESSION_MAX_STEPS,
@@ -264,6 +267,8 @@ def build_scheduler(
             role_budgets=team_cfg.role_budgets,
             entry_role=team_cfg.entry,
             prebuild_team=prebuild_team,
+            seat_budget=seat_budget,
+            team_message_handler=team_message_handler,
             serialize_turns=serialize_turns,
             delivery_tree_probe=delivery_tree_probe,
             candidate_diff_writer=write_candidate_diff,

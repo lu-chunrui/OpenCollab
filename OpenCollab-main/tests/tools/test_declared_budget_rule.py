@@ -1,4 +1,4 @@
-"""Declared rosters share a token pool with equal per-agent ceilings.
+"""Declared rosters support shared budgets and explicit equal ceilings.
 
 Idle seats reserve no tokens, and cap refusals remain distinct from pool exhaustion.
 """
@@ -75,7 +75,7 @@ class RecordingTracer:
     def payloads(self, step_type: str) -> list[dict[str, Any]]:
         return [payload for name, payload in self.steps if name == step_type]
 
-def _scheduler(*, prebuild_team: bool, tracer: RecordingTracer | None = None):
+def _scheduler(*, prebuild_team: bool, tracer: RecordingTracer | None = None, seat_budget: str | None = "equal"):
     factory = RecordingFactory()
     scheduler = Scheduler(
         session_factory=factory,
@@ -85,6 +85,7 @@ def _scheduler(*, prebuild_team: bool, tracer: RecordingTracer | None = None):
         max_budget_tokens=TOTAL,
         roles=ROLES,
         prebuild_team=prebuild_team,
+        **({"seat_budget": seat_budget} if seat_budget is not None else {}),
     )
     lead = factory.create_lead_session(
         scheduler=scheduler, launch=None, budget=scheduler._entry_start_budget()
@@ -104,6 +105,39 @@ def test_the_cap_is_the_share_constant_times_an_equal_split():
     assert CAP == TOTAL // len(ROLES)
     assert CAP * len(ROLES) == TOTAL
     assert per_agent_cap(1_000_000, 3) == 333_333
+
+def test_shared_default_uses_the_latest_remaining_balance_when_turns_change():
+    async def scenario():
+        tracer = RecordingTracer()
+        scheduler, factory = _scheduler(prebuild_team=True, tracer=tracer, seat_budget=None)
+        assert scheduler.turns_serialized
+        assert await scheduler.ensure_team_prebuilt() == (1, 2)
+        assert factory.lead_budget == TOTAL
+        assert factory.spawn_budgets == [TOTAL, TOTAL]
+        assert scheduler.allocated_tokens == 0
+        assert tracer.payloads("assigned.topology_nodes")[0]["seat_budget"] == "shared"
+
+        queued = asyncio.Event()
+
+        async def next_turn():
+            assert scheduler._reserve_message_budget(1)
+            assert scheduler._sessions[1].max_budget_tokens == TOTAL
+            queued.set()
+            async with scheduler._turn_gate(1):
+                assert scheduler._sessions[1].max_budget_tokens == 150_000
+                _spend(scheduler, 1, 150_000)
+
+        async with scheduler._turn_gate(0):
+            task = asyncio.create_task(next_turn())
+            await queued.wait()
+            _spend(scheduler, 0, 450_000)
+        await task
+        assert scheduler.budget_exhausted
+        async with scheduler._turn_gate(2):
+            assert scheduler._sessions[2].max_budget_tokens == 0
+
+    run(scenario())
+
 
 def test_every_seat_gets_the_same_cap_agent_zero_included():
     """Agent 0's allowance is the rule's, not a privilege of being the root."""

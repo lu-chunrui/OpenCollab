@@ -115,6 +115,20 @@ def test_the_analyst_is_told_that_a_commit_reaches_the_answer_only_via_checkout(
     assert "git checkout <sha>" in card
     assert "delivers nothing" in card
 
+def test_the_team_uses_same_commit_evidence_to_end_the_run(team) -> None:
+    analyst, coder, tester = (" ".join(team.roles[role].prompt.split()) for role in ROLES)
+
+    assert all("`CANDIDATE <sha>`" in card for card in (analyst, coder, tester))
+    assert "both the Analyst and the Tester" in coder
+    assert "confirm it with `git rev-parse HEAD` before testing" in tester
+    assert "`PASS <sha>` only when the required checks ran and passed" in tester
+    assert "`BLOCKED <sha>` when required verification cannot run" in tester
+    assert "Ignore a PASS for an older commit." in analyst
+    assert "`git rev-parse HEAD` equals the verified SHA" in analyst
+    assert "Then immediately call `submit`" in analyst
+    assert "Do not rerun passed checks" in analyst
+
+
 # prebuild_team=True must seat the teammates that the cards describe as already running.
 
 def _runner_module():

@@ -343,6 +343,8 @@ class LifecycleMixin:
         await turn.acquire()
         token = self._serialized_turn.set(turn)
         try:
+            if aid >= 0 and self._uses_shared_seat_budget():
+                self._reserve_turn_lease(aid)
             yield
         finally:
             turn.release()
@@ -419,6 +421,10 @@ class LifecycleMixin:
             try:
                 async with self._turn_gate(aid):
                     self._turn_waiters.discard(aid)
+                    if self.verified_team_delivery is not None:
+                        self._release_leases(aid)
+                        scb.state.cancel("verified team delivery")
+                        return
                     if aid == 0 and self._lead_start_pending:
                         self._lead_start_pending = False
                         pending = scb.state.pending_external_user_turn

@@ -39,6 +39,7 @@ from opencollab.application.scheduler_types import LaunchSpec as LaunchSpec
 from opencollab.application.scheduler_types import QueuedTeammateMessage as QueuedTeammateMessage
 from opencollab.application.scheduler_types import SchedulerStalledError as SchedulerStalledError
 from opencollab.application.scheduler_types import SchedulerTurnError as SchedulerTurnError
+from opencollab.application.scheduler_types import TeamMessageHandler
 from opencollab.domain.identity import role_collision_key, validate_role_identity
 from opencollab.domain.scheduler import SessionTable
 from opencollab.domain.team import Topology
@@ -80,9 +81,11 @@ class Scheduler(
         serialize_turns: bool = False,
         delivery_tree_probe: WorkingTreeProbe | None = None,
         role_budgets: Mapping[str, int] | None = None,
+        seat_budget: str = "shared",
         entry_role: str | None = None,
         candidate_diff_writer: Callable[[int, str, str], Awaitable[str]] | None = None,
         cleanup_timeout: float = DEFAULT_SCHEDULER_CLEANUP_TIMEOUT,
+        team_message_handler: TeamMessageHandler | None = None,
     ):
         self.preserve_entry_changes = False
         self._cleanup_timeout = self._validate_cleanup_timeout(cleanup_timeout)
@@ -101,16 +104,24 @@ class Scheduler(
         # assigned topology is recorded. Left off, nothing below fires and the
         # scheduler behaves exactly as it did.
         self._prebuild_team = bool(prebuild_team)
+        if seat_budget not in ("shared", "equal"):
+            raise ValueError("seat_budget must be 'shared' or 'equal'")
+        self._seat_budget = seat_budget
+        self._role_budgets: dict[str, int] = dict(role_budgets or {})
         self._team_prebuilt = False
-        # One turn at a time across the whole team. Off by default, which is the
-        # concurrent behaviour above. On, ``_turn_gate`` holds a single lock
-        # while a driver executes its model/tool work. A synchronous review
+        # Shared prebuilt budgets use one turn at a time. The same scheduling
+        # is available explicitly for other teams. ``_turn_gate`` holds the
+        # lock while a driver executes its model/tool work. A synchronous review
         # yields that driver's execution right while waiting for its children,
         # then reacquires before the parent continues. A teammate woken by a
         # message waits for the lock. What the agents may say
         # to each other is untouched: the topology keeps every declared edge and
         # ``message_agent`` stays voluntary — only the timing changes.
-        self._serialize_turns = bool(serialize_turns)
+        self._serialize_turns = bool(serialize_turns or self._uses_shared_seat_budget())
+        if team_message_handler is not None and not (self._prebuild_team and self._serialize_turns):
+            raise ValueError("team_message_handler requires a prebuilt team with serialized turns")
+        self._team_message_handler = team_message_handler
+        self.verified_team_delivery: str | None = None
         self._delivery_tree_probe = delivery_tree_probe
         self._delivery_tree_snapshots: list[dict[str, Any]] = []
         self._delivery_tree_shas: dict[str, int] = {}
@@ -138,10 +149,6 @@ class Scheduler(
             role_keys.add(collision_key)
             normalized_roles.append(role)
         self._roles = tuple(normalized_roles)
-        # Independent per-role allowances from the team file, or ``{}`` for the
-        # shared-pool rule. Each agent is held to its own role's allowance and
-        # to nothing else; see ``_agent_cap``.
-        self._role_budgets: dict[str, int] = dict(role_budgets or {})
         self._entry_role = entry_role
         if self._role_budgets:
             if not self._prebuild_team:

@@ -124,7 +124,7 @@ Allocation depends on how the run is constructed:
 
 | Mode | Allocation rule |
 | --- | --- |
-| Prebuilt declared team, shared pool | Each seat has a cumulative cap `min(total, int(c * total / N))`, currently `c = 1`. Seating reserves nothing; turn grants are bounded by both remaining pool and remaining seat allowance. |
+| Prebuilt declared team, shared pool | Seats take turns against one pool. Each turn refreshes its allowance from the remaining team budget when it acquires the turn lock. The SDK option `seat_budget="equal"` applies a cumulative cap of total divided by seat count. |
 | Dynamic roster | Child creation synchronously reserves at most `min(total, max(10_000, total // 4))`, bounded by the unallocated remainder. Agent 0's running turn can lease the remaining pool; it has no declared-roster equal-share cap. |
 | Team with declared role budgets | Each role has its own allowance. All roles must have one; a separate SDK pool is rejected. |
 | Workflow | Agent calls reserve from the workflow pool before execution and release unused reservations after cleanup. Explicit and environment-controlled limits are separate modes. |

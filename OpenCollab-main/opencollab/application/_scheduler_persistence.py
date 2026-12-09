@@ -136,14 +136,20 @@ class SchedulerPersistenceMixin:
         """N — how many roles the team config declares, agent 0's role included."""
         return max(1, len(self._roles))
 
+    def _uses_shared_seat_budget(self) -> bool:
+        return self._prebuild_team and self._seat_budget == "shared" and not self._role_budgets
+
     def _per_agent_cap(self) -> int | None:
         """Return the declared roster's cumulative seat cap, else None.
 
-        Prebuilt rosters use ``c * total / N``; dynamic rosters have no fixed N
-        and reserve ``dynamic_roster_share`` at creation instead.
+        Shared mode gives each seat access to the remaining pool. Equal mode
+        caps each seat at total divided by the roster size. Dynamic rosters
+        reserve ``dynamic_roster_share`` at creation.
         """
         if not self._prebuild_team:
             return None
+        if self._uses_shared_seat_budget():
+            return self._max_budget_tokens
         return per_agent_cap(self._max_budget_tokens, self._declared_team_size())
 
     def _entry_agent_takes_the_pool(self, aid: int) -> bool:

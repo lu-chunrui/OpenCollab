@@ -130,6 +130,10 @@ class MessageAgentTool(Tool):
         )
         if ack.startswith("Error"):
             return ack
+        delivery = getattr(self._scheduler, "verified_team_delivery", None)
+        if delivery is not None and runtime.observations is not None:
+            runtime.observations.record_submission(delivery)
+            return ack
         serialized = bool(getattr(self._scheduler, "turns_serialized", False))
         note = _SERIALIZED_DELIVERY_NOTE if serialized else _DELIVERY_NOTE
         return f"{ack} {note}"

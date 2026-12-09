@@ -290,7 +290,9 @@ own token allowance. Each agent is held to its allowance, and the team's total
 is their sum. Note: once any role has an allowance, every role must have one
 (partial budgets are not supported). Select `prebuild_team=True` and let the
 team file supply the budget. Teams with this setting reject a separate SDK
-`budget=`. A team with omitted allowances shares the run's token pool.
+`budget=`. A prebuilt team with omitted allowances takes turns using the
+run's remaining token pool. Use `seat_budget="equal"` in the SDK to compare
+with the cumulative per-seat cap of total budget divided by seat count.
 
 `context:` names the context policy. The default policy applies a per-tool-result
 allowance and pressure-triggered history compaction. `no_history_compaction`

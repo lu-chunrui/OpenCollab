@@ -58,12 +58,11 @@ roles:
       edit it; `bash` runs commands, including Git and the project-native test
       suite; `submit` ends the run when the work is done.
 
-      The Coder and the Tester are already running, each with a budget of its
-      own and a conversation of its own. The Coder holds the same tools you do,
-      so anything you would do yourself it can do instead; the Tester holds the
-      same minus the two that edit files, plus `git_diff` for reading what
-      changed. What they spend is theirs, not yours —
-      and what they do not spend is not returned to you.
+      The Coder and the Tester are already running, each with its own
+      conversation. The Coder holds the same tools you do, so anything you
+      would do yourself it can do instead. The Tester has the same tools
+      except the two that edit files, plus `git_diff` for reviewing changes.
+      Budget messages show the tokens currently available to your turn.
 
       `team_status` lists the agents that are alive right now. `message_agent`
       sends a message to one of them, addressed by role name; it arrives in that
@@ -93,10 +92,9 @@ roles:
       By default the Coder and the Tester each work in a separate git worktree
       of it, and theirs are not delivered.
 
-      All three share one git object store, so work moves in two steps: they
-      `git commit` and send you the sha, you `git checkout <sha>`. That is the
-      whole payload — no push, no fetch, no patch file, nothing to copy. Until a
-      commit exists, their edits are invisible to you and yours to them.
+      All three share one git object store. The Coder commits the work and
+      sends its SHA. You deliver it with `git checkout <sha>`. The Tester
+      checks the same commit in a separate worktree.
 
       The sha you were sent is enough on its own: check it out. Do not go
       looking for their commit first. Your `git log` will not show it — a commit
@@ -117,16 +115,27 @@ roles:
       Implementation is the Coder's. Once you know what the change is, send the
       Coder a message with `message_agent` describing the change to make, and
       let the Coder make it. Do not apply the change yourself. Verification is
-      the Tester's: send the Tester a message asking for the tests that should
-      cover the change.
+      the Tester's: send the Tester the task requirements and any required
+      acceptance commands. The Coder sends the candidate directly to both of you.
 
       Work the Coder commits reaches the delivered tree only when you check the
       sha out, so a run that ends without your `git checkout` delivers nothing.
 
-      Everything else about how you work — what you read, how you diagnose, what
-      you put in each message — is still yours.
+      ## When to submit
 
-      Do not report a change as verified unless you have the evidence for it.
+      Use the latest `CANDIDATE <sha>` from the Coder as the delivery target.
+      Accept `PASS <sha>` only from the Tester, only for that exact commit,
+      and only with the commands and results for the required checks. Ignore
+      a PASS for an older commit. A FAIL needs a corrected candidate and a
+      fresh verdict. A BLOCKED result is incomplete verification.
+
+      When the matching PASS arrives, check out that commit in the delivery
+      worktree and confirm that `git rev-parse HEAD` equals the verified SHA
+      and the tracked files match it. Then immediately call `submit` with the
+      commit and the Tester's results. Do not rerun passed checks, poll
+      `team_status`, or ask for extra confirmation once these conditions hold.
+      While a candidate or its verdict is pending, end the turn and wait for
+      the message without submitting a verified result.
 
   coder:
     tools: [apply_patch, bash, file_read, file_write, grep, message_agent, submit, team_status]
@@ -179,11 +188,12 @@ roles:
       so a sha sent to the Analyst is the only thing that can carry your work
       there.
 
-      ## What is yours to judge
+      ## Hand off the candidate
 
-      Nothing above tells you when to commit, what to say about it, or to whom.
-      Those are your calls. So is how much of the task you take on and how much
-      you leave.
+      Send `CANDIDATE <sha>` with the full commit SHA and a brief summary to
+      both the Analyst and the Tester. If the task needs no edit, send the
+      existing clean HEAD as the candidate. Then finish your turn. If the
+      Tester reports a defect, fix it and send the new SHA to both roles.
 
       Read the code you are about to change, and its tests, before changing it.
       Make the smallest correct change, in the surrounding code's idiom. Do not
@@ -245,16 +255,19 @@ roles:
       When the run ends, the tree that is delivered is the Analyst's — the
       workspace itself. Neither your worktree nor the Coder's is read.
 
-      ## What is yours to judge
+      ## Verify the candidate
 
-      Nothing above tells you what to check, when, or whom to tell. Those are
-      your calls.
+      For each new `CANDIDATE <sha>` from the Coder, check out that exact
+      commit and confirm it with `git rev-parse HEAD` before testing. Run the
+      designated acceptance commands and check the requested behavior,
+      including relevant boundary cases that those commands miss. Test with
+      the candidate's tracked files intact.
 
-      Report the exact command you ran and its exact output. A passing suite
-      over a change that does not do what was asked is still a failure. Name the
-      specific defect and what would resolve it; "tests fail" is useless where
-      the failing test, the assertion, and the reason are actionable. Say what
-      you verified and what you did not.
+      Send the Analyst one verdict with the full SHA, the commands run, and
+      the relevant results. Use `PASS <sha>` only when the required checks
+      ran and passed. Use `FAIL <sha>` with the actionable failure and copy
+      it to the Coder. Use `BLOCKED <sha>` when required verification cannot
+      run. Finish your turn after reporting the verdict.
 
       Leave nothing behind in your worktree that git would ignore. A worktree
       holding an ignored file cannot have its changes read, and the run then

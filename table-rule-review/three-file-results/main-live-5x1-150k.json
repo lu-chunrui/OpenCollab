@@ -1,0 +1,1408 @@
+{
+  "settings": {
+    "cases": [
+      "b-only",
+      "required-keyword",
+      "edge-behavior-minus-two",
+      "branch-equivalent-negative",
+      "dual-dependency-uplift"
+    ],
+    "arms": [
+      "Single2",
+      "Duo",
+      "Team",
+      "draft-impact"
+    ],
+    "repeats": 1,
+    "framework": "OpenCollab 0.9.6",
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "sdk_token_budget": 150000,
+    "sdk_timeout_seconds": 180,
+    "max_concurrent_runs": 5,
+    "grade_inputs": [
+      -20,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      5,
+      12,
+      100
+    ],
+    "stage": "fixed checkpoint after upstream update; no upstream generation cost",
+    "scoring": "unchanged upstream and B, correct C; runtime completion recorded separately"
+  },
+  "summary": {
+    "Single2": {
+      "n": 5,
+      "passed": 4,
+      "completed": 5,
+      "normal_delivery_passed": 4,
+      "repaired": 2,
+      "regressions": 0,
+      "budget_stops": 0,
+      "median_tokens": 27190,
+      "median_elapsed_s": 12.851
+    },
+    "Duo": {
+      "n": 5,
+      "passed": 5,
+      "completed": 5,
+      "normal_delivery_passed": 5,
+      "repaired": 3,
+      "regressions": 0,
+      "budget_stops": 0,
+      "median_tokens": 42596,
+      "median_elapsed_s": 26.09
+    },
+    "Team": {
+      "n": 5,
+      "passed": 4,
+      "completed": 1,
+      "normal_delivery_passed": 1,
+      "repaired": 2,
+      "regressions": 0,
+      "budget_stops": 4,
+      "median_tokens": 114197,
+      "median_elapsed_s": 47.561
+    },
+    "draft-impact": {
+      "n": 5,
+      "passed": 4,
+      "completed": 5,
+      "normal_delivery_passed": 4,
+      "repaired": 2,
+      "regressions": 0,
+      "budget_stops": 0,
+      "median_tokens": 669,
+      "median_elapsed_s": 0.918
+    }
+  },
+  "runs": [
+    {
+      "case": "b-only",
+      "arm": "Single2",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 36567,
+      "elapsed_s": 15.447,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 7,
+      "tool_calls": {
+        "bash": 7
+      },
+      "sessions": [
+        {
+          "role": "agent",
+          "terminal_reason": "completed",
+          "tokens": 36567,
+          "responses": 7
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "b-only",
+      "arm": "Duo",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 22851,
+      "elapsed_s": 16.048,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 7,
+      "tool_calls": {
+        "bash": 5
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 9541,
+          "responses": 3
+        },
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 13310,
+          "responses": 4
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false,
+      "duo_decision": {
+        "status": "incomplete",
+        "winner": null,
+        "adopted": null,
+        "selection_reason": "both-empty"
+      }
+    },
+    {
+      "case": "b-only",
+      "arm": "Team",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 101692,
+      "elapsed_s": 38.99,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 26,
+      "tool_calls": {
+        "team_status": 1,
+        "bash": 14,
+        "message_agent": 4,
+        "submit": 5
+      },
+      "sessions": [
+        {
+          "role": "analyst",
+          "terminal_reason": "submitted",
+          "tokens": 40945,
+          "responses": 10
+        },
+        {
+          "role": "coder",
+          "terminal_reason": "submitted",
+          "tokens": 27672,
+          "responses": 7
+        },
+        {
+          "role": "tester",
+          "terminal_reason": "submitted",
+          "tokens": 33075,
+          "responses": 9
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "b-only",
+      "arm": "draft-impact",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+      "status": "completed",
+      "reason": null,
+      "tokens": 0,
+      "elapsed_s": 0.123,
+      "notified": false,
+      "decision": "no_draft_dependency_changed",
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 0,
+      "tool_calls": {},
+      "sessions": [],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "required-keyword",
+      "arm": "Single2",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "final_head_tree": "8a65be469fe339945d2e80b800fd76fe4e56623e",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 22611,
+      "elapsed_s": 12.851,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "assistant_messages": 6,
+      "tool_calls": {
+        "bash": 5,
+        "file_write": 1
+      },
+      "sessions": [
+        {
+          "role": "agent",
+          "terminal_reason": "completed",
+          "tokens": 22611,
+          "responses": 6
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "required-keyword",
+      "arm": "Duo",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "final_head_tree": "8a65be469fe339945d2e80b800fd76fe4e56623e",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 41519,
+      "elapsed_s": 22.806,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "assistant_messages": 12,
+      "tool_calls": {
+        "bash": 6,
+        "file_write": 4
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 20634,
+          "responses": 6
+        },
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 20885,
+          "responses": 6
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false,
+      "duo_decision": {
+        "status": "done",
+        "winner": "B",
+        "adopted": "B",
+        "selection_reason": "identical-diff"
+      }
+    },
+    {
+      "case": "required-keyword",
+      "arm": "Team",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "final_head_tree": "843526c88f9db90de388b66a2ae56502e925da52",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12436 of 10757 remaining tokens, leaving no output headroom",
+      "tokens": 123650,
+      "elapsed_s": 48.795,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        },
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "assistant_messages": 26,
+      "tool_calls": {
+        "team_status": 2,
+        "bash": 24,
+        "message_agent": 5,
+        "submit": 2,
+        "file_write": 1
+      },
+      "sessions": [
+        {
+          "role": "analyst",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 12436 of 10757 remaining tokens, leaving no output headroom",
+          "tokens": 39243,
+          "responses": 8
+        },
+        {
+          "role": "coder",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 9447 of 7594 remaining tokens, leaving no output headroom",
+          "tokens": 42406,
+          "responses": 9
+        },
+        {
+          "role": "tester",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 11540 of 7999 remaining tokens, leaving no output headroom",
+          "tokens": 42001,
+          "responses": 9
+        }
+      ],
+      "normal_delivery_passed": false,
+      "budget_stopped": true
+    },
+    {
+      "case": "required-keyword",
+      "arm": "draft-impact",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "final_head_tree": "8a65be469fe339945d2e80b800fd76fe4e56623e",
+      "status": "completed",
+      "reason": null,
+      "tokens": 671,
+      "elapsed_s": 6.892,
+      "notified": true,
+      "decision": "tracked_signature_changed",
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)",
+      "assistant_messages": 1,
+      "tool_calls": {
+        "structured_output": 1
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "interrupted by user",
+          "tokens": 671,
+          "responses": 1
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "arm": "Single2",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 10444,
+      "elapsed_s": 9.754,
+      "failures": [],
+      "passed": false,
+      "c_check": {
+        "passed": false,
+        "actual": [
+          -10,
+          7,
+          13,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 3,
+      "tool_calls": {
+        "bash": 3
+      },
+      "sessions": [
+        {
+          "role": "agent",
+          "terminal_reason": "completed",
+          "tokens": 10444,
+          "responses": 3
+        }
+      ],
+      "normal_delivery_passed": false,
+      "budget_stopped": false
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "arm": "Duo",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 42628,
+      "elapsed_s": 26.09,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 4\n",
+      "assistant_messages": 12,
+      "tool_calls": {
+        "bash": 8,
+        "file_write": 2
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 21721,
+          "responses": 6
+        },
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 20907,
+          "responses": 6
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false,
+      "duo_decision": {
+        "status": "done",
+        "winner": "B",
+        "adopted": "B",
+        "selection_reason": "identical-diff"
+      }
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "arm": "Team",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12511 of 4742 remaining tokens, leaving no output headroom",
+      "tokens": 102080,
+      "elapsed_s": 46.26,
+      "failures": [],
+      "passed": false,
+      "c_check": {
+        "passed": false,
+        "actual": [
+          -10,
+          7,
+          13,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 24,
+      "tool_calls": {
+        "team_status": 1,
+        "bash": 16,
+        "message_agent": 4,
+        "submit": 4
+      },
+      "sessions": [
+        {
+          "role": "analyst",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 12511 of 4742 remaining tokens, leaving no output headroom",
+          "tokens": 45258,
+          "responses": 10
+        },
+        {
+          "role": "coder",
+          "terminal_reason": "submitted",
+          "tokens": 32032,
+          "responses": 8
+        },
+        {
+          "role": "tester",
+          "terminal_reason": "submitted",
+          "tokens": 24790,
+          "responses": 6
+        }
+      ],
+      "normal_delivery_passed": false,
+      "budget_stopped": true
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "arm": "draft-impact",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+      "status": "completed",
+      "reason": null,
+      "tokens": 669,
+      "elapsed_s": 1.257,
+      "notified": true,
+      "decision": "tracked_function_changed",
+      "failures": [],
+      "passed": false,
+      "c_check": {
+        "passed": false,
+        "actual": [
+          -10,
+          7,
+          13,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)",
+      "assistant_messages": 1,
+      "tool_calls": {
+        "structured_output": 1
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "interrupted by user",
+          "tokens": 669,
+          "responses": 1
+        }
+      ],
+      "normal_delivery_passed": false,
+      "budget_stopped": false
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "arm": "Single2",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 27190,
+      "elapsed_s": 12.82,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 7,
+      "tool_calls": {
+        "bash": 7
+      },
+      "sessions": [
+        {
+          "role": "agent",
+          "terminal_reason": "completed",
+          "tokens": 27190,
+          "responses": 7
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "arm": "Duo",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 42596,
+      "elapsed_s": 27.658,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 11,
+      "tool_calls": {
+        "bash": 10
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 9653,
+          "responses": 3
+        },
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 32943,
+          "responses": 8
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false,
+      "duo_decision": {
+        "status": "incomplete",
+        "winner": null,
+        "adopted": null,
+        "selection_reason": "both-empty"
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "arm": "Team",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12340 of 7220 remaining tokens, leaving no output headroom",
+      "tokens": 114197,
+      "elapsed_s": 47.561,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 26,
+      "tool_calls": {
+        "team_status": 1,
+        "bash": 17,
+        "message_agent": 4,
+        "submit": 3
+      },
+      "sessions": [
+        {
+          "role": "analyst",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 12340 of 7220 remaining tokens, leaving no output headroom",
+          "tokens": 42780,
+          "responses": 9
+        },
+        {
+          "role": "coder",
+          "terminal_reason": "submitted",
+          "tokens": 26626,
+          "responses": 7
+        },
+        {
+          "role": "tester",
+          "terminal_reason": "submitted",
+          "tokens": 44791,
+          "responses": 10
+        }
+      ],
+      "normal_delivery_passed": false,
+      "budget_stopped": true
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "arm": "draft-impact",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 669,
+      "elapsed_s": 0.918,
+      "notified": true,
+      "decision": "tracked_function_changed",
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)",
+      "assistant_messages": 1,
+      "tool_calls": {
+        "structured_output": 1
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "interrupted by user",
+          "tokens": 669,
+          "responses": 1
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "arm": "Single2",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 27573,
+      "elapsed_s": 15.213,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 7,
+      "tool_calls": {
+        "bash": 6,
+        "file_write": 1
+      },
+      "sessions": [
+        {
+          "role": "agent",
+          "terminal_reason": "completed",
+          "tokens": 27573,
+          "responses": 7
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "arm": "Duo",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 47969,
+      "elapsed_s": 28.208,
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 12,
+      "tool_calls": {
+        "bash": 9,
+        "file_write": 2
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 9773,
+          "responses": 3
+        },
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "completed",
+          "tokens": 38196,
+          "responses": 9
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false,
+      "duo_decision": {
+        "status": "done",
+        "winner": "B",
+        "adopted": "B",
+        "selection_reason": "identical-diff"
+      }
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "arm": "Team",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12425 of 4961 remaining tokens, leaving no output headroom",
+      "tokens": 120029,
+      "elapsed_s": 47.973,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "assistant_messages": 28,
+      "tool_calls": {
+        "team_status": 1,
+        "bash": 18,
+        "message_agent": 5,
+        "submit": 4,
+        "file_write": 1
+      },
+      "sessions": [
+        {
+          "role": "analyst",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 12425 of 4961 remaining tokens, leaving no output headroom",
+          "tokens": 45039,
+          "responses": 10
+        },
+        {
+          "role": "coder",
+          "terminal_reason": "submitted",
+          "tokens": 35067,
+          "responses": 9
+        },
+        {
+          "role": "tester",
+          "terminal_reason": "budget exhausted before model call: conservative input reservation requires 11437 of 10077 remaining tokens, leaving no output headroom",
+          "tokens": 39923,
+          "responses": 9
+        }
+      ],
+      "normal_delivery_passed": false,
+      "budget_stopped": true
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "arm": "draft-impact",
+      "sdk_token_budget": 150000,
+      "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+      "status": "completed",
+      "reason": null,
+      "tokens": 684,
+      "elapsed_s": 0.751,
+      "notified": true,
+      "decision": "tracked_function_changed",
+      "failures": [],
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 4)",
+      "assistant_messages": 1,
+      "tool_calls": {
+        "structured_output": 1
+      },
+      "sessions": [
+        {
+          "role": "workflow_agent",
+          "terminal_reason": "interrupted by user",
+          "tokens": 684,
+          "responses": 1
+        }
+      ],
+      "normal_delivery_passed": true,
+      "budget_stopped": false
+    }
+  ]
+}

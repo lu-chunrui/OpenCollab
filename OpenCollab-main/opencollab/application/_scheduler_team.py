@@ -420,14 +420,13 @@ class SchedulerTeamMixin:
                 payload={
                     "entry_role": lead.agent.name if lead is not None else None,
                     "declared_roles": list(self._roles),
-                    # Whether the run holds the team to one turn at a time. It
-                    # is a choice made about the instrument, not OpenCollab's
-                    # default, so the run says which way it was set the same way
-                    # each node says whether its workspace was isolated.
+                    # Record effective serialization, including shared budgets
+                    # that require it even without the explicit turn flag.
                     "turns_serialized": bool(self._serialize_turns),
                     # Where each node's ``token_allowance`` came from: the team
                     # file's per-role budgets, or the shared ``per_agent_cap`` rule.
                     "budget_source": "team_file" if self._role_budgets else "shared_rule",
+                    "seat_budget": "role" if self._role_budgets else self._seat_budget,
                     "nodes": self._assigned_topology_nodes(),
                 },
             )

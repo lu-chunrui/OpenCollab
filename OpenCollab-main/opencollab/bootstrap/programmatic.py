@@ -38,6 +38,7 @@ from opencollab.application.async_timeout import await_owned_operation
 from opencollab.application.exception_notes import add_exception_note
 from opencollab.application.ports import EnvironmentPort
 from opencollab.application.run_control import RunControl
+from opencollab.application.scheduler_types import TeamMessageHandler
 from opencollab.bootstrap._workflow_runtime_cleanup import _sticky_tracer_failure
 from opencollab.bootstrap.agent_profiles import SingleAgentProfile, resolve_agent_profile
 from opencollab.bootstrap.agent_runtime import (
@@ -746,6 +747,8 @@ async def run_team(
     isolation: str | None = None,
     environment_providers: Mapping[str, Any] | None = None,
     prebuild_team: bool = False,
+    seat_budget: str = "shared",
+    team_message_handler: TeamMessageHandler | None = None,
     allow_unisolated_shell: bool | None = None,
     max_steps: int | None = SESSION_MAX_STEPS,
     serialize_turns: bool = False,
@@ -777,6 +780,8 @@ async def run_team(
         use_worktrees=use_worktrees,
         isolation=isolation, environment_providers=environment_providers,
         prebuild_team=prebuild_team,
+        seat_budget=seat_budget,
+        **({"team_message_handler": team_message_handler} if team_message_handler is not None else {}),
         allow_unisolated_shell=allow_unisolated_shell,
         max_steps=max_steps,
         serialize_turns=serialize_turns,

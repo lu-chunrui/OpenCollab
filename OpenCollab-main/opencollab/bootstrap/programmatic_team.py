@@ -12,7 +12,7 @@ from typing import Any, Literal
 from opencollab.adapters.env import Environment
 from opencollab.adapters.trace import Tracer
 from opencollab.application.exception_notes import add_exception_note
-from opencollab.application.scheduler_types import SchedulerTurnError
+from opencollab.application.scheduler_types import SchedulerTurnError, TeamMessageHandler
 from opencollab.bootstrap import programmatic as _programmatic
 from opencollab.bootstrap.environment_profiles import environment_cleanup_timeout
 from opencollab.bootstrap.isolation import prepare_scheduler
@@ -41,6 +41,8 @@ async def run_team(
     isolation: str | None = None,
     environment_providers: Mapping[str, Any] | None = None,
     prebuild_team: bool = False,
+    seat_budget: str = "shared",
+    team_message_handler: TeamMessageHandler | None = None,
     allow_unisolated_shell: bool | None = None,
     max_steps: int | None = SESSION_MAX_STEPS,
     serialize_turns: bool = False,
@@ -96,6 +98,8 @@ async def run_team(
             resolved_team_config=team_config,
             save_dir=artifacts,
             prebuild_team=prebuild_team,
+            seat_budget=seat_budget,
+            **({"team_message_handler": team_message_handler} if team_message_handler is not None else {}),
             max_steps=max_steps,
             serialize_turns=serialize_turns,
             environment=environment,
@@ -142,7 +146,7 @@ async def run_team(
             status = "failed"
             reason = str(exc) or type(exc).__name__
             failure = exc
-        if status == "completed":
+        if status == "completed" and getattr(scheduler, "verified_team_delivery", None) is None:
             lead = scheduler.lead_session
             phase = getattr(getattr(lead, "phase", None), "value", None)
             terminal_reason = getattr(getattr(lead, "state", None), "terminal_reason", None)

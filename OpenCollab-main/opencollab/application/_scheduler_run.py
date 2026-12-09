@@ -197,6 +197,10 @@ class SchedulerRunMixin:
                     await self._settle_cancelled_suspended_turn(aid)
                 pending = self._active_scheduler_tasks()
                 if not pending:
+                    # Verified delivery stops model turns. Let their drivers finish
+                    # recording worktree changes before returning to cleanup.
+                    if self.verified_team_delivery is not None and not cancellation_requested:
+                        break
                     if self._quiescent():
                         break
                     await self._wait_for_scheduler_progress(aid)
@@ -208,6 +212,8 @@ class SchedulerRunMixin:
                 await asyncio.gather(cancel_waiter, return_exceptions=True)
 
         self._write_manifest()
+        if self.verified_team_delivery is not None and not cancellation_requested:
+            return self.verified_team_delivery
 
         # Limit the answer lookup to messages appended during this invocation.
         # This keeps the public return value free of the worktree diff stored on

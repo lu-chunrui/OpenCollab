@@ -122,7 +122,7 @@ class Model:
         self.key = key
         self.model = model or os.getenv("OPENCOLLAB_MODEL") or config.get("OPENCOLLAB_MODEL") or "deepseek-flash"
 
-    async def run(self, flow, inputs):
+    async def run(self, flow, inputs, *, budget_total=TOTAL_BUDGET, timeout_s=TIMEOUT):
         tls = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         http = httpx.AsyncClient(verify=tls, timeout=40)
         async with AsyncOpenAI(
@@ -130,13 +130,13 @@ class Model:
             timeout=40, max_retries=0,
         ) as api:
             factory = Factory(api, self.model)
-            context = WorkflowContext(factory, budget_total=TOTAL_BUDGET, max_concurrency=CONCURRENCY,
+            context = WorkflowContext(factory, budget_total=budget_total, max_concurrency=CONCURRENCY,
                                       limit_mode="explicit")
             output = None
             reason = None
             status = "completed"
             try:
-                output = await asyncio.wait_for(flow(context, inputs), TIMEOUT)
+                output = await asyncio.wait_for(flow(context, inputs), timeout_s)
             except asyncio.TimeoutError:
                 status, reason = "stopped", "Workflow deadline exceeded"
             except Exception as exc:

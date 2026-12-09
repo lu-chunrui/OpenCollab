@@ -74,6 +74,8 @@ def test_public_class_and_method_shapes_stay_lean() -> None:
                 "config": None, "budget": None, "timeout": None,
                 "cleanup_timeout": None, "artifacts": None, "trace": True,
                 "use_worktrees": True, "prebuild_team": False, "isolation": None,
+                "seat_budget": "shared",
+                "team_message_handler": None,
                 "allow_unisolated_shell": None, "max_steps": 100,
                 "serialize_turns": False, "record_delivery_tree": False,
                 "run_id": None,

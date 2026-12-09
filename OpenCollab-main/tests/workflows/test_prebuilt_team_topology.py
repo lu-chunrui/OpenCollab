@@ -23,7 +23,6 @@ from opencollab.bootstrap.team_config import (
     default_team_config,
     load_team_config,
 )
-from opencollab.domain.scheduler import PER_AGENT_BUDGET_SHARE, per_agent_cap
 from tests.support.paths import REPO_ROOT
 from tests.support.prebuilt_team_test_support import (
     CONFIG,
@@ -193,12 +192,10 @@ async def test_a_five_role_team_seats_and_every_seat_gets_the_same_cap(tmp_path)
         assert list(_roles(scheduler).values()) == list(names)
 
         total = scheduler._max_budget_tokens
-        cap = per_agent_cap(total, len(names))
-        assert cap == int(total * PER_AGENT_BUDGET_SHARE / len(names))
-        assert scheduler._per_agent_cap() == cap
+        assert scheduler._per_agent_cap() == total
         assert [
             scheduler._sessions[aid].max_budget_tokens for aid in sorted(scheduler._sessions)
-        ] == [cap] * len(names)
+        ] == [total] * len(names)
         assert scheduler.allocated_tokens == 0
     finally:
         tracer.close()
@@ -608,7 +605,7 @@ async def test_a_run_records_whether_its_turns_were_serialized(tmp_path):
         serialized_tracer.close()
         await serialized.cleanup()
 
-    concurrent, concurrent_tracer = _scheduler(off_dir, prebuild_team=True)
+    concurrent, concurrent_tracer = _scheduler(off_dir, prebuild_team=True, seat_budget="equal")
     try:
         await concurrent.ensure_team_prebuilt()
         concurrent_tracer.flush()
@@ -620,6 +617,8 @@ async def test_a_run_records_whether_its_turns_were_serialized(tmp_path):
     (off,) = _payloads(concurrent_tracer.path, "assigned.topology_nodes")
     assert on["turns_serialized"] is True
     assert off["turns_serialized"] is False
+    assert on["seat_budget"] == "shared"
+    assert off["seat_budget"] == "equal"
 
 async def test_serializing_turns_does_not_narrow_who_may_address_whom(tmp_path):
     scheduler, tracer = _scheduler(

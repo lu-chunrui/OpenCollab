@@ -1,7 +1,8 @@
 import unittest
 from collections import Counter
 
-from three_file import A_V2, CASES, POLICIES, apply_policy, check, execute, prepare, summarize
+from three_file import (A_V2, BENCHMARK_CASES, CASES, POLICIES, apply_policy, check,
+                        check_update, draft_notification, execute, prepare, single_agent, summarize)
 
 
 class ThreeFileTest(unittest.IsolatedAsyncioTestCase):
@@ -40,6 +41,36 @@ class ThreeFileTest(unittest.IsolatedAsyncioTestCase):
             self.assertIs(outcome["notified"], notified)
             self.assertTrue(outcome["passed"])
             self.assertEqual(outcome["files"]["c.py"], setup["files"]["c.draft.py"])
+
+    async def test_draft_impact_repairs_a_change_to_the_second_dependency(self):
+        case_id = "dual-dependency-uplift"
+        case = CASES[case_id]
+        setup = await self.ready(case_id)
+        old = (await execute(None, case, apply_policy, {"setup": setup, "policy": "impact"}))["output"]
+        improved = (await execute(None, case, apply_policy, {"setup": setup, "policy": "draft-impact"}))["output"]
+        self.assertTrue(old["missed_notice"])
+        self.assertFalse(old["passed"])
+        self.assertEqual(improved["tracked_helpers"], ["bump", "read_value"])
+        self.assertTrue(improved["notified"])
+        self.assertTrue(improved["passed"])
+
+    def test_draft_impact_skips_an_import_that_is_not_called(self):
+        case = CASES["b-only"]
+        draft = case.c_draft.replace("from a import read_value", "from a import read_value, bump")
+        self.assertEqual(draft_notification(A_V2, case.v3, draft), (None, "no_draft_dependency_changed", ["read_value"]))
+
+    def test_b_update_must_actually_trigger_the_selected_case(self):
+        case = CASES["branch-equivalent-negative"]
+        only_bump_changed = A_V2.replace("return value + 1\n", f"return value + {case.expected_increment}\n")
+        self.assertTrue(check_update(case, A_V2, case.v3)["passed"])
+        self.assertFalse(check_update(case, A_V2, only_bump_changed)["passed"])
+
+    async def test_single_agent_uses_the_same_acceptance_rules(self):
+        for case_id in BENCHMARK_CASES:
+            with self.subTest(case=case_id):
+                case = CASES[case_id]
+                result = await execute(None, case, single_agent, {"case": case_id})
+                self.assertTrue(result["output"]["passed"], result)
 
     async def test_full_replay_policy_comparison(self):
         families = Counter(case.family for case in CASES.values())

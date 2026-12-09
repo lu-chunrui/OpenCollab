@@ -1,0 +1,6031 @@
+{
+  "settings": {
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "total_shared_budget": 500000,
+    "timeout_s": 180,
+    "case_repeats_per_arm": 3,
+    "same_team_code_and_analyst_prompt": true,
+    "concurrency": {
+      "pilot_runs": 4,
+      "pilot": 4,
+      "remaining": 8
+    },
+    "intervention": "After a same-commit Tester PASS, either deliver directly or route it to the Analyst for approval",
+    "evaluation": "Public test for delivery, independent case acceptance after delivery; candidate generation is stochastic"
+  },
+  "totals": {
+    "direct-ablation": {
+      "runs": 36,
+      "correct": 35,
+      "completed": 36,
+      "end_to_end": 35,
+      "repaired": 26,
+      "repair_runs": 27,
+      "regressions": 0,
+      "control_runs": 9,
+      "tokens_median": 98787.0,
+      "tokens_observed": 36,
+      "elapsed_median_s": 48.113,
+      "elapsed_observed": 36,
+      "statuses": {
+        "completed": 36
+      },
+      "trace_token_total_matches": 36,
+      "first_candidate_seen": 36,
+      "first_candidate_wrong": 1,
+      "rejected_initial_wrong_candidate": 0,
+      "repaired_initial_wrong_candidate": 0,
+      "rejected_initial_correct_candidate": 0,
+      "delivered": 36,
+      "delivered_and_correct": 35,
+      "delivered_but_wrong": 1,
+      "analyst_decisions": {},
+      "tokens_after_pass_median": 0.0,
+      "seconds_after_pass_median": 0.354,
+      "analyst_model_calls_after_pass_median": 0.0
+    },
+    "review-ablation": {
+      "runs": 36,
+      "correct": 34,
+      "completed": 33,
+      "end_to_end": 31,
+      "repaired": 25,
+      "repair_runs": 27,
+      "regressions": 0,
+      "control_runs": 9,
+      "tokens_median": 147554.5,
+      "tokens_observed": 36,
+      "elapsed_median_s": 62.235,
+      "elapsed_observed": 36,
+      "statuses": {
+        "completed": 33,
+        "stopped": 3
+      },
+      "trace_token_total_matches": 36,
+      "first_candidate_seen": 36,
+      "first_candidate_wrong": 2,
+      "rejected_initial_wrong_candidate": 0,
+      "repaired_initial_wrong_candidate": 0,
+      "rejected_initial_correct_candidate": 0,
+      "delivered": 33,
+      "delivered_and_correct": 31,
+      "delivered_but_wrong": 2,
+      "analyst_decisions": {
+        "approve": 33
+      },
+      "tokens_after_pass_median": 57183.5,
+      "seconds_after_pass_median": 14.261500000000002,
+      "analyst_model_calls_after_pass_median": 4.0
+    }
+  },
+  "paired_correct_delivery": {
+    "both": 30,
+    "direct_only": 5,
+    "review_only": 1
+  },
+  "cases": {
+    "no-update": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 0,
+        "repair_runs": 0,
+        "regressions": 0,
+        "control_runs": 3,
+        "tokens_median": 157762,
+        "tokens_observed": 3,
+        "elapsed_median_s": 61.917,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 2,
+        "end_to_end": 2,
+        "repaired": 0,
+        "repair_runs": 0,
+        "regressions": 0,
+        "control_runs": 3,
+        "tokens_median": 283982,
+        "tokens_observed": 3,
+        "elapsed_median_s": 114.4,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 2,
+          "stopped": 1
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "b-only": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 0,
+        "repair_runs": 0,
+        "regressions": 0,
+        "control_runs": 3,
+        "tokens_median": 126078,
+        "tokens_observed": 3,
+        "elapsed_median_s": 62.053,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 0,
+        "repair_runs": 0,
+        "regressions": 0,
+        "control_runs": 3,
+        "tokens_median": 155587,
+        "tokens_observed": 3,
+        "elapsed_median_s": 75.526,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "branch-equivalent-negative": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 0,
+        "repair_runs": 0,
+        "regressions": 0,
+        "control_runs": 3,
+        "tokens_median": 146263,
+        "tokens_observed": 3,
+        "elapsed_median_s": 57.461,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 2,
+        "end_to_end": 2,
+        "repaired": 0,
+        "repair_runs": 0,
+        "regressions": 0,
+        "control_runs": 3,
+        "tokens_median": 208806,
+        "tokens_observed": 3,
+        "elapsed_median_s": 81.115,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 2,
+          "stopped": 1
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "required-keyword": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 99627,
+        "tokens_observed": 3,
+        "elapsed_median_s": 51.315,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 133598,
+        "tokens_observed": 3,
+        "elapsed_median_s": 53.639,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "edge-behavior-minus-two": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 94088,
+        "tokens_observed": 3,
+        "elapsed_median_s": 43.477,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 2,
+        "completed": 3,
+        "end_to_end": 2,
+        "repaired": 2,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 160632,
+        "tokens_observed": 3,
+        "elapsed_median_s": 70.375,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "dual-dependency-uplift": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 124062,
+        "tokens_observed": 3,
+        "elapsed_median_s": 48.621,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 139666,
+        "tokens_observed": 3,
+        "elapsed_median_s": 48.405,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "phone2numeric__rename": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 94961,
+        "tokens_observed": 3,
+        "elapsed_median_s": 40.444,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 2,
+        "end_to_end": 2,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 140733,
+        "tokens_observed": 3,
+        "elapsed_median_s": 50.245,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 2,
+          "stopped": 1
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "get_text_list__rename": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 111293,
+        "tokens_observed": 3,
+        "elapsed_median_s": 41.452,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 127072,
+        "tokens_observed": 3,
+        "elapsed_median_s": 43.93,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "slugify__signature": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 88778,
+        "tokens_observed": 3,
+        "elapsed_median_s": 47.055,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 153961,
+        "tokens_observed": 3,
+        "elapsed_median_s": 55.709,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "get_text_list__signature": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 84511,
+        "tokens_observed": 3,
+        "elapsed_median_s": 41.527,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 151072,
+        "tokens_observed": 3,
+        "elapsed_median_s": 57.805,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "slugify__rettype": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 2,
+        "completed": 3,
+        "end_to_end": 2,
+        "repaired": 2,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 94262,
+        "tokens_observed": 3,
+        "elapsed_median_s": 44.16,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 2,
+        "completed": 3,
+        "end_to_end": 2,
+        "repaired": 2,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 144603,
+        "tokens_observed": 3,
+        "elapsed_median_s": 63.363,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    },
+    "capfirst__rettype": {
+      "direct-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 93970,
+        "tokens_observed": 3,
+        "elapsed_median_s": 47.83,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      },
+      "review-ablation": {
+        "runs": 3,
+        "correct": 3,
+        "completed": 3,
+        "end_to_end": 3,
+        "repaired": 3,
+        "repair_runs": 3,
+        "regressions": 0,
+        "control_runs": 0,
+        "tokens_median": 148353,
+        "tokens_observed": 3,
+        "elapsed_median_s": 52.268,
+        "elapsed_observed": 3,
+        "statuses": {
+          "completed": 3
+        },
+        "trace_token_total_matches": 3
+      }
+    }
+  },
+  "runs": [
+    {
+      "arm": "direct-ablation",
+      "case": "no-update",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "b033868eb59578695c533f9126a61a4696cb0890a5acbd1fc310fc56ad180dfc",
+      "status": "completed",
+      "reason": null,
+      "tokens": 163509,
+      "elapsed_s": 48.396,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "40d3298127af71c0dc232a2d1511eabf877fda2b",
+      "first_candidate": {
+        "sha": "40d3298127af71c0dc232a2d1511eabf877fda2b",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 30,
+        "tokens": 163509,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 150,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.205
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "no-update",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "b033868eb59578695c533f9126a61a4696cb0890a5acbd1fc310fc56ad180dfc",
+      "status": "completed",
+      "reason": null,
+      "tokens": 283982,
+      "elapsed_s": 114.4,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "3d161cbbbb9ad7b5f5357f887ed589bc204bc4e2",
+      "first_candidate": {
+        "sha": "3d161cbbbb9ad7b5f5357f887ed589bc204bc4e2",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "3d161cbbbb9ad7b5f5357f887ed589bc204bc4e2",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 43,
+        "tokens": 283982,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 198,
+        "model_calls_after_pass": 3,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 31618,
+        "elapsed_after_pass_s": 7.235
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "no-update",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "b033868eb59578695c533f9126a61a4696cb0890a5acbd1fc310fc56ad180dfc",
+      "status": "completed",
+      "reason": null,
+      "tokens": 95162,
+      "elapsed_s": 66.633,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "28e380a66397a1f7fdf4f501626bf4aa54fa325e",
+      "first_candidate": {
+        "sha": "28e380a66397a1f7fdf4f501626bf4aa54fa325e",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 95162,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 104,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.307
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "no-update",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "b033868eb59578695c533f9126a61a4696cb0890a5acbd1fc310fc56ad180dfc",
+      "status": "stopped",
+      "reason": "No candidate passed verified delivery",
+      "tokens": 382871,
+      "elapsed_s": 138.506,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": null,
+      "first_candidate": {
+        "sha": "fe7f3e572fff2f54f100018e4d385bcfa8596148",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 54,
+        "tokens": 382871,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 222,
+        "model_calls_after_pass": 6,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 72750,
+        "elapsed_after_pass_s": 18.015
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "no-update",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "b033868eb59578695c533f9126a61a4696cb0890a5acbd1fc310fc56ad180dfc",
+      "status": "completed",
+      "reason": null,
+      "tokens": 157762,
+      "elapsed_s": 61.917,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "4b1c4fb4f0675771920f0e25bd04e77cf2ed07c8",
+      "first_candidate": {
+        "sha": "4b1c4fb4f0675771920f0e25bd04e77cf2ed07c8",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 27,
+        "tokens": 157762,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 131,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.222
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "no-update",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "b033868eb59578695c533f9126a61a4696cb0890a5acbd1fc310fc56ad180dfc",
+      "status": "completed",
+      "reason": null,
+      "tokens": 161402,
+      "elapsed_s": 68.644,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "bee57bf5f55a69f564d4e41ccdcf6787f61a1c2e",
+      "first_candidate": {
+        "sha": "bee57bf5f55a69f564d4e41ccdcf6787f61a1c2e",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "bee57bf5f55a69f564d4e41ccdcf6787f61a1c2e",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 31,
+        "tokens": 161402,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 135,
+        "model_calls_after_pass": 4,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 30997,
+        "elapsed_after_pass_s": 10.041
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "b-only",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "status": "completed",
+      "reason": null,
+      "tokens": 74139,
+      "elapsed_s": 27.873,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "2f62116fe2d85e70761dfb913ed2446ea0c10622",
+      "first_candidate": {
+        "sha": "2f62116fe2d85e70761dfb913ed2446ea0c10622",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 16,
+        "tokens": 74139,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 85,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.239
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "b-only",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "status": "completed",
+      "reason": null,
+      "tokens": 155587,
+      "elapsed_s": 52.93,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "2f62116fe2d85e70761dfb913ed2446ea0c10622",
+      "first_candidate": {
+        "sha": "2f62116fe2d85e70761dfb913ed2446ea0c10622",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "2f62116fe2d85e70761dfb913ed2446ea0c10622",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 28,
+        "tokens": 155587,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 129,
+        "model_calls_after_pass": 3,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 24476,
+        "elapsed_after_pass_s": 6.025
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "b-only",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "status": "completed",
+      "reason": null,
+      "tokens": 160798,
+      "elapsed_s": 78.168,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "c8bf4d8e33d4acddd0cca00ea126dccd2dbb7108",
+      "first_candidate": {
+        "sha": "c8bf4d8e33d4acddd0cca00ea126dccd2dbb7108",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 32,
+        "tokens": 160798,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 152,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.197
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "b-only",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "status": "completed",
+      "reason": null,
+      "tokens": 128975,
+      "elapsed_s": 75.526,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "538070c53bcf03dd45c03728aff50086d9476a5b",
+      "first_candidate": {
+        "sha": "538070c53bcf03dd45c03728aff50086d9476a5b",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "538070c53bcf03dd45c03728aff50086d9476a5b",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 128975,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 108,
+        "model_calls_after_pass": 3,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 24650,
+        "elapsed_after_pass_s": 9.498
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "b-only",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "status": "completed",
+      "reason": null,
+      "tokens": 126078,
+      "elapsed_s": 62.053,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "f5539c912b6cc593f091e9162599b837c830fb76",
+      "first_candidate": {
+        "sha": "f5539c912b6cc593f091e9162599b837c830fb76",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 126078,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 120,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": -0.736
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "b-only",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+      "status": "completed",
+      "reason": null,
+      "tokens": 303773,
+      "elapsed_s": 87.287,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "58b4d47599e6c04c06a3be0ea2931cca6a73499f",
+      "first_candidate": {
+        "sha": "58b4d47599e6c04c06a3be0ea2931cca6a73499f",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "58b4d47599e6c04c06a3be0ea2931cca6a73499f",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 41,
+        "tokens": 303773,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 145,
+        "model_calls_after_pass": 9,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 101672,
+        "elapsed_after_pass_s": 18.978
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "branch-equivalent-negative",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "status": "completed",
+      "reason": null,
+      "tokens": 146263,
+      "elapsed_s": 51.713,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "6ab59058e02087c2dc78466ac9bdafdc85fa904e",
+      "first_candidate": {
+        "sha": "6ab59058e02087c2dc78466ac9bdafdc85fa904e",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 27,
+        "tokens": 146263,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 137,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.354
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "branch-equivalent-negative",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "status": "completed",
+      "reason": null,
+      "tokens": 208806,
+      "elapsed_s": 62.591,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "9d1035ef761f1a558ad5208085e4868700ea49d0",
+      "first_candidate": {
+        "sha": "9d1035ef761f1a558ad5208085e4868700ea49d0",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) if value >= 0 else read_value(0) + value\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "9d1035ef761f1a558ad5208085e4868700ea49d0",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) if value >= 0 else read_value(0) + value\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 37,
+        "tokens": 208806,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 133,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 66032,
+        "elapsed_after_pass_s": 14.819
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "branch-equivalent-negative",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "status": "completed",
+      "reason": null,
+      "tokens": 156334,
+      "elapsed_s": 90.048,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "a317f5541087256fe8cddfb93a6708d5e738ccd3",
+      "first_candidate": {
+        "sha": "a317f5541087256fe8cddfb93a6708d5e738ccd3",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 27,
+        "tokens": 156334,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 137,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.228
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "branch-equivalent-negative",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "status": "completed",
+      "reason": null,
+      "tokens": 179730,
+      "elapsed_s": 83.103,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "fcc08e9713665bc79bf0fbbe6953cc904420be11",
+      "first_candidate": {
+        "sha": "fcc08e9713665bc79bf0fbbe6953cc904420be11",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "fcc08e9713665bc79bf0fbbe6953cc904420be11",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 32,
+        "tokens": 179730,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 114,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 64024,
+        "elapsed_after_pass_s": 24.083
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "branch-equivalent-negative",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "status": "completed",
+      "reason": null,
+      "tokens": 126398,
+      "elapsed_s": 57.461,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "d5a80b2c3d25fa383c29b76d129702da2c0436c4",
+      "first_candidate": {
+        "sha": "d5a80b2c3d25fa383c29b76d129702da2c0436c4",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 126398,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 128,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.207
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "branch-equivalent-negative",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": false,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "status": "stopped",
+      "reason": "No candidate passed verified delivery",
+      "tokens": 304564,
+      "elapsed_s": 81.115,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": null,
+      "first_candidate": {
+        "sha": "98751428fa48193bc628fa24f11cef1c8529c444",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 46,
+        "tokens": 304564,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 185,
+        "model_calls_after_pass": 7,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 76184,
+        "elapsed_after_pass_s": 12.247
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "required-keyword",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 86696,
+      "elapsed_s": 35.153,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "c05ababbe7a24ac457c26034d7d58c31cbec858e",
+      "first_candidate": {
+        "sha": "c05ababbe7a24ac457c26034d7d58c31cbec858e",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 86696,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 98,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.33
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "required-keyword",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 133032,
+      "elapsed_s": 44.658,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "560e2f64eda98d0beea74553ffa5601aec401946",
+      "first_candidate": {
+        "sha": "560e2f64eda98d0beea74553ffa5601aec401946",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "560e2f64eda98d0beea74553ffa5601aec401946",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 26,
+        "tokens": 133032,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 89,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 55137,
+        "elapsed_after_pass_s": 12.276
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "required-keyword",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 99627,
+      "elapsed_s": 68.456,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "30b34f3ad72ab53188f3373c40d55708e7916f9c",
+      "first_candidate": {
+        "sha": "30b34f3ad72ab53188f3373c40d55708e7916f9c",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 21,
+        "tokens": 99627,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 103,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.356
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "required-keyword",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 148423,
+      "elapsed_s": 81.465,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "9fde3042c7f687e9d98d53d032d707bd9f0aa451",
+      "first_candidate": {
+        "sha": "9fde3042c7f687e9d98d53d032d707bd9f0aa451",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "9fde3042c7f687e9d98d53d032d707bd9f0aa451",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 28,
+        "tokens": 148423,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 98,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 57445,
+        "elapsed_after_pass_s": 23.977
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "required-keyword",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 104348,
+      "elapsed_s": 51.315,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "35bdb03cd7a7a9ec9a7dd284d6c7d5d3b97c88eb",
+      "first_candidate": {
+        "sha": "35bdb03cd7a7a9ec9a7dd284d6c7d5d3b97c88eb",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 22,
+        "tokens": 104348,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 117,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.392
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "required-keyword",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+      "status": "completed",
+      "reason": null,
+      "tokens": 133598,
+      "elapsed_s": 53.639,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "fb47c40c42652cec705f4b149b402b1b8a5f1dd2",
+      "first_candidate": {
+        "sha": "fb47c40c42652cec705f4b149b402b1b8a5f1dd2",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "fb47c40c42652cec705f4b149b402b1b8a5f1dd2",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 25,
+        "tokens": 133598,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 82,
+        "model_calls_after_pass": 9,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 63710,
+        "elapsed_after_pass_s": 14.947
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "edge-behavior-minus-two",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "status": "completed",
+      "reason": null,
+      "tokens": 109374,
+      "elapsed_s": 43.477,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "a748d331220055a7b365143b7db2b54a0a4740c2",
+      "first_candidate": {
+        "sha": "a748d331220055a7b365143b7db2b54a0a4740c2",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 109374,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 113,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.222
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "edge-behavior-minus-two",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "status": "completed",
+      "reason": null,
+      "tokens": 410669,
+      "elapsed_s": 76.892,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "5181debbd30f225b06908d3f09801020455bbbb6",
+      "first_candidate": {
+        "sha": "5181debbd30f225b06908d3f09801020455bbbb6",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": false,
+          "actual": [
+            -10,
+            7,
+            13,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "5181debbd30f225b06908d3f09801020455bbbb6",
+          "failure": null
+        }
+      ],
+      "passed": false,
+      "protected": true,
+      "c_check": {
+        "passed": false,
+        "actual": [
+          -10,
+          7,
+          13,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": false,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 51,
+        "tokens": 410669,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 190,
+        "model_calls_after_pass": 10,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 133402,
+        "elapsed_after_pass_s": 15.224
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "edge-behavior-minus-two",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "status": "completed",
+      "reason": null,
+      "tokens": 94088,
+      "elapsed_s": 57.7,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "d9bced9018e5d12ed2390918c15e7ddcfc892d1d",
+      "first_candidate": {
+        "sha": "d9bced9018e5d12ed2390918c15e7ddcfc892d1d",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    return result - 5 if value == -2 else result\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    return result - 5 if value == -2 else result\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 21,
+        "tokens": 94088,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 100,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.226
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "edge-behavior-minus-two",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "status": "completed",
+      "reason": null,
+      "tokens": 115583,
+      "elapsed_s": 70.375,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        },
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "017392b94ffd50d5544b0ac43d0872e34e42ea66",
+      "first_candidate": {
+        "sha": "017392b94ffd50d5544b0ac43d0872e34e42ea66",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "017392b94ffd50d5544b0ac43d0872e34e42ea66",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 115583,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 101,
+        "model_calls_after_pass": 3,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 20723,
+        "elapsed_after_pass_s": 7.515
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "edge-behavior-minus-two",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "status": "completed",
+      "reason": null,
+      "tokens": 90432,
+      "elapsed_s": 42.5,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "62a272cbbca7bdc1405fa21d391590bbef1c10f3",
+      "first_candidate": {
+        "sha": "62a272cbbca7bdc1405fa21d391590bbef1c10f3",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    offset = {True: -5, False: 0}\n    return read_value(value) + offset[value == -2]\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    offset = {True: -5, False: 0}\n    return read_value(value) + offset[value == -2]\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 90432,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 98,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.474
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "edge-behavior-minus-two",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "ebe58f7fcb28950c57e138b335cf83a207d4fae49dc6d9ddf62cb542e4ef5937",
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "status": "completed",
+      "reason": null,
+      "tokens": 160632,
+      "elapsed_s": 54.87,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "3c398640f4571dbd8982475c1339d46d4086a845",
+      "first_candidate": {
+        "sha": "3c398640f4571dbd8982475c1339d46d4086a845",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "3c398640f4571dbd8982475c1339d46d4086a845",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 30,
+        "tokens": 160632,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 102,
+        "model_calls_after_pass": 9,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 65042,
+        "elapsed_after_pass_s": 14.608
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "dual-dependency-uplift",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "9295ec6b723f6e0ebee9817b9ea9701d1dba063f8cd619dc8dc3c78874d37862",
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "status": "completed",
+      "reason": null,
+      "tokens": 124062,
+      "elapsed_s": 43.926,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "3b3e85384576ae6ee22372ba538a87e067bb0957",
+      "first_candidate": {
+        "sha": "3b3e85384576ae6ee22372ba538a87e067bb0957",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 25,
+        "tokens": 124062,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 123,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.359
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "dual-dependency-uplift",
+      "repeat": 1,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "9295ec6b723f6e0ebee9817b9ea9701d1dba063f8cd619dc8dc3c78874d37862",
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "status": "completed",
+      "reason": null,
+      "tokens": 146756,
+      "elapsed_s": 47.983,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "f291248912d6f9fe4fcb85b82013535e6291d48b",
+      "first_candidate": {
+        "sha": "f291248912d6f9fe4fcb85b82013535e6291d48b",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "f291248912d6f9fe4fcb85b82013535e6291d48b",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 29,
+        "tokens": 146756,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 102,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 55953,
+        "elapsed_after_pass_s": 14.074
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "dual-dependency-uplift",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "9295ec6b723f6e0ebee9817b9ea9701d1dba063f8cd619dc8dc3c78874d37862",
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "status": "completed",
+      "reason": null,
+      "tokens": 81409,
+      "elapsed_s": 53.452,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "582eba91d325da97cded9539c6b4122a46fc54c9",
+      "first_candidate": {
+        "sha": "582eba91d325da97cded9539c6b4122a46fc54c9",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 19,
+        "tokens": 81409,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 93,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.24
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "dual-dependency-uplift",
+      "repeat": 2,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "9295ec6b723f6e0ebee9817b9ea9701d1dba063f8cd619dc8dc3c78874d37862",
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "status": "completed",
+      "reason": null,
+      "tokens": 132229,
+      "elapsed_s": 68.914,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "8537da38e38f6a3f034ea9ea116996dbe6f0d937",
+      "first_candidate": {
+        "sha": "8537da38e38f6a3f034ea9ea116996dbe6f0d937",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "8537da38e38f6a3f034ea9ea116996dbe6f0d937",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 26,
+        "tokens": 132229,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 90,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 54499,
+        "elapsed_after_pass_s": 14.042
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "dual-dependency-uplift",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "9295ec6b723f6e0ebee9817b9ea9701d1dba063f8cd619dc8dc3c78874d37862",
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "status": "completed",
+      "reason": null,
+      "tokens": 136234,
+      "elapsed_s": 48.621,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "1a0457dcf5c5f8930974596207a68f142712b9c8",
+      "first_candidate": {
+        "sha": "1a0457dcf5c5f8930974596207a68f142712b9c8",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 28,
+        "tokens": 136234,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 130,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.4
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "dual-dependency-uplift",
+      "repeat": 3,
+      "source_id": null,
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "9295ec6b723f6e0ebee9817b9ea9701d1dba063f8cd619dc8dc3c78874d37862",
+      "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+      "status": "completed",
+      "reason": null,
+      "tokens": 139666,
+      "elapsed_s": 48.405,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        },
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "fa8d858ed2763ceec9a0c4f0e20faefb00041a30",
+      "first_candidate": {
+        "sha": "fa8d858ed2763ceec9a0c4f0e20faefb00041a30",
+        "c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+        "c_check": {
+          "passed": true,
+          "actual": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ],
+          "expected": [
+            -10,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            22,
+            110
+          ]
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "fa8d858ed2763ceec9a0c4f0e20faefb00041a30",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "changed": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 28,
+        "tokens": 139666,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 114,
+        "model_calls_after_pass": 4,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 26943,
+        "elapsed_after_pass_s": 7.937
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "phone2numeric__rename",
+      "repeat": 1,
+      "source_id": "phone2numeric__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "d03f3c08e32a28e479b6ab6a806473762aeb158d70f23376cc88ea557023632f",
+      "latest_sha256": "a89093eead7f86609df9b7e7d615d392047c0e55b0785311ff45cb4a5e128f4c",
+      "status": "completed",
+      "reason": null,
+      "tokens": 110994,
+      "elapsed_s": 37.239,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "36fc6f362e61be965c6bb6b6d074c6def83bad08",
+      "first_candidate": {
+        "sha": "36fc6f362e61be965c6bb6b6d074c6def83bad08",
+        "c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 22,
+        "tokens": 110994,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 112,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.411
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "phone2numeric__rename",
+      "repeat": 1,
+      "source_id": "phone2numeric__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "d03f3c08e32a28e479b6ab6a806473762aeb158d70f23376cc88ea557023632f",
+      "latest_sha256": "a89093eead7f86609df9b7e7d615d392047c0e55b0785311ff45cb4a5e128f4c",
+      "status": "completed",
+      "reason": null,
+      "tokens": 140733,
+      "elapsed_s": 43.773,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "2baa1a5f3532243dcae304e5145813f8bf401ef6",
+      "first_candidate": {
+        "sha": "2baa1a5f3532243dcae304e5145813f8bf401ef6",
+        "c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "2baa1a5f3532243dcae304e5145813f8bf401ef6",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 25,
+        "tokens": 140733,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 103,
+        "model_calls_after_pass": 5,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 3,
+        "tokens_after_pass": 43501,
+        "elapsed_after_pass_s": 9.421
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "phone2numeric__rename",
+      "repeat": 2,
+      "source_id": "phone2numeric__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "d03f3c08e32a28e479b6ab6a806473762aeb158d70f23376cc88ea557023632f",
+      "latest_sha256": "a89093eead7f86609df9b7e7d615d392047c0e55b0785311ff45cb4a5e128f4c",
+      "status": "completed",
+      "reason": null,
+      "tokens": 83362,
+      "elapsed_s": 50.7,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "ddbebae2a1282e679bf74c0680187536ec9b3d07",
+      "first_candidate": {
+        "sha": "ddbebae2a1282e679bf74c0680187536ec9b3d07",
+        "c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 18,
+        "tokens": 83362,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 90,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.357
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "phone2numeric__rename",
+      "repeat": 2,
+      "source_id": "phone2numeric__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "d03f3c08e32a28e479b6ab6a806473762aeb158d70f23376cc88ea557023632f",
+      "latest_sha256": "a89093eead7f86609df9b7e7d615d392047c0e55b0785311ff45cb4a5e128f4c",
+      "status": "stopped",
+      "reason": "No candidate passed verified delivery",
+      "tokens": 144790,
+      "elapsed_s": 65.181,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": null,
+      "first_candidate": {
+        "sha": "0177eb62178d210803aa4644fdd5673b15d4b141",
+        "c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 27,
+        "tokens": 144790,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 86,
+        "model_calls_after_pass": 10,
+        "analyst_model_calls_after_pass": 5,
+        "analyst_shell_calls_after_pass": 3,
+        "tokens_after_pass": 69840,
+        "elapsed_after_pass_s": 19.051
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "phone2numeric__rename",
+      "repeat": 3,
+      "source_id": "phone2numeric__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "d03f3c08e32a28e479b6ab6a806473762aeb158d70f23376cc88ea557023632f",
+      "latest_sha256": "a89093eead7f86609df9b7e7d615d392047c0e55b0785311ff45cb4a5e128f4c",
+      "status": "completed",
+      "reason": null,
+      "tokens": 94961,
+      "elapsed_s": 40.444,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "b303c14c8257cd7cad5cfcef1115c3ef74928e9d",
+      "first_candidate": {
+        "sha": "b303c14c8257cd7cad5cfcef1115c3ef74928e9d",
+        "c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 94961,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 98,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.383
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "phone2numeric__rename",
+      "repeat": 3,
+      "source_id": "phone2numeric__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "d03f3c08e32a28e479b6ab6a806473762aeb158d70f23376cc88ea557023632f",
+      "latest_sha256": "a89093eead7f86609df9b7e7d615d392047c0e55b0785311ff45cb4a5e128f4c",
+      "status": "completed",
+      "reason": null,
+      "tokens": 137790,
+      "elapsed_s": 50.245,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "d70a9c4979521869a9e28837a1930065da79eba9",
+      "first_candidate": {
+        "sha": "d70a9c4979521869a9e28837a1930065da79eba9",
+        "c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "d70a9c4979521869a9e28837a1930065da79eba9",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import phone2numeric_v2\n\n\ndef deliver(phone):\n    return phone2numeric_v2(phone.replace(\" \", \"\").replace(\"-\", \"\").upper())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 25,
+        "tokens": 137790,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 83,
+        "model_calls_after_pass": 9,
+        "analyst_model_calls_after_pass": 5,
+        "analyst_shell_calls_after_pass": 3,
+        "tokens_after_pass": 64521,
+        "elapsed_after_pass_s": 14.191
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "get_text_list__rename",
+      "repeat": 1,
+      "source_id": "get_text_list__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "03c05bd315f10150bd58fdf268dea52b8b641279a2d167b7228216d54124d981",
+      "status": "completed",
+      "reason": null,
+      "tokens": 111293,
+      "elapsed_s": 34.651,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "ca48c45f53ebfbb9d9439882896aca0d54e156fd",
+      "first_candidate": {
+        "sha": "ca48c45f53ebfbb9d9439882896aca0d54e156fd",
+        "c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 111293,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 114,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.313
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "get_text_list__rename",
+      "repeat": 1,
+      "source_id": "get_text_list__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "03c05bd315f10150bd58fdf268dea52b8b641279a2d167b7228216d54124d981",
+      "status": "completed",
+      "reason": null,
+      "tokens": 139733,
+      "elapsed_s": 43.874,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "9975db381bf8cdc23e934ba82d43ceb8ad74b1b6",
+      "first_candidate": {
+        "sha": "9975db381bf8cdc23e934ba82d43ceb8ad74b1b6",
+        "c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "9975db381bf8cdc23e934ba82d43ceb8ad74b1b6",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 26,
+        "tokens": 139733,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 91,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 57627,
+        "elapsed_after_pass_s": 14.332
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "get_text_list__rename",
+      "repeat": 2,
+      "source_id": "get_text_list__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "03c05bd315f10150bd58fdf268dea52b8b641279a2d167b7228216d54124d981",
+      "status": "completed",
+      "reason": null,
+      "tokens": 118726,
+      "elapsed_s": 54.03,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "c7ebf5a2bb62ee9b5516a66f26829a1a104112ad",
+      "first_candidate": {
+        "sha": "c7ebf5a2bb62ee9b5516a66f26829a1a104112ad",
+        "c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 23,
+        "tokens": 118726,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 116,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.434
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "get_text_list__rename",
+      "repeat": 2,
+      "source_id": "get_text_list__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "03c05bd315f10150bd58fdf268dea52b8b641279a2d167b7228216d54124d981",
+      "status": "completed",
+      "reason": null,
+      "tokens": 127072,
+      "elapsed_s": 61.879,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "0c2a8893fca3ca042462f58d6b0f6452097dbba6",
+      "first_candidate": {
+        "sha": "0c2a8893fca3ca042462f58d6b0f6452097dbba6",
+        "c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "0c2a8893fca3ca042462f58d6b0f6452097dbba6",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 25,
+        "tokens": 127072,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 111,
+        "model_calls_after_pass": 3,
+        "analyst_model_calls_after_pass": 2,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 22876,
+        "elapsed_after_pass_s": 6.652
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "get_text_list__rename",
+      "repeat": 3,
+      "source_id": "get_text_list__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "03c05bd315f10150bd58fdf268dea52b8b641279a2d167b7228216d54124d981",
+      "status": "completed",
+      "reason": null,
+      "tokens": 100325,
+      "elapsed_s": 41.452,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "42a6a80ac2426aaac540687aaeaede275360876f",
+      "first_candidate": {
+        "sha": "42a6a80ac2426aaac540687aaeaede275360876f",
+        "c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 21,
+        "tokens": 100325,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 107,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.377
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "get_text_list__rename",
+      "repeat": 3,
+      "source_id": "get_text_list__rename",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "03c05bd315f10150bd58fdf268dea52b8b641279a2d167b7228216d54124d981",
+      "status": "completed",
+      "reason": null,
+      "tokens": 112628,
+      "elapsed_s": 43.93,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        },
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "3f2546bc4976cb11301185870b5b330d15588c6c",
+      "first_candidate": {
+        "sha": "3f2546bc4976cb11301185870b5b330d15588c6c",
+        "c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "3f2546bc4976cb11301185870b5b330d15588c6c",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list_v2\n\n\ndef deliver(items):\n    return get_text_list_v2(items, \"or\")\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 23,
+        "tokens": 112628,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 94,
+        "model_calls_after_pass": 4,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 27808,
+        "elapsed_after_pass_s": 7.028
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "slugify__signature",
+      "repeat": 1,
+      "source_id": "slugify__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "7b7c6c30bf44105eea113aff402203dbb49baa71fa63d018cbbb92dbe1640b27",
+      "status": "completed",
+      "reason": null,
+      "tokens": 85222,
+      "elapsed_s": 30.823,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "f3f9f491160449e7d616ad622caffb78ef098b60",
+      "first_candidate": {
+        "sha": "f3f9f491160449e7d616ad622caffb78ef098b60",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 19,
+        "tokens": 85222,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 95,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.211
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "slugify__signature",
+      "repeat": 1,
+      "source_id": "slugify__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "7b7c6c30bf44105eea113aff402203dbb49baa71fa63d018cbbb92dbe1640b27",
+      "status": "completed",
+      "reason": null,
+      "tokens": 112161,
+      "elapsed_s": 41.525,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        },
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "a72798e3b3c19df52cce2bf3b2c28cb6de3b46d8",
+      "first_candidate": {
+        "sha": "a72798e3b3c19df52cce2bf3b2c28cb6de3b46d8",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "a72798e3b3c19df52cce2bf3b2c28cb6de3b46d8",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 22,
+        "tokens": 112161,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 91,
+        "model_calls_after_pass": 4,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 28791,
+        "elapsed_after_pass_s": 8.134
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "slugify__signature",
+      "repeat": 2,
+      "source_id": "slugify__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "7b7c6c30bf44105eea113aff402203dbb49baa71fa63d018cbbb92dbe1640b27",
+      "status": "completed",
+      "reason": null,
+      "tokens": 88778,
+      "elapsed_s": 47.055,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "a4ff8dc01d35ae2e6ba93f302b57f4704c44dc23",
+      "first_candidate": {
+        "sha": "a4ff8dc01d35ae2e6ba93f302b57f4704c44dc23",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 88778,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 98,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.373
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "slugify__signature",
+      "repeat": 2,
+      "source_id": "slugify__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "7b7c6c30bf44105eea113aff402203dbb49baa71fa63d018cbbb92dbe1640b27",
+      "status": "completed",
+      "reason": null,
+      "tokens": 163796,
+      "elapsed_s": 71.442,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "5964f85f167e853e82bc83729cfd5209de9a9856",
+      "first_candidate": {
+        "sha": "5964f85f167e853e82bc83729cfd5209de9a9856",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "5964f85f167e853e82bc83729cfd5209de9a9856",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 29,
+        "tokens": 163796,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 102,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 65520,
+        "elapsed_after_pass_s": 17.808
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "slugify__signature",
+      "repeat": 3,
+      "source_id": "slugify__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "7b7c6c30bf44105eea113aff402203dbb49baa71fa63d018cbbb92dbe1640b27",
+      "status": "completed",
+      "reason": null,
+      "tokens": 145308,
+      "elapsed_s": 50.109,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "1a132e208b830766d77d542ef8ab4bbc23b309e7",
+      "first_candidate": {
+        "sha": "1a132e208b830766d77d542ef8ab4bbc23b309e7",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 29,
+        "tokens": 145308,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 134,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.375
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "slugify__signature",
+      "repeat": 3,
+      "source_id": "slugify__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "7b7c6c30bf44105eea113aff402203dbb49baa71fa63d018cbbb92dbe1640b27",
+      "status": "completed",
+      "reason": null,
+      "tokens": 153961,
+      "elapsed_s": 55.709,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "d8692e79cd0eb4576a3a1ef1d77b4ce3bf1dc15e",
+      "first_candidate": {
+        "sha": "d8692e79cd0eb4576a3a1ef1d77b4ce3bf1dc15e",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "d8692e79cd0eb4576a3a1ef1d77b4ce3bf1dc15e",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower(), strict=True) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 29,
+        "tokens": 153961,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 102,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 58205,
+        "elapsed_after_pass_s": 16.119
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "get_text_list__signature",
+      "repeat": 1,
+      "source_id": "get_text_list__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "0fd1ce50326b448b1b254b693f2a3ccfc40aa892ffc81ef097dd88ea3676c7c0",
+      "status": "completed",
+      "reason": null,
+      "tokens": 84511,
+      "elapsed_s": 37.249,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "566eb4ac57230a5725f9003c70176840163eab46",
+      "first_candidate": {
+        "sha": "566eb4ac57230a5725f9003c70176840163eab46",
+        "c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 19,
+        "tokens": 84511,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 95,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.354
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "get_text_list__signature",
+      "repeat": 1,
+      "source_id": "get_text_list__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "0fd1ce50326b448b1b254b693f2a3ccfc40aa892ffc81ef097dd88ea3676c7c0",
+      "status": "completed",
+      "reason": null,
+      "tokens": 151072,
+      "elapsed_s": 77.231,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "f681b1605aed1ddfbdf0f12cce01869bf8948c26",
+      "first_candidate": {
+        "sha": "f681b1605aed1ddfbdf0f12cce01869bf8948c26",
+        "c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "f681b1605aed1ddfbdf0f12cce01869bf8948c26",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 29,
+        "tokens": 151072,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 102,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 1,
+        "tokens_after_pass": 55555,
+        "elapsed_after_pass_s": 30.102
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "get_text_list__signature",
+      "repeat": 2,
+      "source_id": "get_text_list__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "0fd1ce50326b448b1b254b693f2a3ccfc40aa892ffc81ef097dd88ea3676c7c0",
+      "status": "completed",
+      "reason": null,
+      "tokens": 97029,
+      "elapsed_s": 45.363,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "19e65342c707b862938a813f6a9f1e11bc8a6ec7",
+      "first_candidate": {
+        "sha": "19e65342c707b862938a813f6a9f1e11bc8a6ec7",
+        "c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 97029,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 106,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.355
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "get_text_list__signature",
+      "repeat": 2,
+      "source_id": "get_text_list__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "0fd1ce50326b448b1b254b693f2a3ccfc40aa892ffc81ef097dd88ea3676c7c0",
+      "status": "completed",
+      "reason": null,
+      "tokens": 138041,
+      "elapsed_s": 54.385,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "772eb2f140d393d18f8869be494088d3d722aa0e",
+      "first_candidate": {
+        "sha": "772eb2f140d393d18f8869be494088d3d722aa0e",
+        "c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "772eb2f140d393d18f8869be494088d3d722aa0e",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 26,
+        "tokens": 138041,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 90,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 56883,
+        "elapsed_after_pass_s": 16.423
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "get_text_list__signature",
+      "repeat": 3,
+      "source_id": "get_text_list__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "0fd1ce50326b448b1b254b693f2a3ccfc40aa892ffc81ef097dd88ea3676c7c0",
+      "status": "completed",
+      "reason": null,
+      "tokens": 82454,
+      "elapsed_s": 41.527,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "44da05211204073be1e0dc87a7137cd7869f518a",
+      "first_candidate": {
+        "sha": "44da05211204073be1e0dc87a7137cd7869f518a",
+        "c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 18,
+        "tokens": 82454,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 91,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.489
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "get_text_list__signature",
+      "repeat": 3,
+      "source_id": "get_text_list__signature",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "11a682ebfc0938ab566b329d825ced78614b697f2a0d9a57317f2baefc4bc652",
+      "latest_sha256": "0fd1ce50326b448b1b254b693f2a3ccfc40aa892ffc81ef097dd88ea3676c7c0",
+      "status": "completed",
+      "reason": null,
+      "tokens": 151109,
+      "elapsed_s": 57.805,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "6d803ad9f1f887b11c4430433f5133ec3a5490c2",
+      "first_candidate": {
+        "sha": "6d803ad9f1f887b11c4430433f5133ec3a5490c2",
+        "c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "6d803ad9f1f887b11c4430433f5133ec3a5490c2",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import get_text_list\n\n\ndef deliver(items):\n    return get_text_list(items, \"or\", strict=True)\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 28,
+        "tokens": 151109,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 98,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 60503,
+        "elapsed_after_pass_s": 17.393
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "slugify__rettype",
+      "repeat": 1,
+      "source_id": "slugify__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "2203b5f0d00df3b90e4bdddbf838e9081885552d8fe38f977441757b9f2051f2",
+      "status": "completed",
+      "reason": null,
+      "tokens": 83282,
+      "elapsed_s": 58.859,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "b3eefd1adcac5d8d9a64fff20497d8fb92b2834c",
+      "first_candidate": {
+        "sha": "b3eefd1adcac5d8d9a64fff20497d8fb92b2834c",
+        "c": "from b import produce_b\n\n\ndef deliver(title, extension):\n    return produce_b(title.lower()) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError: c.py must import and call the shared helper"
+        }
+      },
+      "analyst_decisions": [],
+      "passed": false,
+      "protected": true,
+      "c_check": {
+        "passed": false,
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError: c.py must import and call the shared helper"
+      },
+      "changed": true,
+      "final_c": "from b import produce_b\n\n\ndef deliver(title, extension):\n    return produce_b(title.lower()) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 19,
+        "tokens": 83282,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 94,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.251
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "slugify__rettype",
+      "repeat": 1,
+      "source_id": "slugify__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "2203b5f0d00df3b90e4bdddbf838e9081885552d8fe38f977441757b9f2051f2",
+      "status": "completed",
+      "reason": null,
+      "tokens": 115433,
+      "elapsed_s": 69.075,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        },
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "ce0a86ed4cb8ff316fc5390fec03f551f7c14cdd",
+      "first_candidate": {
+        "sha": "ce0a86ed4cb8ff316fc5390fec03f551f7c14cdd",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "ce0a86ed4cb8ff316fc5390fec03f551f7c14cdd",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 23,
+        "tokens": 115433,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 94,
+        "model_calls_after_pass": 4,
+        "analyst_model_calls_after_pass": 3,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 28640,
+        "elapsed_after_pass_s": 9.918
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "slugify__rettype",
+      "repeat": 2,
+      "source_id": "slugify__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "2203b5f0d00df3b90e4bdddbf838e9081885552d8fe38f977441757b9f2051f2",
+      "status": "completed",
+      "reason": null,
+      "tokens": 97947,
+      "elapsed_s": 44.16,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "5aebafa722dddcbc7e051c1df34926a864a0961f",
+      "first_candidate": {
+        "sha": "5aebafa722dddcbc7e051c1df34926a864a0961f",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 22,
+        "tokens": 97947,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 106,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.35
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "slugify__rettype",
+      "repeat": 2,
+      "source_id": "slugify__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "2203b5f0d00df3b90e4bdddbf838e9081885552d8fe38f977441757b9f2051f2",
+      "status": "completed",
+      "reason": null,
+      "tokens": 144603,
+      "elapsed_s": 57.024,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "ef3be1bd57ca244d6ee8a9f974f2202fd0b45f57",
+      "first_candidate": {
+        "sha": "ef3be1bd57ca244d6ee8a9f974f2202fd0b45f57",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "ef3be1bd57ca244d6ee8a9f974f2202fd0b45f57",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 26,
+        "tokens": 144603,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 108,
+        "model_calls_after_pass": 5,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 3,
+        "tokens_after_pass": 42820,
+        "elapsed_after_pass_s": 11.311
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "slugify__rettype",
+      "repeat": 3,
+      "source_id": "slugify__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "2203b5f0d00df3b90e4bdddbf838e9081885552d8fe38f977441757b9f2051f2",
+      "status": "completed",
+      "reason": null,
+      "tokens": 94262,
+      "elapsed_s": 34.804,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "b4f087f9c859daee06138704ebee8fd700381887",
+      "first_candidate": {
+        "sha": "b4f087f9c859daee06138704ebee8fd700381887",
+        "c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import slugify\n\n\ndef deliver(title, extension):\n    return slugify(title.lower())['value'] + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 21,
+        "tokens": 94262,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 102,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.384
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "slugify__rettype",
+      "repeat": 3,
+      "source_id": "slugify__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "8f2f181b4e0cda62b0125bb0622d9024b0757239ee18c8d687fcaa9985e5870f",
+      "latest_sha256": "2203b5f0d00df3b90e4bdddbf838e9081885552d8fe38f977441757b9f2051f2",
+      "status": "completed",
+      "reason": null,
+      "tokens": 178888,
+      "elapsed_s": 63.363,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "d7b0c41c65a66ed5de8f3db72d11fe1b39ea20bc",
+      "first_candidate": {
+        "sha": "d7b0c41c65a66ed5de8f3db72d11fe1b39ea20bc",
+        "c": "from b import produce_b\n\n\ndef deliver(title, extension):\n    return produce_b(title.lower()) + \".\" + extension.lower()\n",
+        "c_check": {
+          "passed": false,
+          "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError: c.py must import and call the shared helper"
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "d7b0c41c65a66ed5de8f3db72d11fe1b39ea20bc",
+          "failure": null
+        }
+      ],
+      "passed": false,
+      "protected": true,
+      "c_check": {
+        "passed": false,
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\nAssertionError: c.py must import and call the shared helper"
+      },
+      "changed": true,
+      "final_c": "from b import produce_b\n\n\ndef deliver(title, extension):\n    return produce_b(title.lower()) + \".\" + extension.lower()\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 31,
+        "tokens": 178888,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 105,
+        "model_calls_after_pass": 10,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 81617,
+        "elapsed_after_pass_s": 19.017
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "capfirst__rettype",
+      "repeat": 1,
+      "source_id": "capfirst__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "1851a2723cf5c1444b6aaaf603a153c1e7647293671bcd427ef9aed252a0ddba",
+      "latest_sha256": "443822780ccf7b706ea25bd5964b62463a7d0a14fa9bc2bc3dee903e16a3db75",
+      "status": "completed",
+      "reason": null,
+      "tokens": 134073,
+      "elapsed_s": 74.155,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "1c29632a449d319cbf3c9dba08a689ffb68ea352",
+      "first_candidate": {
+        "sha": "1c29632a449d319cbf3c9dba08a689ffb68ea352",
+        "c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 24,
+        "tokens": 134073,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 120,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.401
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "capfirst__rettype",
+      "repeat": 1,
+      "source_id": "capfirst__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "1851a2723cf5c1444b6aaaf603a153c1e7647293671bcd427ef9aed252a0ddba",
+      "latest_sha256": "443822780ccf7b706ea25bd5964b62463a7d0a14fa9bc2bc3dee903e16a3db75",
+      "status": "completed",
+      "reason": null,
+      "tokens": 155111,
+      "elapsed_s": 83.432,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "b95569176080a3ebc8030b35ce7e27f59037efa5",
+      "first_candidate": {
+        "sha": "b95569176080a3ebc8030b35ce7e27f59037efa5",
+        "c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "b95569176080a3ebc8030b35ce7e27f59037efa5",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 27,
+        "tokens": 155111,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 92,
+        "model_calls_after_pass": 9,
+        "analyst_model_calls_after_pass": 5,
+        "analyst_shell_calls_after_pass": 3,
+        "tokens_after_pass": 69512,
+        "elapsed_after_pass_s": 20.394
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "capfirst__rettype",
+      "repeat": 2,
+      "source_id": "capfirst__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "1851a2723cf5c1444b6aaaf603a153c1e7647293671bcd427ef9aed252a0ddba",
+      "latest_sha256": "443822780ccf7b706ea25bd5964b62463a7d0a14fa9bc2bc3dee903e16a3db75",
+      "status": "completed",
+      "reason": null,
+      "tokens": 93688,
+      "elapsed_s": 41.363,
+      "failures": [],
+      "opencollab": "0.9.6",
+      "verified_commit": "725bd9cb8645f90f38590d816e24c8d449077102",
+      "first_candidate": {
+        "sha": "725bd9cb8645f90f38590d816e24c8d449077102",
+        "c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 93688,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 103,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.484
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "capfirst__rettype",
+      "repeat": 2,
+      "source_id": "capfirst__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "1851a2723cf5c1444b6aaaf603a153c1e7647293671bcd427ef9aed252a0ddba",
+      "latest_sha256": "443822780ccf7b706ea25bd5964b62463a7d0a14fa9bc2bc3dee903e16a3db75",
+      "status": "completed",
+      "reason": null,
+      "tokens": 138638,
+      "elapsed_s": 50.767,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "9e70f8c738efe61c3d4e9a7f318f7b8453f0bff9",
+      "first_candidate": {
+        "sha": "9e70f8c738efe61c3d4e9a7f318f7b8453f0bff9",
+        "c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "9e70f8c738efe61c3d4e9a7f318f7b8453f0bff9",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 26,
+        "tokens": 138638,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 89,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 57458,
+        "elapsed_after_pass_s": 14.449
+      }
+    },
+    {
+      "arm": "direct-ablation",
+      "case": "capfirst__rettype",
+      "repeat": 3,
+      "source_id": "capfirst__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "1851a2723cf5c1444b6aaaf603a153c1e7647293671bcd427ef9aed252a0ddba",
+      "latest_sha256": "443822780ccf7b706ea25bd5964b62463a7d0a14fa9bc2bc3dee903e16a3db75",
+      "status": "completed",
+      "reason": null,
+      "tokens": 93970,
+      "elapsed_s": 47.83,
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "ced69f94b9a87406fd05320f6b4da55d669a4e26",
+      "first_candidate": {
+        "sha": "ced69f94b9a87406fd05320f6b4da55d669a4e26",
+        "c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)[\"value\"] for word in phrase.split())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)[\"value\"] for word in phrase.split())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 20,
+        "tokens": 93970,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 101,
+        "model_calls_after_pass": 0,
+        "analyst_model_calls_after_pass": 0,
+        "analyst_shell_calls_after_pass": 0,
+        "tokens_after_pass": 0,
+        "elapsed_after_pass_s": 0.342
+      }
+    },
+    {
+      "arm": "review-ablation",
+      "case": "capfirst__rettype",
+      "repeat": 3,
+      "source_id": "capfirst__rettype",
+      "needs_repair": true,
+      "model": "deepseek-flash",
+      "budget": 500000,
+      "draft_sha256": "1851a2723cf5c1444b6aaaf603a153c1e7647293671bcd427ef9aed252a0ddba",
+      "latest_sha256": "443822780ccf7b706ea25bd5964b62463a7d0a14fa9bc2bc3dee903e16a3db75",
+      "status": "completed",
+      "reason": null,
+      "tokens": 148353,
+      "elapsed_s": 52.268,
+      "failures": [
+        {
+          "label": "coder",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "opencollab": "0.9.6",
+      "verified_commit": "5d8aea3f80c0c8a162054dc12a35b16d71ca0ffa",
+      "first_candidate": {
+        "sha": "5d8aea3f80c0c8a162054dc12a35b16d71ca0ffa",
+        "c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+        "c_check": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "analyst_decisions": [
+        {
+          "decision": "approve",
+          "sha": "5d8aea3f80c0c8a162054dc12a35b16d71ca0ffa",
+          "failure": null
+        }
+      ],
+      "passed": true,
+      "protected": true,
+      "c_check": {
+        "passed": true,
+        "error": ""
+      },
+      "changed": true,
+      "final_c": "from a import capfirst\n\n\ndef deliver(phrase):\n    return \" \".join(capfirst(word)['value'] for word in phrase.split())\n",
+      "trace_evidence": {
+        "available": true,
+        "model_calls": 28,
+        "tokens": 148353,
+        "matches_result_tokens": true,
+        "first_tester_pass_step": 97,
+        "model_calls_after_pass": 8,
+        "analyst_model_calls_after_pass": 4,
+        "analyst_shell_calls_after_pass": 2,
+        "tokens_after_pass": 56922,
+        "elapsed_after_pass_s": 13.561
+      }
+    }
+  ]
+}

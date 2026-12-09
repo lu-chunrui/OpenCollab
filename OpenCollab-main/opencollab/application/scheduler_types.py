@@ -8,10 +8,22 @@ bootstrap factories.
 
 from __future__ import annotations
 
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import TypedDict
 
 from opencollab.domain.session import SessionPhase
+
+
+@dataclass(frozen=True)
+class TeamMessageDecision:
+    """Consume a teammate message, optionally settling the run with verified delivery."""
+
+    reply: str
+    delivery: str | None = None
+
+
+TeamMessageHandler = Callable[[str | None, str | None, str, str], Awaitable[TeamMessageDecision | None]]
 
 
 class DuplicateSpawnError(RuntimeError):

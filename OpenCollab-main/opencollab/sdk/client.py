@@ -13,6 +13,7 @@ from typing import Any
 
 from opencollab.application.isolation import isolation_name
 from opencollab.application.run_control import RunControl
+from opencollab.application.scheduler_types import TeamMessageHandler
 from opencollab.bootstrap.config import _optional_string, build_config, resolve_provider_base_url
 from opencollab.bootstrap.environment_profiles import environment_cleanup_timeout
 from opencollab.bootstrap.programmatic import (
@@ -328,6 +329,8 @@ class OpenCollab:
         use_worktrees: bool = True,
         isolation: str | None = None,
         prebuild_team: bool = False,
+        seat_budget: str = "shared",
+        team_message_handler: TeamMessageHandler | None = None,
         allow_unisolated_shell: bool | None = None,
         max_steps: int | None = SESSION_MAX_STEPS,
         serialize_turns: bool = False,
@@ -348,9 +351,15 @@ class OpenCollab:
         edges. A parent waiting for spawn_with_review yields to its children before
         resuming. The setting is recorded under assigned.topology_nodes.
 
-        ``budget`` supplies the shared token pool. Per-role ``budget.tokens`` in a
+        ``budget`` supplies the team token pool. Prebuilt seats take turns using
+        its current balance by default. ``seat_budget="equal"`` gives each seat a
+        cumulative cap of budget divided by seats. Per-role ``budget.tokens`` in a
         team configuration instead defines independent allowances and their total.
         Combining those allowances with an explicit budget raises ValueError.
+
+        ``team_message_handler`` may consume a teammate message before delivery.
+        A verified delivery returned by the handler settles the team run. The
+        handler runs only on a prebuilt team with serialized turns.
 
         ``record_delivery_tree`` adds ``metrics["tree_snapshots"]`` for agent 0's
         tree before turns and at accepted messages. Serialized boundaries support
@@ -391,6 +400,8 @@ class OpenCollab:
                     "environment_providers": self._environment_providers}
                    if isolation is not None or self._environment_providers else {}),
                 prebuild_team=prebuild_team,
+                seat_budget=seat_budget,
+                **({"team_message_handler": team_message_handler} if team_message_handler is not None else {}),
                 allow_unisolated_shell=allow_unisolated_shell,
                 max_steps=resolved_team_max_steps,
                 serialize_turns=serialize_turns,

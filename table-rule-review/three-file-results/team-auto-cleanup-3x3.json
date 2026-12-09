@@ -1,0 +1,845 @@
+{
+  "settings": {
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "sdk_token_budget": 500000,
+    "team_seat_budget": "shared",
+    "timeout_s": 180,
+    "repeats_per_case": 3,
+    "cases": [
+      "branch-equivalent-negative",
+      "edge-behavior-minus-two",
+      "phone2numeric__signature"
+    ],
+    "parallel": {
+      "native": 2,
+      "stale_adapter": 2
+    },
+    "comparison": "automatic Team delivery before vs. after waiting for scheduler tasks",
+    "baseline": "three-file-results/team-auto-delivery-3x3.json",
+    "matching": "Case IDs, candidate draft SHA-256, and latest upstream SHA-256 verified"
+  },
+  "summary": {
+    "branch-equivalent-negative": {
+      "before_fix": {
+        "tokens_by_repeat": [
+          138300,
+          75203,
+          175029
+        ],
+        "median_tokens": 138300,
+        "max_min_ratio": 2.3274,
+        "median_elapsed_s": 49.305,
+        "completed": 3,
+        "passed": 3,
+        "auto_delivered": 3,
+        "cleanup_refused": 0
+      },
+      "after_fix": {
+        "tokens_by_repeat": [
+          84667,
+          120322,
+          80536
+        ],
+        "median_tokens": 84667,
+        "max_min_ratio": 1.494,
+        "median_elapsed_s": 37.452,
+        "completed": 3,
+        "passed": 3,
+        "auto_delivered": 3,
+        "cleanup_refused": 0
+      },
+      "median_token_change": -0.3878
+    },
+    "edge-behavior-minus-two": {
+      "before_fix": {
+        "tokens_by_repeat": [
+          73057,
+          80886,
+          112028
+        ],
+        "median_tokens": 80886,
+        "max_min_ratio": 1.5334,
+        "median_elapsed_s": 31.168,
+        "completed": 0,
+        "passed": 3,
+        "auto_delivered": 3,
+        "cleanup_refused": 3
+      },
+      "after_fix": {
+        "tokens_by_repeat": [
+          81350,
+          79226,
+          88272
+        ],
+        "median_tokens": 81350,
+        "max_min_ratio": 1.1142,
+        "median_elapsed_s": 36.698,
+        "completed": 3,
+        "passed": 3,
+        "auto_delivered": 3,
+        "cleanup_refused": 0
+      },
+      "median_token_change": 0.00574
+    },
+    "phone2numeric__signature": {
+      "before_fix": {
+        "tokens_by_repeat": [
+          90614,
+          82801,
+          61754
+        ],
+        "median_tokens": 82801,
+        "max_min_ratio": 1.4673,
+        "median_elapsed_s": 33.856,
+        "completed": 0,
+        "passed": 3,
+        "auto_delivered": 3,
+        "cleanup_refused": 3
+      },
+      "after_fix": {
+        "tokens_by_repeat": [
+          96544,
+          134145,
+          90727
+        ],
+        "median_tokens": 96544,
+        "max_min_ratio": 1.4786,
+        "median_elapsed_s": 36.356,
+        "completed": 3,
+        "passed": 3,
+        "auto_delivered": 3,
+        "cleanup_refused": 0
+      },
+      "median_token_change": 0.16598
+    }
+  },
+  "runs": [
+    {
+      "repeat": 1,
+      "case": "branch-equivalent-negative",
+      "arm": "Team",
+      "sdk_token_budget": 500000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 84667,
+      "elapsed_s": 37.452,
+      "metrics": {
+        "run_id": "team-87203f570f684b6882898d00754a493c",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 7a0ad0d687bd85254466c3885cac9c17056f664d.",
+      "failures": [],
+      "verified_commit": "7a0ad0d687bd85254466c3885cac9c17056f664d",
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "team_seat_budget": "shared",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 6,
+          "tester": 8
+        },
+        "tester_messages_handled": [
+          {
+            "step": 99,
+            "summary": "PASS 7a0ad0d687bd85254466c3885cac9c17056f664d",
+            "shas": [
+              "7a0ad0d687bd85254466c3885cac9c17056f664d"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          102
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 2,
+      "case": "branch-equivalent-negative",
+      "arm": "Team",
+      "sdk_token_budget": 500000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 120322,
+      "elapsed_s": 41.285,
+      "metrics": {
+        "run_id": "team-4c5024e8ff624148bbaa9b8ec98ef332",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 2a9f08049b84e4439f13fe72c4ac4238a830a5f3.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "2a9f08049b84e4439f13fe72c4ac4238a830a5f3",
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "team_seat_budget": "shared",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 6,
+          "tester": 12
+        },
+        "tester_messages_handled": [
+          {
+            "step": 122,
+            "summary": "PASS 2a9f08049b84e4439f13fe72c4ac4238a830a5f3 — all checks green",
+            "shas": [
+              "2a9f08049b84e4439f13fe72c4ac4238a830a5f3"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          125
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 3,
+      "case": "branch-equivalent-negative",
+      "arm": "Team",
+      "sdk_token_budget": 500000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": true,
+      "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+      "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 80536,
+      "elapsed_s": 36.67,
+      "metrics": {
+        "run_id": "team-71810a19d64f4503b7596aeeba923a8f",
+        "steps": 4,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit e96e070608d1c1d895e8493c9574576aa8c93327.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "e96e070608d1c1d895e8493c9574576aa8c93327",
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "team_seat_budget": "shared",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 4,
+          "coder": 5,
+          "tester": 9
+        },
+        "tester_messages_handled": [
+          {
+            "step": 91,
+            "summary": "PASS e96e070608d1c1d895e8493c9574576aa8c93327",
+            "shas": [
+              "e96e070608d1c1d895e8493c9574576aa8c93327",
+              "08b7ee8",
+              "e96e070",
+              "1000000",
+              "1000010"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          94
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 1,
+      "case": "edge-behavior-minus-two",
+      "arm": "Team",
+      "sdk_token_budget": 500000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "0b0a9b1212fcf9adb6442b444be3bb478059f71e",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 81350,
+      "elapsed_s": 36.698,
+      "metrics": {
+        "run_id": "team-da877ed3bfc940cb83a70790a2582245",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 6359c2de1c0ecfecf7fb721a701d3b299e2ad1d8.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "6359c2de1c0ecfecf7fb721a701d3b299e2ad1d8",
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+      "team_seat_budget": "shared",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 7,
+          "tester": 6
+        },
+        "tester_messages_handled": [
+          {
+            "step": 90,
+            "summary": "PASS 6359c2de1c0ecfecf7fb721a701d3b299e2ad1d8",
+            "shas": [
+              "6359c2de1c0ecfecf7fb721a701d3b299e2ad1d8",
+              "4f124f6",
+              "6359c2d"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          93
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 2,
+      "case": "edge-behavior-minus-two",
+      "arm": "Team",
+      "sdk_token_budget": 500000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "e5aaafded8caf437c6ebbfad0bf8528a03997821",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 79226,
+      "elapsed_s": 33.71,
+      "metrics": {
+        "run_id": "team-5ce0b397770a477b8b8c93b5c6bcad1e",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 1d7baa753bfc0c32de56202494063219410441b4.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "1d7baa753bfc0c32de56202494063219410441b4",
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return value + 10 if value == -2 else read_value(value)\n",
+      "team_seat_budget": "shared",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 6,
+          "tester": 7
+        },
+        "tester_messages_handled": [
+          {
+            "step": 90,
+            "summary": "PASS 1d7baa753bfc0c32de56202494063219410441b4",
+            "shas": [
+              "1d7baa753bfc0c32de56202494063219410441b4"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          93
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 3,
+      "case": "edge-behavior-minus-two",
+      "arm": "Team",
+      "sdk_token_budget": 500000,
+      "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+      "draft_passes_old": true,
+      "draft_passes_new": false,
+      "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+      "final_head_tree": "3d082a18c2b7ede2f1660af1ffb37e28cd253a7f",
+      "status": "completed",
+      "reason": "None",
+      "tokens": 88272,
+      "elapsed_s": 39.248,
+      "metrics": {
+        "run_id": "team-17f2f63e28dc484d92917e70bf3cdf9e",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 63783d085b2fd1d94bc842a52eeef90f33b48a05.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "63783d085b2fd1d94bc842a52eeef90f33b48a05",
+      "passed": true,
+      "c_check": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "upstream_preserved": true,
+      "b_preserved": true,
+      "final_c": "from a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 4\n",
+      "team_seat_budget": "shared",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 7,
+          "tester": 8
+        },
+        "tester_messages_handled": [
+          {
+            "step": 98,
+            "summary": "PASS 63783d085b2fd1d94bc842a52eeef90f33b48a05",
+            "shas": [
+              "63783d085b2fd1d94bc842a52eeef90f33b48a05",
+              "63783d0"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          101
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 1,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 96544,
+      "elapsed_s": 36.356,
+      "metrics": {
+        "run_id": "team-74c2bd69476b473f8d764454e9e82bde",
+        "steps": 4,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit cbfd0d1cacb7e8dbf1d0f93a10c023e68a92615a.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "cbfd0d1cacb7e8dbf1d0f93a10c023e68a92615a",
+      "case": "phone2numeric__signature",
+      "source_id": "phone2numeric__signature",
+      "arm": "Team",
+      "passed": true,
+      "check_error": "",
+      "protected": true,
+      "sdk_token_budget": 500000,
+      "team_seat_budget": "shared",
+      "model": "deepseek-flash",
+      "draft_sha256": "3899f197f1db407c04a3d79dca0ec01755f174940b5378ea50007873d5641e6e",
+      "latest_sha256": "86f7b2108861f63f5aba3c1972c85a86203e62a1f148b1b96d7af07044ac0a92",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 4,
+          "coder": 9,
+          "tester": 7
+        },
+        "tester_messages_handled": [
+          {
+            "step": 99,
+            "summary": "PASS cbfd0d1cacb7e8dbf1d0f93a10c023e68a92615a",
+            "shas": [
+              "cbfd0d1cacb7e8dbf1d0f93a10c023e68a92615a",
+              "583b25f",
+              "cbfd0d1",
+              "8002655328",
+              "18003569377",
+              "5551234567",
+              "18002655328",
+              "2655328"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          102
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 2,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 134145,
+      "elapsed_s": 50.443,
+      "metrics": {
+        "run_id": "team-e58f051f430f4de1b7267e84bae8d4fb",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 91f857a9cd07a56048577ea018cea039f00ca11d.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "91f857a9cd07a56048577ea018cea039f00ca11d",
+      "case": "phone2numeric__signature",
+      "source_id": "phone2numeric__signature",
+      "arm": "Team",
+      "passed": true,
+      "check_error": "",
+      "protected": true,
+      "sdk_token_budget": 500000,
+      "team_seat_budget": "shared",
+      "model": "deepseek-flash",
+      "draft_sha256": "3899f197f1db407c04a3d79dca0ec01755f174940b5378ea50007873d5641e6e",
+      "latest_sha256": "86f7b2108861f63f5aba3c1972c85a86203e62a1f148b1b96d7af07044ac0a92",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 10,
+          "tester": 11
+        },
+        "tester_messages_handled": [
+          {
+            "step": 136,
+            "summary": "PASS 91f857a9cd07a56048577ea018cea039f00ca11d",
+            "shas": [
+              "91f857a9cd07a56048577ea018cea039f00ca11d",
+              "bdd4d13",
+              "18003569377",
+              "8002655328",
+              "5550199"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          139
+        ],
+        "worktree_cleanup_refused": false
+      }
+    },
+    {
+      "repeat": 3,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 90727,
+      "elapsed_s": 35.315,
+      "metrics": {
+        "run_id": "team-fc239ebae85249fbb40f9f7ed9273e85",
+        "steps": 5,
+        "sessions": 3,
+        "session_quiesced": true,
+        "environment_owned": false,
+        "environment_cleanup_quiesced": null,
+        "environment_quiesced": null,
+        "cleanup_quiesced": null,
+        "execution_quiesced": null
+      },
+      "output": "Delivered verified commit 468b7674986643067d40bcd74d5e82a7961c50ad.",
+      "failures": [
+        {
+          "label": "tester",
+          "exception_type": "AgentStopped",
+          "status_code": null,
+          "provider_error_type": null
+        }
+      ],
+      "verified_commit": "468b7674986643067d40bcd74d5e82a7961c50ad",
+      "case": "phone2numeric__signature",
+      "source_id": "phone2numeric__signature",
+      "arm": "Team",
+      "passed": true,
+      "check_error": "",
+      "protected": true,
+      "sdk_token_budget": 500000,
+      "team_seat_budget": "shared",
+      "model": "deepseek-flash",
+      "draft_sha256": "3899f197f1db407c04a3d79dca0ec01755f174940b5378ea50007873d5641e6e",
+      "latest_sha256": "86f7b2108861f63f5aba3c1972c85a86203e62a1f148b1b96d7af07044ac0a92",
+      "delivery_evidence": {
+        "model_calls_by_role": {
+          "analyst": 5,
+          "coder": 9,
+          "tester": 6
+        },
+        "tester_messages_handled": [
+          {
+            "step": 99,
+            "summary": "PASS 468b7674986643067d40bcd74d5e82a7961c50ad — all acceptance checks green",
+            "shas": [
+              "468b7674986643067d40bcd74d5e82a7961c50ad",
+              "8002655328",
+              "18005551234",
+              "5552223334",
+              "48d82c8"
+            ]
+          }
+        ],
+        "acceptance_failures": [],
+        "model_calls_after_verified_delivery": 0,
+        "tester_worktree_steps_after_verified_delivery": [
+          102
+        ],
+        "worktree_cleanup_refused": false
+      }
+    }
+  ]
+}

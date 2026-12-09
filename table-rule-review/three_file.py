@@ -3,8 +3,10 @@
 import argparse
 import ast
 import asyncio
+from inspect import Parameter, signature
 import json
 from pathlib import Path
+import platform
 from statistics import median
 from time import perf_counter
 from types import ModuleType, SimpleNamespace
@@ -18,14 +20,23 @@ from workflow import CONCURRENCY, TIMEOUT, TOTAL_BUDGET, notification, patch, re
 
 
 POLICIES = ("late", "always", "impact")
+BENCHMARK_POLICIES = ("single", "always", "impact", "draft-impact")
+BENCHMARK_CASES = ("b-only", "required-keyword", "edge-behavior-minus-two",
+                   "branch-equivalent-negative", "dual-dependency-uplift")
 HELPERS = {"read_value", "read_current", "bump"}
 RULES = (
     "只提交 Python 源码，不要用 Markdown 代码块。只用简短的函数、赋值、条件、返回、"
-    "简单整数加减和字典下标。不要添加注解、文档字符串、循环或其他导入。"
+    "简单整数加减和字典下标。不要添加注解、文档字符串或循环。"
+    "上游助手的定义只放在 a.py。b.py 和 c.py 必须用 from a import 助手名（无别名）直接导入并调用助手，"
+    "并分别只定义 produce_b(value) 或 produce_c(value)。不能使用 import a 或其他导入。"
 )
 CODE_FIELD = {"type": "string", "minLength": 1, "maxLength": 2400}
 CODE = record(code=CODE_FIELD)
 B_CODE = record(code=CODE_FIELD, a_patch={"type": "string", "maxLength": 2400})
+SINGLE_CODE = record(a_v2=CODE_FIELD, a_latest=CODE_FIELD, b=CODE_FIELD, c=CODE_FIELD)
+A_TASK = "把 read_value(value) 更新为返回 value + 10，把 bump(value) 更新为返回 value + 1。"
+C_TASK = "produce_c(value) 必须调用 a.py 中的共享助手，并返回整数 value + 10。"
+CHECK_ERRORS = (SyntaxError, AttributeError, ImportError, NameError, TypeError, ValueError, KeyError)
 
 
 # The evaluator accepts a small, bounded Python subset for these arithmetic tasks.
@@ -108,8 +119,105 @@ def check(upstream: str, source: str, role: str, increment: int) -> dict:
         passed = bump_ok and all(type(value) is int and value == wanted for value, wanted in zip(actual, expected))
         observed = [value if type(value) is int else f"<返回类型 {type(value).__name__}>" for value in actual]
         return {"passed": passed, "actual": observed, "expected": expected}
-    except (SyntaxError, AttributeError, ImportError, NameError, TypeError, ValueError, KeyError) as error:
+    except CHECK_ERRORS as error:
         return {"passed": False, "error": str(error)}
+
+
+def helper_outputs(function, parameters, use_defaults):
+    results = []
+    for value in SAMPLES:
+        for option in (-3, 17) if len(parameters) > 1 else (0,):
+            positional, keywords = [], {}
+            for parameter in parameters.values():
+                if use_defaults and parameter.default is not Parameter.empty:
+                    continue
+                argument = value if parameter.name == "value" else option
+                if parameter.kind is Parameter.KEYWORD_ONLY:
+                    keywords[parameter.name] = argument
+                else:
+                    positional.append(argument)
+            result = function(*positional, **keywords)
+            results.append((type(result), result))
+    return results
+
+
+def check_update(case, initial, latest):
+    """Confirm that B actually produced the case's intended upstream change."""
+    if bool(case.v3) != (initial != latest):
+        return {"passed": False, "error": "a.py 更新状态与题目不符"}
+    try:
+        actual = load_source(latest, "a")
+        expected = load_source(case.v3 or A_V2, "a")
+        names = {name for name in HELPERS if hasattr(expected, name)}
+        if names != {name for name in HELPERS if hasattr(actual, name)}:
+            return {"passed": False, "error": "a.py 导出的助手与题目不符"}
+        for name in sorted(names):
+            wanted, got = getattr(expected, name), getattr(actual, name)
+            parameters = signature(wanted).parameters
+            if signature(wanted) != signature(got):
+                return {"passed": False, "error": f"{name} 的签名与题目不符"}
+            modes = (False, True) if any(p.default is not Parameter.empty for p in parameters.values()) else (False,)
+            if any(helper_outputs(got, parameters, defaults) != helper_outputs(wanted, parameters, defaults)
+                   for defaults in modes):
+                return {"passed": False, "error": f"{name} 的行为与题目不符"}
+        if case.family in {"equivalent", "branch-equivalent"} and not notification(initial, latest, "symbol", "read_value")[0]:
+            return {"passed": False, "error": "题目要求改写 read_value 的函数体"}
+        return {"passed": True}
+    except CHECK_ERRORS as error:
+        return {"passed": False, "error": str(error)}
+
+
+def draft_notification(initial, latest, draft):
+    if initial == latest:
+        return None, "unchanged", []
+    try:
+        tree = ast.parse(draft)
+    except SyntaxError:
+        return patch(initial, latest), "draft_cannot_be_parsed", []
+    imported = {item.name for node in tree.body if isinstance(node, ast.ImportFrom)
+                and node.module == "a" and not node.level for item in node.names
+                if item.name in HELPERS and item.asname is None}
+    targets = sorted({node.func.id for node in ast.walk(tree) if isinstance(node, ast.Call)
+                      and isinstance(node.func, ast.Name) and node.func.id in imported})
+    if not targets:
+        return patch(initial, latest), "draft_dependencies_unknown", []
+    changes = []
+    reasons = []
+    for target in targets:
+        diff, reason = notification(initial, latest, "symbol", target)
+        if diff and diff not in changes:
+            changes.append(diff)
+            reasons.append(reason)
+    if len(changes) == 1:
+        return changes[0], reasons[0], targets
+    if changes:
+        return patch(initial, latest), "multiple_draft_dependencies_changed", targets
+    return None, "no_draft_dependency_changed", targets
+
+
+@workflow(name="three-file-single-agent")
+async def single_agent(ctx, inputs):
+    case = CASES[inputs["case"]]
+    await ctx.phase("single-agent")
+    answer = await ctx.agent(
+        f"{RULES}\n你负责整个三文件任务，按以下顺序处理。\n"
+        f"先把初始 a.py 更新为 a_v2：{A_TASK}\n"
+        f"然后根据 a_v2 完成 B 的任务：{case.task}\n"
+        f"最后根据 B 提交后的 a_latest 完成 C：{C_TASK}\n"
+        "用 structured_output 提交 a_v2（A 的完整 a.py）、a_latest（B 提交后的完整 a.py，"
+        "无二次更新时内容与 a_v2 相同）、b（完整 b.py）、c（完整 c.py）。\n"
+        f"初始 a.py：\n{OLD_A}",
+        schema=SINGLE_CODE, label="single", thinking=False, budget=TOTAL_BUDGET,
+    )
+    payload = answer or {}
+    initial, latest = payload.get("a_v2", ""), payload.get("a_latest", "")
+    b, c = payload.get("b", ""), payload.get("c", "")
+    gates = {"a_check": check(initial, "", "a", 10), "a_latest_check": check_update(case, initial, latest),
+             "b_check": check(latest, b, "b", case.expected_increment), "c_check": check(latest, c, "c", 10)}
+    return {
+        "status": "complete", "passed": all(gate["passed"] for gate in gates.values()), **gates,
+        "files": {"a.v1.py": OLD_A, "a.v2.py": initial, "a.py": latest, "b.py": b, "c.py": c},
+    }
 
 
 @workflow(name="three-file-checkpoint-prepare")
@@ -117,8 +225,7 @@ async def prepare(ctx, inputs):
     case = CASES[inputs["case"]]
     await ctx.phase("a-v2")
     answer = await ctx.agent(
-        f"{RULES}\n你负责 a.py。把 read_value(value) 更新为返回 value + 10，"
-        f"把 bump(value) 更新为返回 value + 1。用 structured_output 提交完整源码。\n旧版本：\n{OLD_A}",
+        f"{RULES}\n你负责 a.py。{A_TASK}用 structured_output 提交完整源码。\n旧版本：\n{OLD_A}",
         schema=CODE, label="a", thinking=False, budget=5000,
     )
     a_v2 = (answer or {}).get("code", "")
@@ -129,12 +236,11 @@ async def prepare(ctx, inputs):
         return {"status": "setup_failed", "a_check": a_check, "files": files, "events": events}
 
     await ctx.phase("b-and-c")
-    c_task = "你负责 c.py。produce_c(value) 必须调用 a.py 中的共享助手，并返回整数 value + 10。"
-
     async def make_b():
         result = await ctx.agent(
             f"{RULES}\n你负责 b.py。{case.task}\n"
-            "用 structured_output 提交 code（完整 b.py）和 a_patch（更新后的完整 a.py，无需更新时填空字符串）。"
+            "用 structured_output 提交两个独立文件。code 只填 b.py 的导入和 produce_b。"
+            "a_patch 只填更新后的完整 a.py，保留题目要求保留的助手。无需更新 a.py 时，a_patch 填空字符串。"
             f"\n你读到的是 a.py v2：\n{a_v2}",
             schema=B_CODE, label="b", thinking=False, budget=6000,
         )
@@ -145,7 +251,7 @@ async def prepare(ctx, inputs):
 
     async def make_c():
         result = await ctx.agent(
-            f"{RULES}\n{c_task} {case.c_draft_task} "
+            f"{RULES}\n你负责 c.py。{C_TASK} {case.c_draft_task} "
             "现在只提交草稿，用 structured_output 提交 code。\n"
             f"你读到的是 a.py v2：\n{a_v2}",
             schema=CODE, label="c", thinking=False, budget=5000,
@@ -163,11 +269,14 @@ async def prepare(ctx, inputs):
     if revision == 3:
         events.append({"event": "a_v3_applied_before_c_commit", "role": "b", "revision": 3})
     events.append({"event": "a_version_at_c_checkpoint", "revision": revision})
-    return {
+    setup = {
         "status": "ready", "files": files, "revision": revision, "events": events,
         "a_check": a_check, "b_check": check(a_latest, b_source, "b", case.expected_increment),
         "c_on_v2": check(a_v2, c_draft, "c", 10), "c_on_latest": check(a_latest, c_draft, "c", 10),
     }
+    if inputs.get("verify_update"):
+        setup["a_latest_check"] = check_update(case, a_v2, a_latest)
+    return setup
 
 
 @workflow(name="three-file-checkpoint-compare")
@@ -179,8 +288,12 @@ async def apply_policy(ctx, inputs):
 
     files = dict(setup["files"])
     initial, latest, draft = files["a.v2.py"], files["a.py"], files["c.draft.py"]
+    targets = []
     if policy == "impact":
         diff, reason = notification(initial, latest, "symbol", "read_value")
+        targets = ["read_value"]
+    elif policy == "draft-impact":
+        diff, reason, targets = draft_notification(initial, latest, draft)
     elif policy == "always" and initial != latest:
         diff, reason = patch(initial, latest), "file_changed"
     else:
@@ -188,7 +301,7 @@ async def apply_policy(ctx, inputs):
     final = draft
     if diff:
         result = await ctx.agent(
-            f"{RULES}\n你负责 c.py。produce_c(value) 必须调用 a.py 的共享助手并返回整数 value + 10。"
+            f"{RULES}\n你负责 c.py。{C_TASK}"
             f"根据差异审查草稿，必要时更新。用 structured_output 提交完整 c.py。\n草稿：\n{draft}\n"
             f"上游变更：\n{diff}",
             schema=CODE, label="c_revise", thinking=False, budget=7000,
@@ -200,8 +313,10 @@ async def apply_policy(ctx, inputs):
     draft_survives = setup["c_on_latest"]["passed"]
     return {
         "status": "complete", "files": files, "notified": bool(diff), "reason": reason, "diff": diff,
+        "tracked_helpers": targets,
         "revisions": int(bool(diff)), "code_changed": final != draft, "c_check": final_check,
-        "passed": final_check["passed"] and setup["b_check"]["passed"],
+        "passed": final_check["passed"] and setup["b_check"]["passed"]
+        and setup.get("a_latest_check", {"passed": True})["passed"],
         "unnecessary_notice": bool(diff) and valid_draft and draft_survives,
         "missed_notice": not diff and valid_draft and not draft_survives,
     }
@@ -223,18 +338,19 @@ class ReplaySession:
         payload = {
             "a": {"code": A_V2}, "b": {"code": self.case.b, "a_patch": self.case.v3},
             "c": {"code": self.case.c_draft}, "c_revise": {"code": self.case.c},
+            "single": {"a_v2": A_V2, "a_latest": self.case.v3 or A_V2, "b": self.case.b, "c": self.case.c},
         }[self.label]
         return await self.capture.execute_with_runtime(payload, None)
 
 
-async def execute(model, case, flow, inputs):
+async def execute(model, case, flow, inputs, *, budget_total=TOTAL_BUDGET, timeout_s=TIMEOUT):
     if model is None:
         factory = SimpleNamespace(build_workflow_session=lambda **options: ReplaySession(case, options))
-        ctx = WorkflowContext(factory, budget_total=TOTAL_BUDGET, max_concurrency=CONCURRENCY, limit_mode="explicit")
-        output = await asyncio.wait_for(flow(ctx, inputs), TIMEOUT)
+        ctx = WorkflowContext(factory, budget_total=budget_total, max_concurrency=CONCURRENCY, limit_mode="explicit")
+        output = await asyncio.wait_for(flow(ctx, inputs), timeout_s)
         return {"status": "completed", "output": output, "tokens": None, "elapsed_s": None}
     start = perf_counter()
-    result = await model.run(flow, inputs)
+    result = await model.run(flow, inputs, budget_total=budget_total, timeout_s=timeout_s)
     return {**result, "elapsed_s": round(perf_counter() - start, 3)}
 
 
@@ -244,9 +360,9 @@ def save_sources(path: Path, files: dict):
         (path / name).write_text(contents, encoding="utf-8")
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], policies=POLICIES, *, benchmark=False) -> dict:
     result = {}
-    for policy in POLICIES:
+    for policy in policies:
         group = [row for row in rows if row["policy"] == policy]
         outcomes = [row["result"]["output"] or {} for row in group]
         ready = [outcome for outcome in outcomes if outcome.get("status") == "complete"]
@@ -254,14 +370,54 @@ def summarize(rows: list[dict]) -> dict:
         tokens = [row["result"]["tokens"] for row in group if row["result"]["tokens"] is not None]
         result[policy] = {
             "runs": len(group), "complete": len(ready), "passed": sum(o.get("passed", False) for o in ready),
-            "notices": sum(o["notified"] for o in ready), "unnecessary_notices": sum(o["unnecessary_notice"] for o in ready),
-            "missed_notices": sum(o["missed_notice"] for o in ready),
-            "c_revision_sessions": sum(o["revisions"] for o in ready),
-            "c_code_changes": sum(o["code_changed"] for o in ready),
+            "notices": sum(o["notified"] for o in ready) if policy != "single" else None,
+            "unnecessary_notices": sum(o["unnecessary_notice"] for o in ready) if policy != "single" else None,
+            "missed_notices": sum(o["missed_notice"] for o in ready) if policy != "single" else None,
+            "c_revision_sessions": sum(o["revisions"] for o in ready) if policy != "single" else None,
+            "c_code_changes": sum(o["code_changed"] for o in ready) if policy != "single" else None,
             "median_policy_elapsed_s": median(timings) if timings else None,
             "median_policy_tokens": median(tokens) if tokens else None,
         }
+        if benchmark:
+            measured = [row for row in group if row["total_tokens"] is not None and row["total_elapsed_s"] is not None]
+            result[policy].update(
+                measured_runs=len(measured),
+                median_total_elapsed_s=median(row["total_elapsed_s"] for row in measured) if measured else None,
+                median_total_tokens=median(row["total_tokens"] for row in measured) if measured else None,
+            )
     return result
+
+
+def api_tokens(stage):
+    if stage["tokens"] is None:
+        return None
+    requests = stage.get("requests", [])
+    if not requests and (stage["status"] != "completed" or stage["tokens"] != 0):
+        return None
+    if any(not isinstance(request.get("input"), int) or not isinstance(request.get("output"), int)
+           for request in requests):
+        return None
+    return sum(request["input"] + request["output"] for request in requests)
+
+
+def end_to_end(*stages):
+    elapsed = [stage["elapsed_s"] for stage in stages]
+    tokens = [api_tokens(stage) for stage in stages]
+    return {
+        "total_elapsed_s": round(sum(elapsed), 3) if all(value is not None for value in elapsed) else None,
+        "total_tokens": sum(tokens) if all(value is not None for value in tokens) else None,
+    }
+
+
+async def compare_after_setup(model, case, policy, prepared):
+    setup = prepared["output"] or {"status": "setup_failed", "files": {}}
+    remaining_time = TIMEOUT - (prepared["elapsed_s"] or 0)
+    spent = max(prepared["tokens"] or 0, api_tokens(prepared) or 0)
+    if model and (remaining_time <= 0 or spent >= TOTAL_BUDGET):
+        return {"status": "stopped", "reason": "Entire task budget exhausted", "tokens": None,
+                "elapsed_s": 0, "output": None, "requests": []}
+    return await execute(model, case, apply_policy, {"setup": setup, "policy": policy},
+                         budget_total=TOTAL_BUDGET - spent, timeout_s=remaining_time)
 
 
 async def run(args):
@@ -269,42 +425,81 @@ async def run(args):
     if args.live:
         from model import Model
 
-        model = Model()
+        model = Model(args.model)
     args.output.mkdir()
-    case_ids = list(args.case or CASES)
+    checkpoint = args.checkpoint_only
+    comparison = args.benchmark or checkpoint
+    default_cases = CASES if args.all_cases or not comparison else BENCHMARK_CASES
+    if checkpoint and not args.all_cases:
+        default_cases = ("dual-dependency-uplift",)
+    case_ids = list(args.case or default_cases)
+    policies = BENCHMARK_POLICIES[1:] if checkpoint else BENCHMARK_POLICIES if args.benchmark else POLICIES
     rows = []
     setups = []
     for repeat in range(1, args.repeats + 1):
         for case_id in case_ids:
             case = CASES[case_id]
             folder = args.output / case_id / str(repeat)
-            prepared = await execute(model, case, prepare, {"case": case_id})
-            setup = prepared["output"] or {"status": "setup_failed", "files": {}}
-            save_sources(folder / "shared", setup["files"])
-            setups.append({"case": case_id, "repeat": repeat, "result": prepared})
-            offset = (repeat - 1) % len(POLICIES)
-            for policy in POLICIES[offset:] + POLICIES[:offset]:
-                action = await execute(model, case, apply_policy, {"setup": setup, "policy": policy})
+            prepared = None
+            offset = (repeat - 1) % len(policies)
+            for policy in policies[offset:] + policies[:offset]:
+                if policy == "single":
+                    action = await execute(model, case, single_agent, {"case": case_id})
+                    telemetry = end_to_end(action)
+                else:
+                    if prepared is None:
+                        prepared = await execute(None if checkpoint else model, case, prepare,
+                                                 {"case": case_id, "verify_update": comparison})
+                        setup = prepared["output"] or {"status": "setup_failed", "files": {}}
+                        save_sources(folder / "shared", setup["files"])
+                        setups.append({"case": case_id, "repeat": repeat, "result": prepared})
+                    action = await compare_after_setup(model, case, policy, prepared) if args.benchmark else await execute(
+                        model, case, apply_policy, {"setup": setup, "policy": policy},
+                    )
+                    telemetry = end_to_end(prepared, action) if args.benchmark else {}
                 save_sources(folder / policy, (action["output"] or {}).get("files", {}))
-                rows.append({"case": case_id, "repeat": repeat, "policy": policy, "result": action})
+                rows.append({"case": case_id, "repeat": repeat, "policy": policy, "result": action, **telemetry})
+            if comparison:
+                journal = {"setup": setups[-1], "runs": rows[-len(policies):]}
+                with (args.output / "progress.jsonl").open("a", encoding="utf-8") as log:
+                    log.write(json.dumps(journal, ensure_ascii=False) + "\n")
+                print(f"Finished {len(rows)}/{len(case_ids) * args.repeats * len(policies)}: {case_id}, repeat {repeat}",
+                      flush=True)
     report = {
         "settings": {"dataset": DATASET, "case_families": {case_id: CASES[case_id].family for case_id in case_ids},
                      "mode": "live" if model else "replay", "opencollab": opencollab_version,
                      "model": model.model if model else None, "samples": SAMPLES, "budget": TOTAL_BUDGET,
                      "timeout_s": TIMEOUT, "repeats": args.repeats},
-        "summary": summarize(rows), "setups": setups, "runs": rows,
+        "summary": summarize(rows, policies, benchmark=args.benchmark), "setups": setups, "runs": rows,
     }
+    if comparison:
+        report["settings"].update(
+            experiment="three-file-fixed-checkpoint" if checkpoint else "three-file-design-comparison",
+            python=platform.python_version(), policies=policies, temperature=0.2, thinking=False,
+            budget_scope="checkpoint" if checkpoint else "whole_task",
+            setup_mode="replay" if checkpoint or not model else "live", max_parallel_roles=CONCURRENCY,
+            response_models=sorted({request["model"] for row in setups + rows
+                                    for request in row["result"].get("requests", []) if request.get("model")}),
+        )
     (args.output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", nargs="+", choices=CASES)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--case", nargs="+", choices=CASES)
+    selection.add_argument("--all-cases", action="store_true", help="Use all 60 tasks instead of the benchmark subset")
+    experiment = parser.add_mutually_exclusive_group()
+    experiment.add_argument("--benchmark", action="store_true", help="Compare the single-agent baseline and three notification policies")
+    experiment.add_argument("--checkpoint-only", action="store_true", help="Hold A, B and the C draft fixed while testing notification policies")
     parser.add_argument("--live", action="store_true")
-    parser.add_argument("--repeats", type=int, default=1)
+    parser.add_argument("--model", help="Use a fixed model identifier for a live run")
+    parser.add_argument("--repeats", type=int)
     parser.add_argument("--output", required=True, type=Path, help="Create a new output directory")
     args = parser.parse_args()
+    if args.repeats is None:
+        args.repeats = 3 if args.benchmark or args.checkpoint_only else 1
     if args.repeats < 1 or args.case and len(set(args.case)) != len(args.case):
         parser.error("Use a positive repeat count and distinct cases.")
     if args.output.exists() or not args.output.parent.is_dir():
