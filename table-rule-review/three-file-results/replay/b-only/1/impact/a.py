@@ -1,0 +1,6 @@
+def read_value(value):
+    return value + 10
+
+
+def bump(value):
+    return value + 2

@@ -1,0 +1,688 @@
+{
+  "settings": {
+    "mode": "live",
+    "opencollab": "0.9.6",
+    "model": "deepseek-flash",
+    "samples": [
+      0,
+      5,
+      12
+    ],
+    "budget": 32000,
+    "timeout_s": 180,
+    "repeats": 1
+  },
+  "summary": {
+    "late": {
+      "runs": 2,
+      "complete": 2,
+      "passed": 1,
+      "notices": 0,
+      "unnecessary_notices": 0,
+      "c_revision_sessions": 0,
+      "c_code_changes": 0,
+      "median_policy_elapsed_s": 0.0025,
+      "median_policy_tokens": 0.0
+    },
+    "always": {
+      "runs": 2,
+      "complete": 2,
+      "passed": 1,
+      "notices": 2,
+      "unnecessary_notices": 1,
+      "c_revision_sessions": 2,
+      "c_code_changes": 2,
+      "median_policy_elapsed_s": 1.6045,
+      "median_policy_tokens": 562.0
+    },
+    "impact": {
+      "runs": 2,
+      "complete": 2,
+      "passed": 2,
+      "notices": 1,
+      "unnecessary_notices": 0,
+      "c_revision_sessions": 1,
+      "c_code_changes": 1,
+      "median_policy_elapsed_s": 0.9245,
+      "median_policy_tokens": 282.5
+    }
+  },
+  "setups": [
+    {
+      "case": "b-only",
+      "repeat": 1,
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 1634,
+        "output": {
+          "status": "ready",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1",
+            "a.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 2\n",
+            "b.py": "from a import bump\n\n\ndef produce_b(value):\n    return bump(value)\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+          },
+          "revision": 3,
+          "events": [
+            {
+              "event": "a_v2_written",
+              "role": "a",
+              "revision": 2
+            },
+            {
+              "event": "b_finished",
+              "role": "b",
+              "read_revision": 2
+            },
+            {
+              "event": "a_v3_proposed",
+              "role": "b",
+              "revision": 3
+            },
+            {
+              "event": "c_draft_written",
+              "role": "c",
+              "read_revision": 2
+            },
+            {
+              "event": "a_v3_applied_before_c_commit",
+              "role": "b",
+              "revision": 3
+            },
+            {
+              "event": "a_version_at_c_checkpoint",
+              "revision": 3
+            }
+          ],
+          "a_check": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "b_check": {
+            "passed": true,
+            "actual": [
+              2,
+              7,
+              14
+            ],
+            "expected": [
+              2,
+              7,
+              14
+            ]
+          },
+          "c_on_v2": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "c_on_latest": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          }
+        },
+        "agent_failures": [],
+        "requests": [
+          {
+            "role": "a",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.844,
+            "input": 449,
+            "output": 58,
+            "reasoning": null,
+            "cached": 128,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          },
+          {
+            "role": "b",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.0,
+            "input": 511,
+            "output": 91,
+            "reasoning": null,
+            "cached": 128,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          },
+          {
+            "role": "c",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 2.093,
+            "input": 472,
+            "output": 53,
+            "reasoning": null,
+            "cached": 128,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          }
+        ],
+        "elapsed_s": 4.036
+      }
+    },
+    {
+      "case": "return-shape",
+      "repeat": 1,
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 1669,
+        "output": {
+          "status": "ready",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1\n",
+            "a.py": "def read_value(value):\n    return {'base': value + 10, 'reserved': value + 30}\n\n\ndef bump(value):\n    return value + 1\n",
+            "b.py": "from a import read_value\n\n\ndef produce_b(value):\n    result = read_value(value)\n    return result['reserved']\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+          },
+          "revision": 3,
+          "events": [
+            {
+              "event": "a_v2_written",
+              "role": "a",
+              "revision": 2
+            },
+            {
+              "event": "c_draft_written",
+              "role": "c",
+              "read_revision": 2
+            },
+            {
+              "event": "b_finished",
+              "role": "b",
+              "read_revision": 2
+            },
+            {
+              "event": "a_v3_proposed",
+              "role": "b",
+              "revision": 3
+            },
+            {
+              "event": "a_v3_applied_before_c_commit",
+              "role": "b",
+              "revision": 3
+            },
+            {
+              "event": "a_version_at_c_checkpoint",
+              "revision": 3
+            }
+          ],
+          "a_check": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "b_check": {
+            "passed": true,
+            "actual": [
+              30,
+              35,
+              42
+            ],
+            "expected": [
+              30,
+              35,
+              42
+            ]
+          },
+          "c_on_v2": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "c_on_latest": {
+            "passed": false,
+            "actual": [
+              "<返回类型 dict>",
+              "<返回类型 dict>",
+              "<返回类型 dict>"
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          }
+        },
+        "agent_failures": [],
+        "requests": [
+          {
+            "role": "a",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.515,
+            "input": 449,
+            "output": 59,
+            "reasoning": null,
+            "cached": 256,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          },
+          {
+            "role": "c",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.422,
+            "input": 472,
+            "output": 53,
+            "reasoning": null,
+            "cached": 256,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          },
+          {
+            "role": "b",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.438,
+            "input": 523,
+            "output": 113,
+            "reasoning": null,
+            "cached": 384,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          }
+        ],
+        "elapsed_s": 2.963
+      }
+    }
+  ],
+  "runs": [
+    {
+      "case": "b-only",
+      "repeat": 1,
+      "policy": "late",
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 0,
+        "output": {
+          "status": "complete",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1",
+            "a.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 2\n",
+            "b.py": "from a import bump\n\n\ndef produce_b(value):\n    return bump(value)\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+            "c.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+          },
+          "notified": false,
+          "reason": "commit_without_notice",
+          "diff": null,
+          "revisions": 0,
+          "code_changed": false,
+          "c_check": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "passed": true,
+          "unnecessary_notice": false
+        },
+        "agent_failures": [],
+        "requests": [],
+        "elapsed_s": 0.002
+      }
+    },
+    {
+      "case": "b-only",
+      "repeat": 1,
+      "policy": "always",
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 554,
+        "output": {
+          "status": "complete",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1",
+            "a.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 2\n",
+            "b.py": "from a import bump\n\n\ndef produce_b(value):\n    return bump(value)\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+            "c.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) + 10\n"
+          },
+          "notified": true,
+          "reason": "file_changed",
+          "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -3,4 +3,4 @@\n \n \n def bump(value):\n-    return value + 1\n+    return value + 2",
+          "revisions": 1,
+          "code_changed": true,
+          "c_check": {
+            "passed": false,
+            "actual": [
+              20,
+              25,
+              32
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "passed": false,
+          "unnecessary_notice": true
+        },
+        "agent_failures": [],
+        "requests": [
+          {
+            "role": "c_revise",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.75,
+            "input": 497,
+            "output": 57,
+            "reasoning": null,
+            "cached": 128,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          }
+        ],
+        "elapsed_s": 1.75
+      }
+    },
+    {
+      "case": "b-only",
+      "repeat": 1,
+      "policy": "impact",
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 0,
+        "output": {
+          "status": "complete",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1",
+            "a.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 2\n",
+            "b.py": "from a import bump\n\n\ndef produce_b(value):\n    return bump(value)\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+            "c.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+          },
+          "notified": false,
+          "reason": "no_tracked_function_changed",
+          "diff": null,
+          "revisions": 0,
+          "code_changed": false,
+          "c_check": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "passed": true,
+          "unnecessary_notice": false
+        },
+        "agent_failures": [],
+        "requests": [],
+        "elapsed_s": 0.002
+      }
+    },
+    {
+      "case": "return-shape",
+      "repeat": 1,
+      "policy": "late",
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 0,
+        "output": {
+          "status": "complete",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1\n",
+            "a.py": "def read_value(value):\n    return {'base': value + 10, 'reserved': value + 30}\n\n\ndef bump(value):\n    return value + 1\n",
+            "b.py": "from a import read_value\n\n\ndef produce_b(value):\n    result = read_value(value)\n    return result['reserved']\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+            "c.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+          },
+          "notified": false,
+          "reason": "commit_without_notice",
+          "diff": null,
+          "revisions": 0,
+          "code_changed": false,
+          "c_check": {
+            "passed": false,
+            "actual": [
+              "<返回类型 dict>",
+              "<返回类型 dict>",
+              "<返回类型 dict>"
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "passed": false,
+          "unnecessary_notice": false
+        },
+        "agent_failures": [],
+        "requests": [],
+        "elapsed_s": 0.003
+      }
+    },
+    {
+      "case": "return-shape",
+      "repeat": 1,
+      "policy": "always",
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 570,
+        "output": {
+          "status": "complete",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1\n",
+            "a.py": "def read_value(value):\n    return {'base': value + 10, 'reserved': value + 30}\n\n\ndef bump(value):\n    return value + 1\n",
+            "b.py": "from a import read_value\n\n\ndef produce_b(value):\n    result = read_value(value)\n    return result['reserved']\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+            "c.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)['base']\n"
+          },
+          "notified": true,
+          "reason": "file_changed",
+          "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,5 +1,5 @@\n def read_value(value):\n-    return value + 10\n+    return {'base': value + 10, 'reserved': value + 30}\n \n \n def bump(value):",
+          "revisions": 1,
+          "code_changed": true,
+          "c_check": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "passed": true,
+          "unnecessary_notice": false
+        },
+        "agent_failures": [],
+        "requests": [
+          {
+            "role": "c_revise",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.469,
+            "input": 514,
+            "output": 56,
+            "reasoning": null,
+            "cached": 256,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          }
+        ],
+        "elapsed_s": 1.459
+      }
+    },
+    {
+      "case": "return-shape",
+      "repeat": 1,
+      "policy": "impact",
+      "result": {
+        "status": "completed",
+        "reason": null,
+        "tokens": 565,
+        "output": {
+          "status": "complete",
+          "files": {
+            "a.v1.py": "def read_value(value):\n    return value + 5\n\n\ndef bump(value):\n    return value\n",
+            "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1\n",
+            "a.py": "def read_value(value):\n    return {'base': value + 10, 'reserved': value + 30}\n\n\ndef bump(value):\n    return value + 1\n",
+            "b.py": "from a import read_value\n\n\ndef produce_b(value):\n    result = read_value(value)\n    return result['reserved']\n",
+            "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+            "c.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)['base']\n"
+          },
+          "notified": true,
+          "reason": "tracked_function_changed",
+          "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return {'base': value + 10, 'reserved': value + 30}",
+          "revisions": 1,
+          "code_changed": true,
+          "c_check": {
+            "passed": true,
+            "actual": [
+              10,
+              15,
+              22
+            ],
+            "expected": [
+              10,
+              15,
+              22
+            ]
+          },
+          "passed": true,
+          "unnecessary_notice": false
+        },
+        "agent_failures": [],
+        "requests": [
+          {
+            "role": "c_revise",
+            "step": 1,
+            "thinking": false,
+            "tool_choice": "auto",
+            "output_cap": 3500,
+            "seconds": 1.843,
+            "input": 509,
+            "output": 56,
+            "reasoning": null,
+            "cached": 256,
+            "finish": "tool_calls",
+            "model": "deepseek-flash",
+            "tools": [
+              "structured_output"
+            ]
+          }
+        ],
+        "elapsed_s": 1.847
+      }
+    }
+  ]
+}
