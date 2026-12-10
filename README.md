@@ -82,7 +82,7 @@
 ../OpenCollab-main/.venv-wsl/bin/python -B main_experiment/run_main.py --project "$PWD" --budget 150000 --parallel 5 --out ./main-live-150k-new
 ~~~
 
-只运行 Team 的两档共享预算配置时，可用以下命令。
+当前 Team 按初版的角色提示交接，由 Analyst 在交付工作区检出 Coder 的提交。预算仍默认共享，实验仍在结束后统一评分。这与上文使用自动验收交付的历史运行不同，请指定新的输出目录。只运行 Team 的两档共享预算配置时，可用以下命令。
 
 ~~~bash
 ../OpenCollab-main/.venv-wsl/bin/python -B main_experiment/run_main.py --project "$PWD" --budget 150000 --parallel 5 --arms Team --team-seat-budget shared --out ./team-150k-shared

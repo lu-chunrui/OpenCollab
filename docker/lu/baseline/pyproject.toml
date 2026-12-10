@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opencollab"
+version = "0.9.6"
+description = "Minimal multi-agent software development framework for explicit team and workflow orchestration."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MulanPSL-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "OpenCollab contributors" }]
+maintainers = [{ name = "RISE-X-Lab" }]
+keywords = ["llm", "agent", "multi-agent", "coding-agent", "software-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "openai>=1.99.2",
+    "anthropic>=0.78,<3",
+    "typer>=0.18.0",
+    "rich>=13.0",
+    "prompt-toolkit>=3.0.9",
+    "filelock>=3.15",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.5", "import-linter>=2.7", "deptry>=0.20"]
+
+[project.scripts]
+opencollab = "opencollab.adapters.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/RISE-X-Lab/OpenCollab"
+Repository = "https://github.com/RISE-X-Lab/OpenCollab"
+Issues = "https://github.com/RISE-X-Lab/OpenCollab/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["opencollab"]
+
+[tool.deptry]
+# `examples/` holds fixture workspaces that are run, not imported by the package.
+extend_exclude = ["examples"]
+
+[tool.deptry.per_rule_ignores]
+# CLI tools and pytest plugins; deptry also excludes the pytest imports in tests/.
+DEP002 = ["pytest", "pytest-asyncio", "ruff", "import-linter", "deptry"]
+# `scripts/generate_brand_assets.py` runs out of project via
+# `uv run --no-project --with fonttools`, so fontTools is not a project dependency.
+DEP001 = ["fontTools"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests", "examples/mini-edict/tests", "examples/arcbench-evolution-r6/tests", "examples/io2code_oc/tests"]
+norecursedirs = [".git", ".venv", "__pycache__"]

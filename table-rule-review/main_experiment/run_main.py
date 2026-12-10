@@ -81,8 +81,8 @@ async def run_one(name, arm, context, semaphore):
                 raise ValueError(f"{saved} contains a different budget; select a new output directory")
             if arm == "Team" and previous.get("team_seat_budget", "equal") != context.team_seat_budget:
                 raise ValueError(f"{saved} contains a different Team budget mode; select a new output directory")
-            if arm == "Team" and "verified_commit" not in previous:
-                raise ValueError(f"{saved} predates automatic verified delivery; select a new output directory")
+            if arm == "Team" and previous.get("team_delivery") != "analyst":
+                raise ValueError(f"{saved} used a different Team delivery mode; select a new output directory")
             return
         saved.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="oc-checkpoint-") as tmp:
@@ -119,10 +119,6 @@ async def run_one(name, arm, context, semaphore):
                 proc = await asyncio.create_subprocess_exec(*args,stdin=-1,stdout=-1,stderr=-1)
                 request = dict(client=context.client, arm=arm, goal=goal, budget=context.budget,
                                team_seat_budget=context.team_seat_budget)
-                if arm == "Team":
-                    request["team_checks"] = {
-                        "function": "produce_c", "examples": [([value], value + 10) for value in SAMPLES],
-                    }
                 body = json.dumps(request).encode()
                 stdout, stderr = await asyncio.wait_for(proc.communicate(body),timeout=275)
                 log = (stdout+stderr).decode(errors="replace").replace(context.client["api_key"],"[redacted]")
@@ -138,6 +134,7 @@ async def run_one(name, arm, context, semaphore):
                           final_head_tree=baseline_tree, **info, **grade(root,case))
             if arm == "Team":
                 record["team_seat_budget"] = context.team_seat_budget
+                record["team_delivery"] = "analyst"
             write_json(saved/"record.json",record)
             print("END",name,arm,info["status"],info.get("reason"),info["tokens"],record["passed"],flush=True)
 
@@ -166,7 +163,7 @@ if __name__ == "__main__":
     if opts.budget < 1:
         p.error("--budget must be positive")
     sys.path.insert(0,str(opts.project))
-    from three_file import A_V2, BENCHMARK_CASES, CASES, C_TASK, RULES, SAMPLES, apply_policy, check, check_update
+    from three_file import A_V2, BENCHMARK_CASES, CASES, C_TASK, RULES, apply_policy, check, check_update
     opts.framework=opts.project.parent/"OpenCollab-main"
     opts.cases=opts.cases or BENCHMARK_CASES
     opts.out=opts.out.resolve()

@@ -166,11 +166,11 @@ async def main():
         result = await client.workflow("duo", {"goal": goal, "submission_mode": "working_tree"},
                                        candidate_workspace=Candidates(env), limit_mode="explicit", **opts)
     elif arm == "Team":
-        goal += (
-            "\nTeam 验收必须对 Coder 交付的 Git 提交运行 python3 -B test_public.py，"
-            "并针对上游差异涉及的边界输入检查 produce_c 是否仍返回整数 value + 10。"
-        )
         if request.get("team_checks") is not None:
+            goal += (
+                "\nTeam 验收必须对 Coder 交付的 Git 提交运行 python3 -B test_public.py，"
+                "并针对上游差异涉及的边界输入检查 produce_c 是否仍返回整数 value + 10。"
+            )
             delivery = VerifiedTeamDelivery(root, request["team_checks"])
             goal += (
                 "\nTester 请将 PASS <完整 SHA> 发给 Analyst。"

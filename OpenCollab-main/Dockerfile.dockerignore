@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.md
+!opencollab/
+!opencollab/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
