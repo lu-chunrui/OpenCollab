@@ -1,0 +1,2 @@
+# OpenCollab 0.9.6 at the exact upstream commit used for the experiments.
+opencollab @ git+https://github.com/RISE-X-Lab/OpenCollab.git@78ca8e374181f621e70e8d5436199182f8295cbf

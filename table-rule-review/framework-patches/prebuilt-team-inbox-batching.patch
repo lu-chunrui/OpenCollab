@@ -1,0 +1,185 @@
+diff --git a/OpenCollab-main/opencollab/application/scheduler_lifecycle.py b/OpenCollab-main/opencollab/application/scheduler_lifecycle.py
+index e32c63da..76652438 100644
+--- a/OpenCollab-main/opencollab/application/scheduler_lifecycle.py
++++ b/OpenCollab-main/opencollab/application/scheduler_lifecycle.py
+@@ -290,10 +290,12 @@ class LifecycleMixin:
+             self._release_turn_lease(aid)
+ 
+     def _start_agent_task(
+-        self, aid: int, session: Any, *, resumed: bool = False
++        self, aid: int, session: Any, *, resumed: bool = False, inbox_wake: bool = False
+     ) -> asyncio.Task[None]:
+         """Start and track one driver, reaping its references when it settles."""
+-        task = asyncio.create_task(self._drive_agent(aid, session, resumed=resumed))
++        task = asyncio.create_task(
++            self._drive_agent(aid, session, resumed=resumed, inbox_wake=inbox_wake)
++        )
+         self._tasks[aid] = task
+         task.add_done_callback(
+             lambda finished, owned_aid=aid: self._agent_task_done(
+@@ -390,7 +392,9 @@ class LifecycleMixin:
+                 finally:
+                     self._turn_waiters.discard(parent_aid)
+ 
+-    async def _drive_agent(self, aid: int, session: Any, *, resumed: bool = False) -> None:
++    async def _drive_agent(
++        self, aid: int, session: Any, *, resumed: bool = False, inbox_wake: bool = False
++    ) -> None:
+         """Run a session's loop once and finalize.
+ 
+         The loop returns either suspended on ``AWAITING_EVENTS`` (the session
+@@ -405,9 +409,6 @@ class LifecycleMixin:
+         if scb is None:
+             return
+ 
+-        scb.answer = None
+-        scb.provider_error_code = None
+-        scb.provider_status_code = None
+         start = self._turn_started_at.setdefault(aid, time.monotonic())
+ 
+         try:
+@@ -425,6 +426,14 @@ class LifecycleMixin:
+                         self._release_leases(aid)
+                         scb.state.cancel("verified team delivery")
+                         return
++                    if inbox_wake and not await self._drain_message_inbox(
++                        aid, allow_current_task=True, in_inbox_driver=True
++                    ):
++                        self._release_turn_lease(aid)
++                        return
++                    scb.answer = None
++                    scb.provider_error_code = None
++                    scb.provider_status_code = None
+                     if aid == 0 and self._lead_start_pending:
+                         self._lead_start_pending = False
+                         pending = scb.state.pending_external_user_turn
+diff --git a/OpenCollab-main/opencollab/application/scheduler_messaging.py b/OpenCollab-main/opencollab/application/scheduler_messaging.py
+index 4e39c013..46cad0d8 100644
+--- a/OpenCollab-main/opencollab/application/scheduler_messaging.py
++++ b/OpenCollab-main/opencollab/application/scheduler_messaging.py
+@@ -512,14 +512,17 @@ class MessagingMixin:
+             batch = candidate
+         return batch
+ 
+-    async def _drain_message_inbox(self, aid: int, *, allow_current_task: bool = False) -> None:
++    async def _drain_message_inbox(
++        self, aid: int, *, allow_current_task: bool = False, in_inbox_driver: bool = False
++    ) -> bool:
+         lock = self._locks.setdefault(aid, asyncio.Lock())
+         async with lock:
+             events = await self._drain_message_inbox_locked(
+-                aid, allow_current_task=allow_current_task
++                aid, allow_current_task=allow_current_task, in_inbox_driver=in_inbox_driver
+             )
+         for event in events:
+             await self._safe_emit_scheduler_event(event)
++        return any(event.type == "agent_message_delivered" for event in events)
+ 
+     async def _drain_ready_message_inboxes(self) -> None:
+         """Retry durable messages when another turn has returned budget headroom."""
+@@ -539,6 +542,7 @@ class MessagingMixin:
+         aid: int,
+         *,
+         allow_current_task: bool = False,
++        in_inbox_driver: bool = False,
+     ) -> list[object]:
+         inbox = self._message_inbox.get(aid)
+         if not inbox:
+@@ -615,8 +619,15 @@ class MessagingMixin:
+             return events
+         if getattr(getattr(session, "runner", None), "pending_cleanup_tasks", ()):
+             return events
++        if self._shutting_down:
++            return events
++        if self._uses_shared_seat_budget() and not in_inbox_driver:
++            # Scheduling a wake does not make its prompt ready. Other agents
++            # can still reply while this driver waits for the shared turn gate.
++            self._start_agent_task(aid, session, inbox_wake=True)
++            return events
+         messages = self._bounded_message_batch(inbox)
+-        if not messages or self._shutting_down:
++        if not messages:
+             return events
+         prior_lease = self._current_turn_lease(aid)
+         if not self._reserve_message_budget(aid):
+@@ -644,7 +655,8 @@ class MessagingMixin:
+             self._release_turn_lease(aid)
+             return events
+ 
+-        self._start_agent_task(aid, session)
++        if not in_inbox_driver:
++            self._start_agent_task(aid, session)
+         return events + [
+             (
+                 self._events.agent_message_delivered(
+diff --git a/OpenCollab-main/tests/workflows/test_shared_team_inbox.py b/OpenCollab-main/tests/workflows/test_shared_team_inbox.py
+new file mode 100644
+index 00000000..5714dc21
+--- /dev/null
++++ b/OpenCollab-main/tests/workflows/test_shared_team_inbox.py
+@@ -0,0 +1,65 @@
++"""Regression for a Tester reply queued behind a Coder handoff."""
++
++import asyncio
++
++from opencollab.adapters.worktree_pool import WorktreePool
++from opencollab.application.event_bus import EventBus
++from opencollab.application.scheduler import Scheduler
++from opencollab.domain.scheduler import SessionControlBlock
++from tests.support.inter_agent_test_support import FakeFactory, FakeSession
++
++
++def test_shared_analyst_sees_a_pass_sent_before_its_first_call():
++    async def scenario():
++        model_inputs = []
++
++        class Analyst(FakeSession):
++            async def run_loop(self):
++                latest = self.added[-1]
++                model_inputs.append(latest)
++                if "Coder handoff" in latest and "PASS for candidate" not in latest:
++                    await scheduler.send_message(0, 2, "verify again", "Please retest the candidate.")
++                self.state.mark_done()
++                return "delivery"
++
++        analyst = Analyst([], "analyst")
++        scheduler = Scheduler(
++            session_factory=FakeFactory(analyst),
++            worktree_pool=WorktreePool(".", use_worktrees=False),
++            event_sink=EventBus(),
++            roles=("analyst", "coder", "tester"),
++            prebuild_team=True,
++            seat_budget="shared",
++        )
++        scheduler.register_lead(analyst)
++        analyst.state.mark_done()
++        tester = FakeSession([], "tester")
++        for aid, session in ((1, FakeSession([], "coder")), (2, tester)):
++            session.state.aid = aid
++            session.state.mark_done()
++            scheduler.table.add(
++                SessionControlBlock(aid=aid, parent_aid=0, agent=session.agent, state=session.state)
++            )
++            scheduler._sessions[aid] = session
++
++        async with scheduler._turn_gate(2):
++            assert "queued" in await scheduler.send_message(1, 0, "handoff", "Coder handoff")
++            first_driver = scheduler._tasks[0]
++            await asyncio.sleep(0)
++            assert not first_driver.done()
++            assert "queued" in await scheduler.send_message(2, 0, "verdict", "PASS for candidate")
++            assert not model_inputs
++        scheduler._release_leases(2)
++
++        await first_driver
++        while pending := [task for task in scheduler._tasks.values() if not task.done()]:
++            await asyncio.gather(*pending)
++
++        assert len(model_inputs) == 1
++        assert 'count="2"' in model_inputs[0]
++        assert model_inputs[0].index("Coder handoff") < model_inputs[0].index("PASS for candidate")
++        assert not tester.added
++        assert not scheduler._message_inbox[0]
++        assert not analyst.state.pending_user_messages
++
++    asyncio.run(asyncio.wait_for(scenario(), 3))

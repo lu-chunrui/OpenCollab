@@ -39,7 +39,8 @@ OLD_B = "from a import bump\n\ndef produce_b(value):\n    return bump(value)\n"
 
 def client_settings(framework):
     values = {}
-    for line in (framework / "configs/.env").read_text(encoding="utf-8-sig").splitlines():
+    config_file = Path(os.environ.get("OPENCOLLAB_CONFIG_FILE", PROJECT / "config/.env"))
+    for line in config_file.read_text(encoding="utf-8-sig").splitlines():
         if "=" in line and not line.lstrip().startswith("#"):
             key, value = line.split("=", 1)
             values[key.strip()] = value.strip().strip('"').strip("'")
@@ -155,7 +156,8 @@ async def run_one(name, arm, config, archive, framework, budget):
 
 
 async def main(args):
-    framework = PROJECT.parent / "OpenCollab-main"
+    import opencollab
+    framework = Path(opencollab.__file__).resolve().parent.parent
     if args.pilot or args.rename_pilot or args.repair_pilot:
         cases = REPAIR_PILOT if args.repair_pilot else RENAME_PILOT if args.rename_pilot else PILOT
         arms = (METHOD,)

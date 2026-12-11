@@ -1,6 +1,6 @@
 # lu 初版容器
 
-这里的框架快照来自指定目录 `D:\桌面\OpenCollab-main (1)\OpenCollab-main`。发行版本为 OpenCollab 0.9.6。镜像标签为 `lu:baseline`。
+这里的镜像配置对应 OpenCollab 0.9.6。实验依赖固定 commit 为 `78ca8e374181f621e70e8d5436199182f8295cbf`，见 `table-rule-review/requirements.txt`。镜像标签为 `lu:baseline`。
 
 在 PowerShell 中通过已安装的 WSL Docker 引擎构建并验证。
 

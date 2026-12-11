@@ -175,7 +175,8 @@ async def main(args):
     if args.preflight:
         print(json.dumps(dataset, ensure_ascii=False, indent=2))
         return 0
-    framework = PROJECT.parent / "OpenCollab-main"
+    import opencollab
+    framework = Path(opencollab.__file__).resolve().parent.parent
     config = client_settings(framework)
     jobs = [(case, arm, 1) for case in args.cases for arm in ARMS]
     archive = Batch("main_experiment/pymigbench_live/run_pymigbench_live.py", jobs,

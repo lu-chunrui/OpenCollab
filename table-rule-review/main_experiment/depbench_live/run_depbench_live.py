@@ -181,7 +181,8 @@ async def one(case, arm, fixture, config, archive, framework, team_seat_budget):
 
 
 async def main(args):
-    framework = PROJECT.parent / "OpenCollab-main"
+    import opencollab
+    framework = Path(opencollab.__file__).resolve().parent.parent
     config = client_settings(framework)
     run_main.BWRAP = Path(os.environ["BWRAP"])
     fixtures = {}

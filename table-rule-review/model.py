@@ -101,7 +101,7 @@ class Factory:
 
 
 def settings_file() -> dict:
-    default = Path(__file__).resolve().parent.parent / "OpenCollab-main" / "configs" / ".env"
+    default = Path(__file__).resolve().parent / "config" / ".env"
     path = Path(os.environ.get("OPENCOLLAB_CONFIG_FILE", default))
     if not path.is_file():
         return {}

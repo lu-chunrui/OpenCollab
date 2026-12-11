@@ -35,7 +35,7 @@
 
 当前主实验由程序执行交付。Tester 报出 Coder 的最新提交 SHA 后，运行器取出该提交，在隔离环境执行公测和预设输入断言。两项通过后，程序把同一提交切到交付工作区并结束 Team 运行。结果里的 `verified_commit` 记录实际交付的 SHA。过期报告和断言失败会返回给 Tester 继续处理。
 
-Coder 把包含完整提交 SHA 的候选发给 Analyst 和 Tester。Tester 在该提交上执行公测、检查相关边界输入，并将同一个 SHA 的结果交给程序处理。 [Team 配置](../OpenCollab-main/configs/team.collab.yaml) · [实验交付检查](main_experiment/official_worker.py)
+Coder 把包含完整提交 SHA 的候选发给 Analyst 和 Tester。Tester 在该提交上执行公测、检查相关边界输入，并将同一个 SHA 的结果交给程序处理。 [Team 配置](config/team.collab.yaml) · [实验交付检查](main_experiment/official_worker.py)
 
 ## 五题实跑结果
 
@@ -60,9 +60,9 @@ Coder 把包含完整提交 SHA 的候选发给 Analyst 和 Tester。Tester 在�
 - **单席位仍可能率先耗尽可用预算。** 在必填参数题上，Team 的代码已修好，全队用了 123,650 token。Analyst 的下一次模型调用需要为输入预留 12,436 token，席位只剩 10,757，整轮因此停止。150,000 token 在这批题上只消除了一次整轮预算中止。
 - **Duo V8** 三轮都正常交付并通过全部五题。**Single2** 本轮五次均正常结束，四题通过。**Dependency Checkpoint** 也正常结束五次、通过四题，实际 token 平均数为 539。两个方法都在同一边界题交回了仍会算错的草稿。
 
-**从预算中止记录定位 Team 的等额分配缺陷。** 在 150,000 token 的原始配置下，Team 只有 1/5 正常结束且通过。四次预算中止中，有三次留下的代码已通过验收，全队平均用量为 112,330 token。因此继续检查中止前的角色轨迹，并与调度器代码交叉核对。[逐题运行记录](three-file-results/main-live-5x1-150k.json)
+**从预算中止记录定位 Team 的等额分配缺陷。** 在 150,000 token 的原始配置下，Team 只有 1/5 正常结束且通过。四次预算中止中，有三次留下的代码已通过验收，全队平均用量为 112,330 token。因此继续检查中止前的角色轨迹，并与调度器代码交叉核对。[逐题运行记录](results/three-file-results/main-live-5x1-150k.json)
 
-以 `branch-equivalent-negative` 为例，Coder 和 Tester 已提交，Analyst 也已把候选切到交付工作区并跑过测试。处理最后一条验证消息前，团队总池仍有 35,803 token。三个席位各自的上限是 50,000 token，Analyst 只剩 7,220 token，下一次模型请求需预留 12,340 token。调度器以席位余额和总池余额的较小值限制请求，导致剩余总预算无法用于收尾。[原配置的席位预算逻辑](../OpenCollab-main/opencollab/application/_scheduler_persistence.py)
+以 `branch-equivalent-negative` 为例，Coder 和 Tester 已提交，Analyst 也已把候选切到交付工作区并跑过测试。处理最后一条验证消息前，团队总池仍有 35,803 token。三个席位各自的上限是 50,000 token，Analyst 只剩 7,220 token，下一次模型请求需预留 12,340 token。调度器以席位余额和总池余额的较小值限制请求，导致剩余总预算无法用于收尾。[原配置的席位预算逻辑](framework-patches/upstream-base/opencollab/application/scheduler_lifecycle.py)
 
 为缓解这个问题，Team 改用共享总池（`--team-seat-budget shared`），三个席位按实际使用量扣减同一笔预算。先按 150,000 token 复跑，平均用量为 **128,328 token**，仍有 2 次因总池余额不足中止。随后把共享预算提到 **500,000 token**，用同样的五题、模型和限时再跑一次。等额与共享两种配置使用的框架和角色提示有更新，以下结果按历史对照呈现。
 
@@ -110,14 +110,14 @@ Coder 把包含完整提交 SHA 的候选发给 Analyst 和 Tester。Tester 在�
 | `branch-equivalent-negative` | 通过（正常结束） | 109,766 | 通过（正常结束） | 93,069 | 40.01 |
 | `dual-dependency-uplift` | 通过（正常结束） | 144,100 | 通过（预算中止） | 481,318 | 113.60 |
 
-每档预算每题只运行一次，单题的模型输出可能波动。耗时与 token 均从固定草稿检查点起算。 [32,000 token 逐题记录](three-file-results/main-live-5x1.json) · [100,000 token 逐题记录](three-file-results/main-live-5x1-100k.json) · [150,000 token 逐题记录](three-file-results/main-live-5x1-150k.json)
+每档预算每题只运行一次，单题的模型输出可能波动。耗时与 token 均从固定草稿检查点起算。 [32,000 token 逐题记录](results/three-file-results/main-live-5x1.json) · [100,000 token 逐题记录](results/three-file-results/main-live-5x1-100k.json) · [150,000 token 逐题记录](results/three-file-results/main-live-5x1-150k.json)
 
 ## 复跑实验
 
-在 Ubuntu 或 WSL 中进入 `table-rule-review/`，使用同级框架的 Python 环境。运行器从框架的 `configs/.env` 读取 DeepSeek 配置，并使用 Git 和 `bwrap` 建立实验工作区。要得到新的一轮记录，请指定新的输出目录。[运行入口](main_experiment/run_main.py)
+在 Ubuntu 或 WSL 中进入 `table-rule-review/`，安装固定 commit 的框架依赖并配置模型凭据。首次运行先执行 `python -m pip install -r requirements.txt`，再复制 `config/.env.example` 为 `config/.env` 并填入凭据。运行器使用 Git 和 `bwrap` 建立实验工作区。要得到新的一轮记录，请指定新的输出目录。[运行入口](main_experiment/run_main.py) · [固定版本及调度器补丁](requirements.txt)
 
 ~~~bash
-../OpenCollab-main/.venv-wsl/bin/python -B main_experiment/run_main.py --project "$PWD" --budget 150000 --parallel 5 --out ./main-live-150k-shared
+python -B main_experiment/run_main.py --project "$PWD" --budget 150000 --parallel 5 --out ./main-live-150k-shared
 ~~~
 
 如需对比历史均分配置，运行时加 `--team-seat-budget equal`，并使用新的输出目录。
@@ -125,6 +125,6 @@ Coder 把包含完整提交 SHA 的候选发给 Analyst 和 Tester。Tester 在�
 只运行 Team 的两档共享预算配置时，可用以下命令。
 
 ~~~bash
-../OpenCollab-main/.venv-wsl/bin/python -B main_experiment/run_main.py --project "$PWD" --budget 150000 --parallel 5 --arms Team --team-seat-budget shared --out ./team-150k-shared
-../OpenCollab-main/.venv-wsl/bin/python -B main_experiment/run_main.py --project "$PWD" --budget 500000 --parallel 5 --arms Team --team-seat-budget shared --out ./team-500k-shared
+python -B main_experiment/run_main.py --project "$PWD" --budget 150000 --parallel 5 --arms Team --team-seat-budget shared --out ./team-150k-shared
+python -B main_experiment/run_main.py --project "$PWD" --budget 500000 --parallel 5 --arms Team --team-seat-budget shared --out ./team-500k-shared
 ~~~

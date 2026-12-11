@@ -13,6 +13,8 @@ import time
 
 from opencollab import OpenCollab
 
+PROJECT = Path(__file__).resolve().parents[1]
+
 
 def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
@@ -62,12 +64,11 @@ def namespace(framework, work, worker):
             "--ro-bind", "/etc/ssl", "/etc/ssl", "--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf",
             "--ro-bind", "/etc/hosts", "/etc/hosts", "--ro-bind", "/etc/alternatives", "/etc/alternatives",
             "--ro-bind", str(lib), "/packages",
-            "--ro-bind", str(framework / "opencollab"), "/framework/opencollab",
-            "--ro-bind", str(framework / "configs/team.collab.yaml"), "/config/team.collab.yaml",
+            "--ro-bind", str(PROJECT / "config/team.collab.yaml"), "/config/team.collab.yaml",
             "--ro-bind", str(worker), "/tools/official_worker.py", "--ro-bind", str(BWRAP), "/tools/bwrap",
             "--bind", str(work), "/run", "--chdir", "/run/task"]
     env = dict(PATH="/usr/bin:/bin", HOME="/tmp", LC_ALL="C.UTF-8", PYTHONDONTWRITEBYTECODE="1",
-               PYTHONPATH="/packages:/framework", GIT_AUTHOR_NAME="Experiment", GIT_COMMITTER_NAME="Experiment",
+               PYTHONPATH="/packages", GIT_AUTHOR_NAME="Experiment", GIT_COMMITTER_NAME="Experiment",
                GIT_AUTHOR_EMAIL="experiment@example.invalid", GIT_COMMITTER_EMAIL="experiment@example.invalid")
     for key,value in env.items():
         args.extend(["--setenv", key, value])
@@ -207,7 +208,8 @@ if __name__ == "__main__":
     from three_file import (A_V2, BENCHMARK_CASES, CASES, C_TASK, RULES, SAMPLES, VERIFIED_DRAFT_POLICIES,
                             apply_policy, check, check_update, draft_probe_inputs)
     from three_file_cases import CHECKPOINT_HOLDOUT_CASES, CHECKPOINT_HOLDOUT_SAMPLES
-    opts.framework=opts.project.parent/"OpenCollab-main"
+    import opencollab
+    opts.framework=Path(opencollab.__file__).resolve().parent.parent
     opts.cases = opts.cases or BENCHMARK_CASES
     if set(opts.cases) - CASES.keys() or set(opts.arms) - {"Single2", "Duo", "Team", "draft-impact", *VERIFIED_DRAFT_POLICIES}:
         p.error("Unknown case or method")
@@ -217,7 +219,8 @@ if __name__ == "__main__":
         opts.out = opts.out.resolve()
         opts.out.mkdir(exist_ok=True, parents=True)
     values={}
-    for line in (opts.framework/"configs/.env").read_text(encoding="utf-8-sig").splitlines():
+    config_file = Path(os.environ.get("OPENCOLLAB_CONFIG_FILE", opts.project / "config/.env"))
+    for line in config_file.read_text(encoding="utf-8-sig").splitlines():
         if "=" in line and not line.startswith("#"):
             k,v=line.split("=",1)
             values[k.strip()]=v.strip().strip(chr(34)).strip(chr(39))
