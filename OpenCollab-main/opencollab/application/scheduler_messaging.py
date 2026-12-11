@@ -512,14 +512,17 @@ class MessagingMixin:
             batch = candidate
         return batch
 
-    async def _drain_message_inbox(self, aid: int, *, allow_current_task: bool = False) -> None:
+    async def _drain_message_inbox(
+        self, aid: int, *, allow_current_task: bool = False, in_inbox_driver: bool = False
+    ) -> bool:
         lock = self._locks.setdefault(aid, asyncio.Lock())
         async with lock:
             events = await self._drain_message_inbox_locked(
-                aid, allow_current_task=allow_current_task
+                aid, allow_current_task=allow_current_task, in_inbox_driver=in_inbox_driver
             )
         for event in events:
             await self._safe_emit_scheduler_event(event)
+        return any(event.type == "agent_message_delivered" for event in events)
 
     async def _drain_ready_message_inboxes(self) -> None:
         """Retry durable messages when another turn has returned budget headroom."""
@@ -539,6 +542,7 @@ class MessagingMixin:
         aid: int,
         *,
         allow_current_task: bool = False,
+        in_inbox_driver: bool = False,
     ) -> list[object]:
         inbox = self._message_inbox.get(aid)
         if not inbox:
@@ -615,8 +619,15 @@ class MessagingMixin:
             return events
         if getattr(getattr(session, "runner", None), "pending_cleanup_tasks", ()):
             return events
+        if self._shutting_down:
+            return events
+        if self._uses_shared_seat_budget() and not in_inbox_driver:
+            # Scheduling a wake does not make its prompt ready. Other agents
+            # can still reply while this driver waits for the shared turn gate.
+            self._start_agent_task(aid, session, inbox_wake=True)
+            return events
         messages = self._bounded_message_batch(inbox)
-        if not messages or self._shutting_down:
+        if not messages:
             return events
         prior_lease = self._current_turn_lease(aid)
         if not self._reserve_message_budget(aid):
@@ -644,7 +655,8 @@ class MessagingMixin:
             self._release_turn_lease(aid)
             return events
 
-        self._start_agent_task(aid, session)
+        if not in_inbox_driver:
+            self._start_agent_task(aid, session)
         return events + [
             (
                 self._events.agent_message_delivered(

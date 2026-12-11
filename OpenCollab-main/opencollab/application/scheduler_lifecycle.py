@@ -290,10 +290,12 @@ class LifecycleMixin:
             self._release_turn_lease(aid)
 
     def _start_agent_task(
-        self, aid: int, session: Any, *, resumed: bool = False
+        self, aid: int, session: Any, *, resumed: bool = False, inbox_wake: bool = False
     ) -> asyncio.Task[None]:
         """Start and track one driver, reaping its references when it settles."""
-        task = asyncio.create_task(self._drive_agent(aid, session, resumed=resumed))
+        task = asyncio.create_task(
+            self._drive_agent(aid, session, resumed=resumed, inbox_wake=inbox_wake)
+        )
         self._tasks[aid] = task
         task.add_done_callback(
             lambda finished, owned_aid=aid: self._agent_task_done(
@@ -390,7 +392,9 @@ class LifecycleMixin:
                 finally:
                     self._turn_waiters.discard(parent_aid)
 
-    async def _drive_agent(self, aid: int, session: Any, *, resumed: bool = False) -> None:
+    async def _drive_agent(
+        self, aid: int, session: Any, *, resumed: bool = False, inbox_wake: bool = False
+    ) -> None:
         """Run a session's loop once and finalize.
 
         The loop returns either suspended on ``AWAITING_EVENTS`` (the session
@@ -405,9 +409,6 @@ class LifecycleMixin:
         if scb is None:
             return
 
-        scb.answer = None
-        scb.provider_error_code = None
-        scb.provider_status_code = None
         start = self._turn_started_at.setdefault(aid, time.monotonic())
 
         try:
@@ -425,6 +426,14 @@ class LifecycleMixin:
                         self._release_leases(aid)
                         scb.state.cancel("verified team delivery")
                         return
+                    if inbox_wake and not await self._drain_message_inbox(
+                        aid, allow_current_task=True, in_inbox_driver=True
+                    ):
+                        self._release_turn_lease(aid)
+                        return
+                    scb.answer = None
+                    scb.provider_error_code = None
+                    scb.provider_status_code = None
                     if aid == 0 and self._lead_start_pending:
                         self._lead_start_pending = False
                         pending = scb.state.pending_external_user_turn
