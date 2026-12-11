@@ -1,0 +1,70 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_dependency_upgrade_fix __________________________
+/tests/test_state.py:48: in test_dependency_upgrade_fix
+    assert result.returncode == 0, (
+E   AssertionError: Test command failed with exit code 1
+E     STDOUT:
+E     stWithoutRequest.test_init[proxy_url] ______________
+E     
+E     self = <tests.request.test_request.TestHTTPXRequestWithoutRequest object at 0x7c07ad35f800>
+E     monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c07ace8ecc0>
+E     proxy_argument = 'proxy_url'
+E     
+E         @pytest.mark.parametrize("proxy_argument", ["proxy", "proxy_url"])
+E         def test_init(self, monkeypatch, proxy_argument):
+E             @dataclass
+E             class Client:
+E                 timeout: object
+E                 proxy: object
+E                 limits: object
+E                 http1: object
+E                 http2: object
+E                 transport: object = None
+E         
+E             monkeypatch.setattr(httpx, "AsyncClient", Client)
+E         
+E     >       request = HTTPXRequest()
+E     
+E     tests/request/test_request.py:449: 
+E     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+E     telegram/request/_httpxrequest.py:177: in __init__
+E         self._client = self._build_client()
+E     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+E     
+E     self = <telegram.request._httpxrequest.HTTPXRequest object at 0x7c07acd55950>
+E     
+E         def _build_client(self) -> httpx.AsyncClient:
+E     >       return httpx.AsyncClient(**self._client_kwargs)  # type: ignore[arg-type]
+E     E       TypeError: TestHTTPXRequestWithoutRequest.test_init.<locals>.Client.__init__() got an unexpected keyword argument 'proxies'
+E     
+E     telegram/request/_httpxrequest.py:212: TypeError
+E     =========================== short test summary info ============================
+E     FAILED tests/ext/test_applicationbuilder.py::TestApplicationBuilder::test_default_values
+E     FAILED tests/ext/test_applicationbuilder.py::TestApplicationBuilder::test_all_bot_args_custom[new]
+E     FAILED tests/ext/test_applicationbuilder.py::TestApplicationBuilder::test_all_bot_args_custom[legacy]
+E     FAILED tests/request/test_request.py::TestHTTPXRequestWithoutRequest::test_init[proxy]
+E     FAILED tests/request/test_request.py::TestHTTPXRequestWithoutRequest::test_init[proxy_url]
+E     ============================== 5 failed in 0.53s ===============================
+E     
+E     STDERR:
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args='pytest tests/ext/test_applicationbuilder.py::TestApplicationBuilder::test_default_values tests/...::test_init[proxy_url]\n============================== 5 failed in 0.53s ===============================\n', stderr='').returncode
+=============================== warnings summary ===============================
+../deps/_pytest/cacheprovider.py:451
+  /deps/_pytest/cacheprovider.py:451: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/.pytest_cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../deps/_pytest/cacheprovider.py:405
+  /deps/_pytest/cacheprovider.py:405: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/tests/.pytest_cache'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+../deps/_pytest/stepwise.py:56
+  /deps/_pytest/stepwise.py:56: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/.pytest_cache'
+    session.config.cache.set(STEPWISE_CACHE_DIR, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/test_state.py::test_dependency_upgrade_fix - AssertionError: ...
+1 failed, 3 warnings in 2.36s

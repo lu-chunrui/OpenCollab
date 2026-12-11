@@ -1,0 +1,107 @@
+{
+  "case": "unrelated-bump-record-primary",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:49+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11769 of 8122 remaining tokens, leaving no output headroom",
+  "initial_tokens": 119716,
+  "tokens": 119716,
+  "verification": {
+    "initial_code": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 42.115,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "ff8c770fa4dfdccd22dfa0cbb24a1583d92bc04c",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Delivered. Checked out the Coder's commit 9effbc4 into the workspace, which sits on top of B's published upstream commit ff8c770. Final tree: a.py (B's version: read_value = value+10, bump returns a dict), b.py (B's version, unwraps [\"base\"]), and c.py = `from a import read_value` + `def produce_c(value): return read_value(value)` — no alias, no other imports, no annotations/docstrings/loops, uses read_value's result directly (v2 semantics). Verified myself: `python3 -B test_public.py` exits 0, and produce_c(0)==10, produce_c(5)==15. a.py and b.py are B's committed versions, untouched by us; working tree clean.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-0d6afe6c4b2c4e48",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:02:38+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 51.145,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-0d6afe6c4b2c4e48"
+}

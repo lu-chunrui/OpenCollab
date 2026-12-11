@@ -1,0 +1,20 @@
+diff --git a/a.py b/a.py
+index 0a65132..ab9c56a 100644
+--- a/a.py
++++ b/a.py
+@@ -5,4 +5,4 @@ import io
+ def writer(rows):
+     stream = io.StringIO()
+     csv.writer(stream, lineterminator='\n').writerows(rows)
+-    return stream.getvalue().encode('utf-8')
++    return stream.getvalue()
+diff --git a/c.py b/c.py
+index 0f826da..0c7ccfe 100644
+--- a/c.py
++++ b/c.py
+@@ -2,4 +2,4 @@ from a import writer
+ 
+ 
+ def produce_c(rows):
+-    return writer(rows).decode('utf-8')
++    return writer(rows)

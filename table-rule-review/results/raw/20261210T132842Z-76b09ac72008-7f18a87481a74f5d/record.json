@@ -1,0 +1,109 @@
+{
+  "case": "required-keyword-offset",
+  "method": "draft-impact-verified-context",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:28:43+00:00",
+  "arm": "draft-impact-verified-context",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "4d2a25c4bbdf3a603791000da9a888449aa7c9ded2fc7b32c6619e63614a5451",
+  "final_head_tree": "e1fc6f522de28e44275b647b55911de132ceb943",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": null,
+  "tokens": 800,
+  "elapsed_s": 11.976,
+  "notified": true,
+  "decision": "tracked_signature_changed",
+  "failures": [],
+  "checkpoint_status": "complete",
+  "c_revisions": 1,
+  "public_checks": {
+    "inputs": [
+      -11,
+      0,
+      11
+    ],
+    "draft_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "error": "read_value() missing 1 required keyword-only argument: 'offset'"
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "error": "read_value() missing 1 required keyword-only argument: 'offset'"
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "error": "read_value() missing 1 required keyword-only argument: 'offset'"
+      }
+    ],
+    "first_failures": [],
+    "final_failures": []
+  },
+  "repair_context": {
+    "first_helpers": [],
+    "retry_extra_helpers": []
+  },
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, offset=10)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T132842Z-76b09ac72008",
+  "run_id": "20261210T132842Z-76b09ac72008-7f18a87481a74f5d",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:28:55+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 12.062,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T132842Z-76b09ac72008-7f18a87481a74f5d"
+}

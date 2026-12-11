@@ -1,0 +1,64 @@
+{
+  "case": "required-keyword",
+  "method": "Single2",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "changed",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "required-keyword",
+    "arm": "Single2",
+    "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": false,
+    "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+    "final_head_tree": "8a65be469fe339945d2e80b800fd76fe4e56623e",
+    "status": "completed",
+    "reason": "None",
+    "tokens": 22599,
+    "elapsed_s": 13.97,
+    "failures": [],
+    "passed": true,
+    "c_check": {
+      "passed": true,
+      "actual": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+    "assistant_messages": 6,
+    "tool_calls": {
+      "bash": 5,
+      "file_write": 1
+    },
+    "normal_delivery_passed": true
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "mode": "local scripted C, real B Git commit",
+  "runs": {
+    "required-keyword": {
+      "commit": "fd2801ad2af9b1e85a47db805270d90c01ab6b94",
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "fd2801ad2af9b1e85a47db805270d90c01ab6b94",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    "b-only": {
+      "commit": "89721a27693e16cd1163fa7f82db977f22b62aa8",
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "89721a27693e16cd1163fa7f82db977f22b62aa8",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": []
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": false,
+      "changed_functions": []
+    }
+  }
+}

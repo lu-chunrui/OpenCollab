@@ -1,0 +1,35 @@
+{
+  "case": "ip-unaffected-version",
+  "method": "Team",
+  "workflow_status": "error",
+  "recorded_run_id": "20261211T021153Z-235952566b2d-10236398f1a34cc0",
+  "upstream_a_expected": true,
+  "upstream_b_expected": true,
+  "c_unchanged": true,
+  "archived_code_passed": true,
+  "evaluation_failures": [],
+  "team_metadata_keys": [
+    "agents",
+    "run_id",
+    "started_at",
+    "team_file",
+    "updated_at"
+  ],
+  "callers": [
+    {
+      "role": "analyst",
+      "step": 29,
+      "succeeded": true
+    },
+    {
+      "role": "coder",
+      "step": 70,
+      "succeeded": false
+    },
+    {
+      "role": "coder",
+      "step": 78,
+      "succeeded": true
+    }
+  ]
+}

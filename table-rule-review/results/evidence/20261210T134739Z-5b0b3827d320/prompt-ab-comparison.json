@@ -1,0 +1,451 @@
+{
+  "batch_id": "20261210T134739Z-5b0b3827d320",
+  "plan": "plans/20261210T134739Z-5b0b3827d320.json",
+  "case": "edge-behavior-upper-limit",
+  "summary": {
+    "draft-impact-verified-context": {
+      "runs": 12,
+      "first_passed": 0,
+      "strict_passed": 5,
+      "score_passed": 7,
+      "mean_tokens": 1681.67,
+      "total_tokens": 20180,
+      "failed_repeats": [
+        1,
+        2,
+        7,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "draft-impact-verified-context-explicit": {
+      "runs": 12,
+      "first_passed": 12,
+      "strict_passed": 12,
+      "score_passed": 12,
+      "mean_tokens": 843.08,
+      "total_tokens": 10117,
+      "failed_repeats": []
+    }
+  },
+  "two_sided_fisher_p": {
+    "first_passed": 7.39602301050679e-07,
+    "strict_passed": 0.004576659038901602
+  },
+  "runs": [
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 1,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-d31e90aa2bca4b69/record.json",
+      "score_passed": true,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1698,
+      "checkpoint_status": "verification_failed",
+      "final_failures": [
+        {
+          "inputs": [
+            -11,
+            0,
+            11
+          ],
+          "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。"
+        }
+      ]
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 2,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-8004423df8d04ce3/record.json",
+      "score_passed": true,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1694,
+      "checkpoint_status": "verification_failed",
+      "final_failures": [
+        {
+          "inputs": [
+            -11,
+            0,
+            11,
+            12,
+            13
+          ],
+          "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。"
+        }
+      ]
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 3,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-0c6c41784e524fe5/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1696,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 4,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-676af40485d84f07/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1696,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 5,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-3af87b1af88d4f05/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1696,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 6,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-b1898edb9a3d4b4f/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1625,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 7,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-7889206eaca9491b/record.json",
+      "score_passed": false,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1691,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 8,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-640213a304cc4575/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1625,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 9,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-1c896fb9ce2342af/record.json",
+      "score_passed": false,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1689,
+      "checkpoint_status": "verification_failed",
+      "final_failures": [
+        {
+          "input": -11,
+          "expected": -1,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 0,
+          "expected": 10,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 11,
+          "expected": 21,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 12,
+          "expected": 22,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 13,
+          "expected": 23,
+          "error": "源码超出实验支持的 Python 子集"
+        }
+      ]
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 10,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-7ee39895afc14be4/record.json",
+      "score_passed": false,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1690,
+      "checkpoint_status": "verification_failed",
+      "final_failures": [
+        {
+          "input": -11,
+          "expected": -1,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 0,
+          "expected": 10,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 11,
+          "expected": 21,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 12,
+          "expected": 22,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 13,
+          "expected": 23,
+          "error": "源码超出实验支持的 Python 子集"
+        }
+      ]
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 11,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-ca77d6a0bf3d42ad/record.json",
+      "score_passed": false,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1690,
+      "checkpoint_status": "verification_failed",
+      "final_failures": [
+        {
+          "input": -11,
+          "expected": -1,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 0,
+          "expected": 10,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 11,
+          "expected": 21,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 12,
+          "expected": 22,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 13,
+          "expected": 23,
+          "error": "源码超出实验支持的 Python 子集"
+        }
+      ]
+    },
+    {
+      "method": "draft-impact-verified-context",
+      "repeat": 12,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-4d165b4c2dc44c26/record.json",
+      "score_passed": false,
+      "strict_passed": false,
+      "first_passed": false,
+      "revisions": 2,
+      "tokens": 1690,
+      "checkpoint_status": "verification_failed",
+      "final_failures": [
+        {
+          "input": -11,
+          "expected": -1,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 0,
+          "expected": 10,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 11,
+          "expected": 21,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 12,
+          "expected": 22,
+          "error": "源码超出实验支持的 Python 子集"
+        },
+        {
+          "input": 13,
+          "expected": 23,
+          "error": "源码超出实验支持的 Python 子集"
+        }
+      ]
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 1,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-1c62eec27b7e496f/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 2,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-f4d53e85d6234eee/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 3,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-74693fec6905440b/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 843,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 4,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-20687a53fc2f4be8/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 843,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 5,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-66fd463a8b71489f/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 840,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 6,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-c9756b71e07540a4/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 7,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-36f064c2f94c49a2/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 8,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-d1e2c22021a44676/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 9,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-e2e56a15612c4cf9/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 10,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-b697ce3a5e6e48a0/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 844,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 11,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-d263514ebc5c4484/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 840,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    },
+    {
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 12,
+      "record_path": "results/raw/20261210T134739Z-5b0b3827d320-2a621bcdbd8747d2/record.json",
+      "score_passed": true,
+      "strict_passed": true,
+      "first_passed": true,
+      "revisions": 1,
+      "tokens": 843,
+      "checkpoint_status": "complete",
+      "final_failures": []
+    }
+  ]
+}

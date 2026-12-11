@@ -1,0 +1,99 @@
+{
+  "case": "return-shape",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:51:15+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "7c5db5f3f61295fb2efa3bd01db8d6ec2fa00bb32f0a037a1b3966e6df371d7d",
+  "final_head_tree": "5f0ba948b67a9911567144e32350b80523ac5ae0",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 36913,
+  "elapsed_s": 15.862,
+  "metrics": {
+    "run_id": "agent-19f04d9220604e2a8da35524e25f1bdb",
+    "steps": 9,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The upstream change made `a.read_value` return a dict `{\"base\": value + 10, \"reserved\": value + 30}` instead of an integer, so the draft `c.py` (which returned the whole dict) no longer satisfied the contract.\n\nChange made — only `c.py`:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"]\n```\n\nThis keeps the required `from a import read_value` (no alias), calls the shared helper, and returns the integer `value + 10` via the `\"base\"` key. `a.py` and `b.py` are untouched.\n\nVerification:\n- `python3 test_public.py` passes (`produce_c(0) == 10`).\n- Extra checks for values `-5, 0, 1, 7, 100` confirm `produce_c(v) == v + 10` and the result is an `int`; `produce_b(5) == 35` still works.\n- `git status` shows only `c.py` modified; disposable `__pycache__` removed.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"]\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-79b56463e938444d",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:51:42+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 26.264,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-79b56463e938444d"
+}

@@ -1,0 +1,99 @@
+{
+  "case": "edge-behavior-negative",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:54:57+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "99a04a80e301dd5a36778868263fad74deb2191f141d11b76bb7ce6543c2d446",
+  "final_head_tree": "99cce5b0710f5cbdc6086f78d5f2dbfb1e64bb3e",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 43623,
+  "elapsed_s": 21.34,
+  "metrics": {
+    "run_id": "agent-ac46a5a1531048b0ad1397983e9a0e3b",
+    "steps": 10,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The change is complete and verified.\n\n**What was wrong:** The draft `c.py` called `read_value`, but the upstream update changed that helper to `return value + 13 if value < 0 else value + 10`. So for negative inputs `produce_c` returned `value + 13` instead of the required `value + 10` (e.g. `produce_c(-1)` gave 12, not 9).\n\n**Fix (only `c.py` touched):**\n```python\nfrom a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 1\n```\n\n`bump` now returns `value + 11` for every input, so subtracting 1 yields exactly `value + 10` uniformly. This keeps the required `from a import <helper>` (no alias), defines only `produce_c`, and uses only a simple integer subtraction — no annotations, docstrings, loops, or extra imports. `a.py` and `b.py` are unchanged.\n\n**Verification:**\n- `python3 test_public.py` passes.\n- Extra checks across `-100, -5, -1, 0, 1, 3, 42` all return `value + 10` as `int`.\n- `git status` shows only `c.py` modified.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 1\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-1636785436e947eb",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:55:33+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 36.305,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-1636785436e947eb"
+}

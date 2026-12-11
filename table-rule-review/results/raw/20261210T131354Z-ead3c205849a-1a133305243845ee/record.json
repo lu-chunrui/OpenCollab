@@ -1,0 +1,89 @@
+{
+  "case": "return-shape-swapped",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:15:19+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "b0778dd1ee083d8c3afcba85ed368b350d98dde4f43c4a9ddeda73c7b5078f08",
+  "final_head_tree": "eabb3aca35e56b1c65468cc1db1ad226c0c13b69",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 117392,
+  "elapsed_s": 40.368,
+  "metrics": {
+    "run_id": "team-48bc49d85d454efc86ce796dc335cec4",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered c.py is fixed and verified. Upstream a.py changed read_value to return {\"base\": value + 24, \"reserved\": value + 10}, so the stale draft (which returned the whole dict) was wrong. The Coder committed the one-line fix as 6500826; I checked it out into the delivered tree with `git checkout 6500826 -- c.py`. c.py now reads `from a import read_value` / `def produce_c(value): return read_value(value)[\"reserved\"]` — only that import (no alias, no `import a`), only produce_c defined, no annotations/docstrings/loops. Evidence in /run/task: python3 test_public.py exits 0; produce_c returns ints 10, 15, 7, 110 for 0, 5, -3, 100; produce_b(0) == 24; `git diff HEAD -- a.py b.py` is empty, so a.py and b.py are unchanged. The Tester independently verified the same commit in a clean export (items 2-4 pass, item 1 passes on the commit); its \"workspace still stale\" note was a snapshot taken before my checkout, and the current tree re-checked above passes.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"reserved\"]\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-1a133305243845ee",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:16:11+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 52.435,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-1a133305243845ee"
+}

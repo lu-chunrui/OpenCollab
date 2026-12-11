@@ -1,0 +1,43 @@
+{
+  "case": "required-keyword",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unchanged",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "required-keyword",
+    "arm": "Team",
+    "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": false,
+    "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+    "final_head_tree": "8a65be469fe339945d2e80b800fd76fe4e56623e",
+    "status": "stopped",
+    "reason": "budget exhausted before model call: conservative input reservation requires 6506 of 3028 remaining tokens, leaving no output headroom",
+    "tokens": 7638,
+    "elapsed_s": 7.972,
+    "failures": [],
+    "passed": false,
+    "c_check": {
+      "passed": false,
+      "error": "read_value() missing 1 required keyword-only argument: 'bias'"
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "assistant_messages": 2,
+    "tool_calls": {
+      "team_status": 1,
+      "bash": 2
+    },
+    "normal_delivery_passed": false
+  }
+}

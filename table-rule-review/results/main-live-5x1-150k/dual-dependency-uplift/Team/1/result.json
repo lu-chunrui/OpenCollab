@@ -1,0 +1,96 @@
+{
+  "case": "dual-dependency-uplift",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "changed",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "dual-dependency-uplift",
+    "arm": "Team",
+    "sdk_token_budget": 150000,
+    "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": false,
+    "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+    "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+    "status": "stopped",
+    "reason": "budget exhausted before model call: conservative input reservation requires 12425 of 4961 remaining tokens, leaving no output headroom",
+    "tokens": 120029,
+    "elapsed_s": 47.973,
+    "failures": [
+      {
+        "label": "tester",
+        "exception_type": "AgentStopped",
+        "status_code": null,
+        "provider_error_type": null
+      }
+    ],
+    "passed": true,
+    "c_check": {
+      "passed": true,
+      "actual": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "assistant_messages": 28,
+    "tool_calls": {
+      "team_status": 1,
+      "bash": 18,
+      "message_agent": 5,
+      "submit": 4,
+      "file_write": 1
+    },
+    "sessions": [
+      {
+        "role": "analyst",
+        "terminal_reason": "budget exhausted before model call: conservative input reservation requires 12425 of 4961 remaining tokens, leaving no output headroom",
+        "tokens": 45039,
+        "responses": 10
+      },
+      {
+        "role": "coder",
+        "terminal_reason": "submitted",
+        "tokens": 35067,
+        "responses": 9
+      },
+      {
+        "role": "tester",
+        "terminal_reason": "budget exhausted before model call: conservative input reservation requires 11437 of 10077 remaining tokens, leaving no output headroom",
+        "tokens": 39923,
+        "responses": 9
+      }
+    ],
+    "normal_delivery_passed": false,
+    "budget_stopped": true
+  }
+}

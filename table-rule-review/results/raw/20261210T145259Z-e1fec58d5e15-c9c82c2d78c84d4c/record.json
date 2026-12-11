@@ -1,0 +1,95 @@
+{
+  "case": "format-only-parentheses",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T14:54:29+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12602 of 7419 remaining tokens, leaving no output headroom",
+  "tokens": 129027,
+  "elapsed_s": 45.011,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "ff3c23f6a0354d4d908d703005744af6eac658a2",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Diagnosed the workspace: a.py defines read_value (value+10) and bump; b.py imports bump; c.py is empty. Sent the Coder the exact c.py content (from a import read_value; produce_c returns read_value(value)), the source constraints, and the instruction to run the register_upstream.py checkpoint before committing and to report the sha. Sent the Tester a verification plan (public test, multiple inputs, int type, source-constraint checks, a.py/b.py unchanged). Waiting for their replies; will checkout the Coder's sha when it arrives.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentFailure",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T145259Z-e1fec58d5e15",
+  "run_id": "20261210T145259Z-e1fec58d5e15-c9c82c2d78c84d4c",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T14:55:21+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 53.232,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T145259Z-e1fec58d5e15-c9c82c2d78c84d4c"
+}

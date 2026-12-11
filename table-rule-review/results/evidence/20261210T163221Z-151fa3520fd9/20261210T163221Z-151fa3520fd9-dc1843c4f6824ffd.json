@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T163221Z-151fa3520fd9",
+  "run_id": "20261210T163221Z-151fa3520fd9-dc1843c4f6824ffd",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "case": "eakmanrq__sqlframe__200",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:33:16+00:00",
+  "finished_at": "2026-12-10T16:33:53+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 138220,
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 38.835,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "setup.py"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-dc1843c4f6824ffd",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "draft-application.diff",
+    "draft-hidden.log",
+    "draft-runtime.log",
+    "public-draft.log",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

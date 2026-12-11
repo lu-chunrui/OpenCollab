@@ -1,0 +1,74 @@
+{
+  "case": "ip-unaffected-version",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:14:24+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 34219,
+  "tokens": 34219,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import address_version\n\n\ndef produce_c(text):\n    return address_version(text)\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import address_version\n\n\ndef produce_c(text):\n    return address_version(text)\n"
+  },
+  "affected": false,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "address_version"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "1ea1ebfc993a7587436a43348c23a6152708742b",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955283.2498186,
+      "commit_timestamp": 1796955283.2764342,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "1ea1ebfc993a7587436a43348c23a6152708742b",
+      "c_active": true
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-c468626adaeb49dd",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:14:47+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 24.742,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-c468626adaeb49dd"
+}

@@ -1,0 +1,3598 @@
+{
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "expected": 200,
+  "saved": 200,
+  "pending": [],
+  "all_attempts": {
+    "Duo": {
+      "attempted": 50,
+      "graded": 50,
+      "passed": 43,
+      "completed_and_passed": 43,
+      "statuses": {
+        "completed": 50
+      },
+      "timing_matched": 50,
+      "mean_tokens": 100437.72,
+      "token_records": 50,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "rename-premium",
+        "return-shape-renormalize"
+      ],
+      "timing_missed_cases": []
+    },
+    "Single2": {
+      "attempted": 50,
+      "graded": 50,
+      "passed": 45,
+      "completed_and_passed": 45,
+      "statuses": {
+        "completed": 49,
+        "stopped": 1
+      },
+      "timing_matched": 50,
+      "mean_tokens": 42731.66,
+      "token_records": 50,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit"
+      ],
+      "timing_missed_cases": []
+    },
+    "Team": {
+      "attempted": 50,
+      "graded": 50,
+      "passed": 22,
+      "completed_and_passed": 0,
+      "statuses": {
+        "stopped": 50
+      },
+      "timing_matched": 32,
+      "mean_tokens": 128343.44,
+      "token_records": 50,
+      "failed_cases": [
+        "b-only",
+        "b-only-split-add",
+        "b-only-subtract-negative",
+        "branch-equivalent-outliers",
+        "checkpoint-holdout-keyword",
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-record",
+        "checkpoint-holdout-two-helpers",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "dual-dependency-uplift",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "format-only-comment",
+        "format-only-trailing-comma",
+        "no-update",
+        "no-update-normalize",
+        "no-update-use-read",
+        "optional-default-preserved",
+        "positional-only-required-offset",
+        "rename",
+        "rename-discount",
+        "rename-premium",
+        "required-keyword-offset",
+        "required-keyword-surcharge",
+        "return-shape",
+        "return-shape-renormalize",
+        "unrelated-bump-record-primary"
+      ],
+      "timing_missed_cases": [
+        "b-only",
+        "b-only-identity",
+        "checkpoint-holdout-record",
+        "checkpoint-holdout-two-helpers",
+        "format-only-comment",
+        "format-only-parentheses",
+        "format-only-trailing-comma",
+        "no-update-combine",
+        "no-update-normalize",
+        "no-update-use-read",
+        "optional-default-preserved",
+        "positional-only-keyword-caller",
+        "required-keyword-offset",
+        "required-keyword-surcharge",
+        "return-shape",
+        "return-shape-negative-base",
+        "return-shape-renormalize",
+        "unrelated-bump-record-primary"
+      ]
+    },
+    "live-dependency": {
+      "attempted": 50,
+      "graded": 50,
+      "passed": 40,
+      "completed_and_passed": 40,
+      "statuses": {
+        "completed": 50
+      },
+      "timing_matched": 50,
+      "mean_tokens": 1692.38,
+      "token_records": 50,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-two-helpers",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "optional-default-decreased",
+        "rename",
+        "rename-discount",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    }
+  },
+  "common_timing_cases": [
+    "b-only-decrement",
+    "b-only-split-add",
+    "b-only-subtract-negative",
+    "branch-equivalent-negative",
+    "branch-equivalent-outliers",
+    "checkpoint-holdout-keyword",
+    "checkpoint-holdout-negative-tail",
+    "checkpoint-holdout-unrelated",
+    "checkpoint-holdout-window",
+    "dual-dependency-both-changed",
+    "dual-dependency-uplift",
+    "edge-behavior-minus-two",
+    "edge-behavior-upper-limit",
+    "equivalent-commute",
+    "format-only-line-wrap",
+    "format-only-spacing",
+    "no-update",
+    "no-update-discount",
+    "optional-default-decreased",
+    "positional-only-required-offset",
+    "rename",
+    "rename-discount",
+    "rename-premium",
+    "required-keyword",
+    "unrelated-bump-default",
+    "unrelated-bump-negative",
+    "unrelated-bump-record-alternate",
+    "unrelated-bump-reordered",
+    "unrelated-bump-required-keyword",
+    "unrelated-bump-required-positional",
+    "unrelated-bump-single-value",
+    "unrelated-bump-window"
+  ],
+  "common_timing_attempts": {
+    "Duo": {
+      "attempted": 32,
+      "graded": 32,
+      "passed": 26,
+      "completed_and_passed": 26,
+      "statuses": {
+        "completed": 32
+      },
+      "timing_matched": 32,
+      "mean_tokens": 96806.66,
+      "token_records": 32,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    },
+    "Single2": {
+      "attempted": 32,
+      "graded": 32,
+      "passed": 27,
+      "completed_and_passed": 27,
+      "statuses": {
+        "completed": 31,
+        "stopped": 1
+      },
+      "timing_matched": 32,
+      "mean_tokens": 42687.47,
+      "token_records": 32,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit"
+      ],
+      "timing_missed_cases": []
+    },
+    "Team": {
+      "attempted": 32,
+      "graded": 32,
+      "passed": 17,
+      "completed_and_passed": 0,
+      "statuses": {
+        "stopped": 32
+      },
+      "timing_matched": 32,
+      "mean_tokens": 128776.75,
+      "token_records": 32,
+      "failed_cases": [
+        "b-only-split-add",
+        "b-only-subtract-negative",
+        "branch-equivalent-outliers",
+        "checkpoint-holdout-keyword",
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "dual-dependency-uplift",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "no-update",
+        "positional-only-required-offset",
+        "rename",
+        "rename-discount",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    },
+    "live-dependency": {
+      "attempted": 32,
+      "graded": 32,
+      "passed": 23,
+      "completed_and_passed": 23,
+      "statuses": {
+        "completed": 32
+      },
+      "timing_matched": 32,
+      "mean_tokens": 1690.19,
+      "token_records": 32,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "optional-default-decreased",
+        "rename",
+        "rename-discount",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    }
+  },
+  "results": [
+    {
+      "case": "b-only",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 104934,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-60d435001a44429a"
+    },
+    {
+      "case": "b-only",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 37300,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4537fcc318f14c1b"
+    },
+    {
+      "case": "b-only",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 133439,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10831 of 6621 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-71a08c8072c2487f"
+    },
+    {
+      "case": "b-only",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b6bb85b22112454e"
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 96332,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-261342145c464b6a"
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 48272,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f0ce47330baa44ea"
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 132683,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11693 of 6323 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a625787f80464dae"
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-99ad3939449144cd"
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 94180,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-bd8ce4c77e0147b8"
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 48294,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3c0821d1bb2b48a0"
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128346,
+      "passed": true,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10876 of 9890 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d2b9af564e254b81"
+    },
+    {
+      "case": "b-only-identity",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a3385311850a4f5e"
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 92423,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-2481f3718d4f4815"
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 40699,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-7199f34b78e94e26"
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 131667,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12843 of 7231 remaining tokens, leaving no output headroom",
+      "upstream_preserved": false,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-ede2fe305d3f4bfb"
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9a983523c3164969"
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 91625,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3ec70fdb3f484f68"
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 32534,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-395077955bae4084"
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 126169,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12084 of 8282 remaining tokens, leaving no output headroom",
+      "upstream_preserved": false,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-0176c08e549044ef"
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-75ff10b9d5834f6a"
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 85243,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-13ac9e8e39b44126"
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 40750,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b3f6278a784e411b"
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 132562,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 13059 of 5199 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-53d9507fe64d4769"
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1723,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a435a3ce53eb468b"
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 107828,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-ba84caf332f24b96"
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 40854,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-1cf5224109144af5"
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130776,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10676 of 8381 remaining tokens, leaving no output headroom",
+      "upstream_preserved": false,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d2f7f3a350ef4678"
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1744,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-aa81666a2b13421e"
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 91780,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4f17dac3f7a04555"
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 43455,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-8f816fe5ca904efc"
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 126483,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11001 of 10414 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6cf64168f9704203"
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1721,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-94e67acc913f4584"
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 103228,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e4243354b7054406"
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 19391,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-64481c1b2b364ab3"
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 119592,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12271 of 8778 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b7f5978317ca4ac2"
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1723,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-bfa02a47d301495d"
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 143708,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-154552abf1934829"
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 45782,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-c4a430f325044d1d"
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 118436,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11774 of 7033 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-56d8ba2a40f14348"
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1735,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-ab70671a168545c1"
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 146680,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-2979fcd26d174e2e"
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 43705,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a8f7c193e63c49e5"
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 133763,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11030 of 7937 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9a299e9901104c29"
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1784,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "bump",
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d453b258a5d24de7"
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 97401,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9693a0bff5a64885"
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 46792,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-2abc7ba14157440a"
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130098,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12070 of 7500 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4ca33cce2e37463f"
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-261eccfd428244db"
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 83225,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d39d10e8d8544201"
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 48140,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a3d3f708a8ae4c4e"
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 129392,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11515 of 8676 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e04a5e92f52e44c5"
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1726,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-19c04ed51e3b41bf"
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 119515,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-521e2bf2e5ed454b"
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "Single2",
+      "status": "stopped",
+      "tokens": 140034,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 14184 of 9966 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-20661bdbd29348ab"
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 119594,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11803 of 9620 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3a9082f0712c40a4"
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1785,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "bump",
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-18d1815b4fe04427"
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 115043,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-5fffa84478634afc"
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 24357,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-05927b4fea5f44fb"
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130523,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11319 of 4413 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-cb496314834844db"
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1733,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "bump"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-7f3dd47e31e64d49"
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 81167,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a586f0f3bdbd408e"
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 23919,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d896386878a04ff2"
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 125704,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12962 of 5476 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4ae0861d954748a6"
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1723,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-98eeff9ef1b240c0"
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 115122,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-859d1b903b754ce1"
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 40661,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6026b2e6c58740bb"
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130317,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12125 of 7028 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f438834c09ea49bc"
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1723,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a16859c74f314674"
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 91129,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-56ef5bcf814b4409"
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 45626,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b6d1e73169cd43ed"
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 127301,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10935 of 8093 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-930b0ca9d7174fb7"
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1713,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-13062e6755c043ca"
+    },
+    {
+      "case": "format-only-comment",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 103279,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4c1d059063684327"
+    },
+    {
+      "case": "format-only-comment",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 43597,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e84d1b68ad4448ea"
+    },
+    {
+      "case": "format-only-comment",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 112747,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11725 of 6697 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-0f7b6f9e804b423e"
+    },
+    {
+      "case": "format-only-comment",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-1f2f7e42a8e8470a"
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 99377,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-41fdfbcbbb54428e"
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 43176,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-1fd15f832c7841e8"
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 132568,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11237 of 6375 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-56958b2195284b00"
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-c0eecba7e39547eb"
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 97052,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3d1b0ccfee0542ae"
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 46854,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-7292ef7a9ec54d1f"
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128422,
+      "passed": true,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11065 of 6829 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-61850ff3d5434322"
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-12c05cd910b24a76"
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 93876,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9ba3b0dcdb674d4d"
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 19262,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-07b24513bcbf478a"
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130965,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11851 of 6225 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f6256bb6fe014529"
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-57f559d88f374502"
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 103056,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4c50223b942e49c3"
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 52573,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-98f9089549504c02"
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 122934,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12616 of 6790 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4293d7f066604d51"
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-7c3c8923b9c64e9e"
+    },
+    {
+      "case": "no-update",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 98032,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-7c0203d03a3445f5"
+    },
+    {
+      "case": "no-update",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 61212,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6976c82291534a91"
+    },
+    {
+      "case": "no-update",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128084,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11475 of 9649 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-983b495e33de40e9"
+    },
+    {
+      "case": "no-update",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-0ea14380d31b4d5b"
+    },
+    {
+      "case": "no-update-combine",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 66262,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3addd758f9304469"
+    },
+    {
+      "case": "no-update-combine",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 37120,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-cf99369f44ae4b1f"
+    },
+    {
+      "case": "no-update-combine",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128844,
+      "passed": true,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12153 of 7046 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e64a471ebf8149e4"
+    },
+    {
+      "case": "no-update-combine",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b5173461f87842fe"
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 88485,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-2966b0f4941e4bcc"
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 54468,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4e7a049fb1c1410f"
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 133586,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12238 of 6893 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6ab437b5707b4837"
+    },
+    {
+      "case": "no-update-discount",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1655,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-dce598bf02694936"
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 100346,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-823dcedc9a65413f"
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 36988,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-65c9351f4ae048ad"
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 131828,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11101 of 7819 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6ab4a18980164a7f"
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-325b4d4ad0594b39"
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 102361,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-986c2488c4794bf2"
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 35681,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-dad2cf2353454e37"
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 129828,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11278 of 8770 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9f06c53f064c4584"
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-94943d0c97b44552"
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 88024,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d544e77ccb284378"
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 42088,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-758f45050bcb40a2"
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 132665,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11801 of 8938 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-cc4ef50344b54cc9"
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1728,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-83c736554e4a4879"
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 90871,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e4f63219b26b4425"
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 38321,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-518ca2a7804145c3"
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 131552,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12049 of 7505 remaining tokens, leaving no output headroom",
+      "upstream_preserved": false,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-499edc9de74b4b0e"
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1728,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-01c6a8ab36d94c15"
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 96123,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3a7cd0eaaed74df9"
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 47231,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-0bebe99a6772425e"
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130353,
+      "passed": true,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11173 of 6882 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-5cbac56fada44a5b"
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1704,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-72b37f2228c048a3"
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 107436,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-471c27775adc4e42"
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 46995,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-251961af7e9f4a19"
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 124817,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11475 of 8530 remaining tokens, leaving no output headroom",
+      "upstream_preserved": false,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9b61a4428ced4435"
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1719,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-13116ceede364381"
+    },
+    {
+      "case": "rename",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 89285,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-48d3ea5efdcf45d0"
+    },
+    {
+      "case": "rename",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 23287,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-466d04d7e5134101"
+    },
+    {
+      "case": "rename",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130781,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10721 of 10646 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-5798d94ef4704f72"
+    },
+    {
+      "case": "rename",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1705,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e7986a4146ce4cc9"
+    },
+    {
+      "case": "rename-discount",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 94228,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-21ccc5c960424285"
+    },
+    {
+      "case": "rename-discount",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 38095,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f34d5e72579749c2"
+    },
+    {
+      "case": "rename-discount",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 125309,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11359 of 6812 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a4c7febec2274100"
+    },
+    {
+      "case": "rename-discount",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1700,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-dc83e0db1d2d435d"
+    },
+    {
+      "case": "rename-premium",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 124615,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-86b58d45eab844ad"
+    },
+    {
+      "case": "rename-premium",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 52444,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3089b6e28f8f40f6"
+    },
+    {
+      "case": "rename-premium",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 124487,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12204 of 7115 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-67629d8f3a9547bc"
+    },
+    {
+      "case": "rename-premium",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1700,
+      "passed": false,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-19ba1978a78e47b5"
+    },
+    {
+      "case": "required-keyword",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 96802,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3337c75c2f7943a7"
+    },
+    {
+      "case": "required-keyword",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 43424,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e0fc643cb3124980"
+    },
+    {
+      "case": "required-keyword",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128414,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10890 of 8146 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4b1a9a0d7d3b456e"
+    },
+    {
+      "case": "required-keyword",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1727,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-8e9495ee133343be"
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 103003,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-953ff081bd414a19"
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 47167,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4d2d8160f80e431a"
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 129343,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11010 of 7579 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f6188c4ef5b8458e"
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1726,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-ab15d640d2814c98"
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 108978,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b10a9d6c64cd46e4"
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 46828,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a6d9e7ac40894f16"
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 134046,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12155 of 6704 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a9a7d8f837b34fa7"
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1730,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-ebe7d04f1e0b4f96"
+    },
+    {
+      "case": "return-shape",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 114905,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3a9ab8c2110840c3"
+    },
+    {
+      "case": "return-shape",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 45911,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-286d22d1718d4533"
+    },
+    {
+      "case": "return-shape",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 127447,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11592 of 8166 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-87aea51583a94789"
+    },
+    {
+      "case": "return-shape",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1731,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f95d0c1d9c894b7b"
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 98387,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3ebc5a1505834a45"
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 27847,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-c90ac3ec5d4f486a"
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 121055,
+      "passed": true,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11616 of 7337 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-61723abde42b444f"
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1756,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-23273827d61d4109"
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 148584,
+      "passed": false,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-66bdaec7fa2249ed"
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 43543,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-ee74af016fe74772"
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 126041,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11918 of 7590 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-48983bc0833f48df"
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1735,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "notified": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-cb4b1cd9c5e845be"
+    },
+    {
+      "case": "unrelated-bump-default",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 104374,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-47f05d54c83d49d8"
+    },
+    {
+      "case": "unrelated-bump-default",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 40605,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e4161d62db4b4a68"
+    },
+    {
+      "case": "unrelated-bump-default",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 125550,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11013 of 9008 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-37474ffd2c2e4762"
+    },
+    {
+      "case": "unrelated-bump-default",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1655,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-10d34254bd9e4019"
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 100121,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-bdd7599bb08b4975"
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 29211,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f157911a20e44c37"
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128307,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12570 of 7064 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-477acc5d0d9b4399"
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3bd2fb4ee6174765"
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 92009,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-17fb8d2c7b714af8"
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 41364,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a338d1f692064791"
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 127963,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12431 of 7075 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-f14a1a06593947c0"
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-71f6af7d14924cdf"
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 101364,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6eff7acac83c4eda"
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 45842,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-c54998b3222a436c"
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 127892,
+      "passed": false,
+      "timing_matched": false,
+      "reason": "budget exhausted before model call: conservative input reservation requires 10657 of 8405 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-2235d74569d948e4"
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9ed2132bd9294bfc"
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 87724,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-5a60585dd7bb44f5"
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 36069,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-040c06dae29e43a0"
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130051,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11275 of 7055 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9c43f16d26bb44d3"
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1655,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-8a43425e9bd94256"
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 95400,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-5133e10fd7bb4905"
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 42530,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b681091e6cd747b9"
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130063,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11475 of 6392 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-de2e2c1bec3f4406"
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-68c1c59ff9394448"
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 78516,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-1032957962284ad4"
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 38341,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-8696b0c7f13f49cd"
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 135179,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11744 of 6571 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-00d3339dafc84b7e"
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3e0a1a373a8646bb"
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 91552,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-7c9a670c4318438e"
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 37356,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-78cc154f05b1451e"
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 130697,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 12177 of 7478 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-3ba681aefa784aa8"
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-0c79a4b31f714cd5"
+    },
+    {
+      "case": "unrelated-bump-window",
+      "method": "Duo",
+      "status": "completed",
+      "tokens": 96896,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-b71087f54c964762"
+    },
+    {
+      "case": "unrelated-bump-window",
+      "method": "Single2",
+      "status": "completed",
+      "tokens": 40588,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9d525283dcbf4861"
+    },
+    {
+      "case": "unrelated-bump-window",
+      "method": "Team",
+      "status": "stopped",
+      "tokens": 128509,
+      "passed": true,
+      "timing_matched": true,
+      "reason": "budget exhausted before model call: conservative input reservation requires 11070 of 8716 remaining tokens, leaving no output headroom",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6ad53d6545c94a43"
+    },
+    {
+      "case": "unrelated-bump-window",
+      "method": "live-dependency",
+      "status": "completed",
+      "tokens": 1656,
+      "passed": true,
+      "timing_matched": true,
+      "changed_functions": [],
+      "notified": false,
+      "reason": "None",
+      "upstream_preserved": true,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-9d8ddef032c84b6b"
+    }
+  ],
+  "new_to_comparison": {
+    "Duo": {
+      "attempted": 40,
+      "graded": 40,
+      "passed": 35,
+      "completed_and_passed": 35,
+      "statuses": {
+        "completed": 40
+      },
+      "timing_matched": 40,
+      "mean_tokens": 100351.6,
+      "token_records": 40,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-upper-limit",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    },
+    "Single2": {
+      "attempted": 40,
+      "graded": 40,
+      "passed": 36,
+      "completed_and_passed": 36,
+      "statuses": {
+        "completed": 39,
+        "stopped": 1
+      },
+      "timing_matched": 40,
+      "mean_tokens": 43135.05,
+      "token_records": 40,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-upper-limit"
+      ],
+      "timing_missed_cases": []
+    },
+    "Team": {
+      "attempted": 40,
+      "graded": 40,
+      "passed": 16,
+      "completed_and_passed": 0,
+      "statuses": {
+        "stopped": 40
+      },
+      "timing_matched": 26,
+      "mean_tokens": 127936.3,
+      "token_records": 40,
+      "failed_cases": [
+        "b-only-split-add",
+        "b-only-subtract-negative",
+        "branch-equivalent-outliers",
+        "checkpoint-holdout-keyword",
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-record",
+        "checkpoint-holdout-two-helpers",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-upper-limit",
+        "format-only-comment",
+        "format-only-trailing-comma",
+        "no-update",
+        "no-update-normalize",
+        "no-update-use-read",
+        "optional-default-preserved",
+        "positional-only-required-offset",
+        "rename",
+        "rename-discount",
+        "rename-premium",
+        "required-keyword-offset",
+        "required-keyword-surcharge",
+        "return-shape",
+        "unrelated-bump-record-primary"
+      ],
+      "timing_missed_cases": [
+        "checkpoint-holdout-record",
+        "checkpoint-holdout-two-helpers",
+        "format-only-comment",
+        "format-only-trailing-comma",
+        "no-update-combine",
+        "no-update-normalize",
+        "no-update-use-read",
+        "optional-default-preserved",
+        "positional-only-keyword-caller",
+        "required-keyword-offset",
+        "required-keyword-surcharge",
+        "return-shape",
+        "return-shape-negative-base",
+        "unrelated-bump-record-primary"
+      ]
+    },
+    "live-dependency": {
+      "attempted": 40,
+      "graded": 40,
+      "passed": 31,
+      "completed_and_passed": 31,
+      "statuses": {
+        "completed": 40
+      },
+      "timing_matched": 40,
+      "mean_tokens": 1692.47,
+      "token_records": 40,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-two-helpers",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-upper-limit",
+        "optional-default-decreased",
+        "rename",
+        "rename-discount",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    }
+  },
+  "reference_should_notify": {
+    "Duo": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 18,
+      "completed_and_passed": 18,
+      "statuses": {
+        "completed": 25
+      },
+      "timing_matched": 25,
+      "mean_tokens": 105796.36,
+      "token_records": 25,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "rename-premium",
+        "return-shape-renormalize"
+      ],
+      "timing_missed_cases": []
+    },
+    "Single2": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 20,
+      "completed_and_passed": 20,
+      "statuses": {
+        "completed": 24,
+        "stopped": 1
+      },
+      "timing_matched": 25,
+      "mean_tokens": 43994.2,
+      "token_records": 25,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit"
+      ],
+      "timing_missed_cases": []
+    },
+    "Team": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 6,
+      "completed_and_passed": 0,
+      "statuses": {
+        "stopped": 25
+      },
+      "timing_matched": 16,
+      "mean_tokens": 127630.12,
+      "token_records": 25,
+      "failed_cases": [
+        "branch-equivalent-outliers",
+        "checkpoint-holdout-keyword",
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-record",
+        "checkpoint-holdout-two-helpers",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "dual-dependency-uplift",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "optional-default-preserved",
+        "positional-only-required-offset",
+        "rename",
+        "rename-discount",
+        "rename-premium",
+        "required-keyword-offset",
+        "required-keyword-surcharge",
+        "return-shape",
+        "return-shape-renormalize"
+      ],
+      "timing_missed_cases": [
+        "checkpoint-holdout-record",
+        "checkpoint-holdout-two-helpers",
+        "optional-default-preserved",
+        "positional-only-keyword-caller",
+        "required-keyword-offset",
+        "required-keyword-surcharge",
+        "return-shape",
+        "return-shape-negative-base",
+        "return-shape-renormalize"
+      ]
+    },
+    "live-dependency": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 15,
+      "completed_and_passed": 15,
+      "statuses": {
+        "completed": 25
+      },
+      "timing_matched": 25,
+      "mean_tokens": 1728.88,
+      "token_records": 25,
+      "failed_cases": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-two-helpers",
+        "checkpoint-holdout-window",
+        "dual-dependency-both-changed",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "optional-default-decreased",
+        "rename",
+        "rename-discount",
+        "rename-premium"
+      ],
+      "timing_missed_cases": []
+    }
+  },
+  "reference_should_skip": {
+    "Duo": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 25,
+      "completed_and_passed": 25,
+      "statuses": {
+        "completed": 25
+      },
+      "timing_matched": 25,
+      "mean_tokens": 95079.08,
+      "token_records": 25,
+      "failed_cases": [],
+      "timing_missed_cases": []
+    },
+    "Single2": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 25,
+      "completed_and_passed": 25,
+      "statuses": {
+        "completed": 25
+      },
+      "timing_matched": 25,
+      "mean_tokens": 41469.12,
+      "token_records": 25,
+      "failed_cases": [],
+      "timing_missed_cases": []
+    },
+    "Team": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 16,
+      "completed_and_passed": 0,
+      "statuses": {
+        "stopped": 25
+      },
+      "timing_matched": 16,
+      "mean_tokens": 129056.76,
+      "token_records": 25,
+      "failed_cases": [
+        "b-only",
+        "b-only-split-add",
+        "b-only-subtract-negative",
+        "format-only-comment",
+        "format-only-trailing-comma",
+        "no-update",
+        "no-update-normalize",
+        "no-update-use-read",
+        "unrelated-bump-record-primary"
+      ],
+      "timing_missed_cases": [
+        "b-only",
+        "b-only-identity",
+        "format-only-comment",
+        "format-only-parentheses",
+        "format-only-trailing-comma",
+        "no-update-combine",
+        "no-update-normalize",
+        "no-update-use-read",
+        "unrelated-bump-record-primary"
+      ]
+    },
+    "live-dependency": {
+      "attempted": 25,
+      "graded": 25,
+      "passed": 25,
+      "completed_and_passed": 25,
+      "statuses": {
+        "completed": 25
+      },
+      "timing_matched": 25,
+      "mean_tokens": 1655.88,
+      "token_records": 25,
+      "failed_cases": [],
+      "timing_missed_cases": []
+    }
+  },
+  "notification_traces": [
+    {
+      "case": "b-only",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "b-only-decrement",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "b-only-identity",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "b-only-split-add",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "reference_calls": [
+        "bump",
+        "read_value"
+      ],
+      "reference_differences": [
+        "bump",
+        "read_value"
+      ],
+      "c_registered": [
+        "bump",
+        "read_value"
+      ],
+      "sent": [
+        "bump",
+        "read_value"
+      ]
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "reference_calls": [
+        "bump",
+        "read_value"
+      ],
+      "reference_differences": [
+        "bump",
+        "read_value"
+      ],
+      "c_registered": [
+        "bump",
+        "read_value"
+      ],
+      "sent": [
+        "bump",
+        "read_value"
+      ]
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "reference_calls": [
+        "bump",
+        "read_value"
+      ],
+      "reference_differences": [
+        "bump"
+      ],
+      "c_registered": [
+        "bump",
+        "read_value"
+      ],
+      "sent": [
+        "bump"
+      ]
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "equivalent-commute",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "format-only-comment",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "format-only-line-wrap",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "format-only-parentheses",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "format-only-spacing",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "no-update",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "no-update-combine",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "no-update-discount",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "no-update-normalize",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "no-update-use-read",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "optional-default-decreased",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "optional-default-preserved",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "positional-only-required-offset",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "rename",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "rename-discount",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "rename-premium",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "required-keyword",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "required-keyword-offset",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "return-shape",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "return-shape-negative-base",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "return-shape-renormalize",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [
+        "read_value"
+      ],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "unrelated-bump-default",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    },
+    {
+      "case": "unrelated-bump-window",
+      "reference_calls": [
+        "read_value"
+      ],
+      "reference_differences": [],
+      "c_registered": [
+        "read_value"
+      ],
+      "sent": []
+    }
+  ]
+}

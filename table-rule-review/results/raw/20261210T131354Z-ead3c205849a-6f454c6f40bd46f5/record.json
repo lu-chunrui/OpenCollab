@@ -1,0 +1,99 @@
+{
+  "case": "required-keyword-surcharge",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:15:09+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "0b9d686b7907bd5970d666ab5e3900097d3c75107054befc7e275c97338d50f3",
+  "final_head_tree": "9f4ce97fbd9e59f625d1faf1a5f157c70065e8b2",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 26797,
+  "elapsed_s": 15.592,
+  "metrics": {
+    "run_id": "agent-eea7ad2d966244ccb274c96a10f61c28",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The fix is complete and verified.\n\n**Change:** `c.py` only — `produce_c` now calls the upstream shared helper with the new keyword-only parameter:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, surcharge=10)\n```\n\n**Why:** The upstream diff changed `read_value(value)` to `read_value(value, *, surcharge)`, so the old draft's positional-only call would raise `TypeError`. Passing `surcharge=10` keeps `produce_c(value)` returning `value + 10`.\n\n**Verification:**\n- `python3 test_public.py` passes (`produce_c(0) == 10`).\n- Edge checks: `produce_c(5) == 15`, `produce_c(-10) == 0`, result is `int`; `produce_b(0) == 32` still works.\n- `a.py` and `b.py` untouched; `git status` shows only `c.py` modified. Constraints respected: plain `from a import read_value` (no alias), no other imports, no annotations/docstrings/loops, only simple statements.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, surcharge=10)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-6f454c6f40bd46f5",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:15:36+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 27.851,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-6f454c6f40bd46f5"
+}

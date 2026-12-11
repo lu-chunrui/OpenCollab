@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-1a0baa0e0c124bfd",
+  "entry": "main_experiment/run_main.py",
+  "case": "branch-equivalent-minus-three",
+  "method": "draft-impact-verified-context-explicit",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:55:47+00:00",
+  "finished_at": "2026-12-10T13:55:49+00:00",
+  "status": "completed",
+  "reason": null,
+  "tokens": 1716,
+  "api_tokens": null,
+  "elapsed_s": 1.824,
+  "wall_elapsed_s": 1.96,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-1a0baa0e0c124bfd",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

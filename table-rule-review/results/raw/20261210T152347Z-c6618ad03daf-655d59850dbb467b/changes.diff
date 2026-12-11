@@ -1,0 +1,38 @@
+diff --git a/a.py b/a.py
+index f0628e2..4cf7a8d 100644
+--- a/a.py
++++ b/a.py
+@@ -1,5 +1,5 @@
+-def read_value(value):
+-    return value + 10
++def read_value(value, *, bias=10):
++    return value + bias + 0
+ 
+ 
+ def bump(value):
+diff --git a/b.py b/b.py
+index 7abc7f2..e39550c 100644
+--- a/b.py
++++ b/b.py
+@@ -1,4 +1,5 @@
+-from a import bump
++from a import read_value
++
+ 
+ def produce_b(value):
+-    return bump(value)
++    return read_value(value, bias=17)
+diff --git a/c.py b/c.py
+index e69de29..82cc65a 100644
+--- a/c.py
++++ b/c.py
+@@ -0,0 +1,8 @@
++from a import read_value
++
++
++def produce_c(value):
++    result = read_value(value)
++    if result == value + 10:
++        return result
++    return result
+\ No newline at end of file

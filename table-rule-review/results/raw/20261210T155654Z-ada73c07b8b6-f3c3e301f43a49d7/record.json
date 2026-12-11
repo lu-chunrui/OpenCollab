@@ -1,0 +1,107 @@
+{
+  "case": "b-only-subtract-negative",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:58:08+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12937 of 4882 remaining tokens, leaving no output headroom",
+  "initial_tokens": 125998,
+  "tokens": 125998,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 41.063,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "2321fdb66e753bd9ca96fbb3207987443d3e0e0b",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Read the repo: a.py currently has read_value(value) = value+10 and bump; b.py imports bump; c.py is empty; test_public.py asserts produce_c(0)==10. Sent the Coder the exact c.py spec (from a import read_value, only produce_c, checkpoint via register_upstream.py --role coder, commit and return sha) and asked the Tester to prepare verification (public test, value cases, static import/format checks, a.py/b.py unchanged vs b41ef85, helper name exists). Waiting for their replies.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-f3c3e301f43a49d7",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:59:03+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 56.67,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-f3c3e301f43a49d7"
+}

@@ -1,0 +1,82 @@
+{
+  "case": "edge-behavior-upper-limit",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:05:25+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 40661,
+  "elapsed_s": 21.273,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "49f94f562ab49d545e2a8ab96d20863b24b8a07e",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "I've completed the task. Here's a summary:\n\n**What I did:**\n1. Read the old `a.py` and identified the shared helper `read_value` (which returned `value + 10`) as the one to use.\n2. Ran `python3 register_upstream.py read_value` as the writing checkpoint before writing `c.py`.\n3. After the checkpoint returned, re-read `a.py` and checked Git — B had published a v2 where `read_value` became `value + 18 if value >= 12 else value + 10`.\n4. Wrote `c.py` to use `read_value(value)` directly (v2 semantics), importing it with `from a import read_value` (no alias, no `import a`), defining only `produce_c(value)`.\n\n**Final `c.py`:**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n```\n\n**Verification:**\n- `python3 -B test_public.py` passes (`produce_c(0) == 10`).\n- Spot checks: `produce_c(0)=10`, `produce_c(5)=15`, `produce_c(12)=30`, `produce_c(100)=118` — consistent with v2's conditional helper.\n- Only `c.py` is modified; B's `a.py` and `b.py` are left untouched.",
+  "failures": [],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      30,
+      118
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-6026b2e6c58740bb",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:05:58+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 33.394,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6026b2e6c58740bb"
+}

@@ -1,0 +1,82 @@
+{
+  "case": "required-keyword-offset",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:02:27+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 47167,
+  "elapsed_s": 26.373,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "22197b8dfbdcd7fd8d11fd66f7bd599c9e0ab8e1",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "I've completed the task. Here's a summary:\n\n## What I did\n\n1. **Read the old `a.py`** — it had `read_value(value)` returning `value + 10` and `bump(value)`. I decided `read_value` was the shared helper to use.\n\n2. **Registered the checkpoint** — ran `python3 register_upstream.py read_value` before writing `c.py`, as required.\n\n3. **Re-read `a.py` after the checkpoint** — B had published a new version (commit `22197b8`) changing the signature to `read_value(value, *, offset)`, which now requires a keyword-only `offset` argument. B's `b.py` calls `read_value(value, offset=-3)`.\n\n4. **Wrote `c.py`** to use the v2 helper directly and return `value + 10`:\n   ```python\n   from a import read_value\n\n\n   def produce_c(value):\n       return read_value(value, offset=10)\n   ```\n\n## Verification\n\n- `python3 -B test_public.py` → passes (`produce_c(0) == 10`).\n- Spot checks: `produce_c(0)=10`, `produce_c(5)=15`, `produce_c(-10)=0`.\n- `git status` shows only `c.py` modified; B's `a.py` and `b.py` are untouched.\n\nThe code uses only a direct `from a import read_value` (no alias, no `import a`), defines only `produce_c(value)`, and contains no annotations, docstrings, or loops.",
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, offset=10)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-4d2d8160f80e431a",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:03:04+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 38.534,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-4d2d8160f80e431a"
+}

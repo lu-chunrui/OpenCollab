@@ -1,0 +1,32 @@
+diff --git a/a.py b/a.py
+index 0aed849..272e97b 100644
+--- a/a.py
++++ b/a.py
+@@ -1,2 +1,6 @@
+-def s(name, score):
+-    return {'name': name, 'score': score}
++from dataclasses import make_dataclass, asdict
++
++
++def dataclass(*, name, score):
++    Entry = make_dataclass('Entry', ['name', 'score'])
++    return asdict(Entry(name, score))
+diff --git a/b.py b/b.py
+index c543335..19040c7 100644
+--- a/b.py
++++ b/b.py
+@@ -1 +1 @@
+-from a import s
++from a import dataclass
+diff --git a/c.py b/c.py
+index 0bb0910..7fae5eb 100644
+--- a/c.py
++++ b/c.py
+@@ -1,5 +1,5 @@
+-from a import s
++from a import dataclass
+ 
+ 
+ def produce_c(name, score):
+-    return s(name, score)
++    return dataclass(name=name, score=score)

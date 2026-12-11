@@ -1,0 +1,24 @@
+..................................F...................................F. [ 98%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_properties_remove_table _________________________
+tests/cli/test_console.py:486: in test_properties_remove_table
+    assert result.output == "Writing is WIP\n1\n"
+E   AssertionError: assert '1 validation...en_instance\n' == 'Writing is WIP\n1\n'
+E     - Writing is WIP
+E     - 1
+E     + 1 validation error for TableMetadataV1
+E     + properties
+E     +   Instance is frozen [type=frozen_instance, input_value=None, 
+E     + input_type=NoneType]
+E     +     For further information visit 
+E     + https://errors.pydantic.dev/2.5/v/frozen_instance
+______________________ test_json_properties_remove_table _______________________
+tests/cli/test_console.py:903: in test_json_properties_remove_table
+    assert "Writing is WIP" in result.output
+E   assert 'Writing is WIP' in '{"type": "ValidationError", "message": "1 validation error for TableMetadataV1\\nproperties\\n  Instance is frozen [t...e=None, input_type=NoneType]\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance"}\n'
+E    +  where '{"type": "ValidationError", "message": "1 validation error for TableMetadataV1\\nproperties\\n  Instance is frozen [t...e=None, input_type=NoneType]\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance"}\n' = <Result SystemExit(1)>.output
+=========================== short test summary info ============================
+FAILED tests/cli/test_console.py::test_properties_remove_table - AssertionErr...
+FAILED tests/cli/test_console.py::test_json_properties_remove_table - assert ...
+2 failed, 71 passed in 0.97s

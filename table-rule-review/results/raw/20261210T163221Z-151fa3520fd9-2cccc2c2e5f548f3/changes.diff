@@ -1,0 +1,13 @@
+diff --git a/setup.py b/setup.py
+index 2840b33..6974043 100644
+--- a/setup.py
++++ b/setup.py
+@@ -20,7 +20,7 @@ setup(
+     python_requires=">=3.8",
+     install_requires=[
+         "prettytable<3.12.1",
+-        "sqlglot>=24.0.0,<25.29",
++        "sqlglot>=24.0.0,<25.32",
+         "typing_extensions>=4.8,<5",
+     ],
+     extras_require={

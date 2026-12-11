@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T134031Z-8e93d98d0953",
+  "entry": "main_experiment/run_main.py",
+  "created_at": "2026-12-10T13:40:31+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "budget": 150000,
+    "parallel": 1,
+    "timeout_s": 180,
+    "team_seat_budget": "equal",
+    "team_delivery": "analyst",
+    "framework": "/mnt/d/OpenCollab-main/OpenCollab-main"
+  },
+  "runs": [
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    }
+  ]
+}

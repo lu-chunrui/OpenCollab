@@ -1,0 +1,97 @@
+{
+  "case": "apache__iceberg-python__159",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:37:14+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 146353,
+  "repair_tokens": 0,
+  "tokens": 146353,
+  "initial_passed": false,
+  "passed": false,
+  "verification": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [
+      "..................................F...................................F. [ 98%]\n.                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_properties_remove_table _________________________\ntests/cli/test_console.py:486: in test_properties_remove_table\n    assert result.output == \"Writing is WIP\\n1\\n\"\nE   AssertionError: assert '1 validation...en_instance\\n' == 'Writing is WIP\\n1\\n'\nE     - Writing is WIP\nE     - 1\nE     + 1 validation error for TableMetadataV1\nE     + properties\nE     +   Instance is frozen [type=frozen_instance, input_value=None, \nE     + input_type=NoneType]\nE     +     For further information visit \nE     + https://errors.pydantic.dev/2.5/v/frozen_instance\n______________________ test_json_properties_remove_table _______________________\ntests/cli/test_console.py:903: in test_json_properties_remove_table\n    assert \"Writing is WIP\" in result.output\nE   assert 'Writing is WIP' in '{\"type\": \"ValidationError\", \"message\": \"1 validation error for TableMetadataV1\\\\nproperties\\\\n  Instance is frozen [t...e=None, input_type=NoneType]\\\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance\"}\\n'\nE    +  where '{\"type\": \"ValidationError\", \"message\": \"1 validation error for TableMetadataV1\\\\nproperties\\\\n  Instance is frozen [t...e=None, input_type=NoneType]\\\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance\"}\\n' = <Result SystemExit(1)>.output\n=========================== short test summary info ============================\nFAILED tests/cli/test_console.py::test_properties_remove_table - AssertionErr...\nFAILED tests/cli/test_console.py::test_json_properties_remove_table - assert ...\n2 failed, 71 passed in 0.97s\n"
+    ],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [
+      "..................................F...................................F. [ 98%]\n.                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________ test_properties_remove_table _________________________\ntests/cli/test_console.py:486: in test_properties_remove_table\n    assert result.output == \"Writing is WIP\\n1\\n\"\nE   AssertionError: assert '1 validation...en_instance\\n' == 'Writing is WIP\\n1\\n'\nE     - Writing is WIP\nE     - 1\nE     + 1 validation error for TableMetadataV1\nE     + properties\nE     +   Instance is frozen [type=frozen_instance, input_value=None, \nE     + input_type=NoneType]\nE     +     For further information visit \nE     + https://errors.pydantic.dev/2.5/v/frozen_instance\n______________________ test_json_properties_remove_table _______________________\ntests/cli/test_console.py:903: in test_json_properties_remove_table\n    assert \"Writing is WIP\" in result.output\nE   assert 'Writing is WIP' in '{\"type\": \"ValidationError\", \"message\": \"1 validation error for TableMetadataV1\\\\nproperties\\\\n  Instance is frozen [t...e=None, input_type=NoneType]\\\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance\"}\\n'\nE    +  where '{\"type\": \"ValidationError\", \"message\": \"1 validation error for TableMetadataV1\\\\nproperties\\\\n  Instance is frozen [t...e=None, input_type=NoneType]\\\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance\"}\\n' = <Result SystemExit(1)>.output\n=========================== short test summary info ============================\nFAILED tests/cli/test_console.py::test_properties_remove_table - AssertionErr...\nFAILED tests/cli/test_console.py::test_json_properties_remove_table - assert ...\n2 failed, 71 passed in 0.97s\n"
+    ],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": false,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "pydantic.model_validator",
+        "pydantic.model_serializer",
+        "pydantic.BaseModel.model_dump",
+        "pydantic.BaseModel.model_dump_json",
+        "pydantic.BaseModel.model_validate",
+        "pydantic.BaseModel.model_validate_json",
+        "pydantic.RootModel",
+        "pydantic.SerializeAsAny",
+        "pydantic.Field",
+        "pydantic.PrivateAttr",
+        "pydantic.PositiveInt",
+        "pydantic.BeforeValidator",
+        "pydantic.PlainSerializer",
+        "pydantic.WithJsonSchema",
+        "pydantic.ConfigDict",
+        "pydantic.ValidationError",
+        "pydantic_core.core_schema.ValidatorFunctionWrapHandler"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "3e6d677b0048d29bd30179457791253ff29b45a3",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "3e6d677b0048d29bd30179457791253ff29b45a3",
+      "c_active": true
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "b284e82ac8e4beec4f6cb0be640a8cb55d3289a3",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "b284e82ac8e4beec4f6cb0be640a8cb55d3289a3"
+    }
+  ],
+  "repair": null,
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261210T163714Z-8305cbad2258",
+  "run_id": "20261210T163714Z-8305cbad2258-cd10c60323c745d7",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-10T16:38:01+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 48.448,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "poetry.lock"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163714Z-8305cbad2258-cd10c60323c745d7"
+}

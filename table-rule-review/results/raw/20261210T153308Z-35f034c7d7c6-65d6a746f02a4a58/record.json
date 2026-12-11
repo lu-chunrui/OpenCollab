@@ -1,0 +1,88 @@
+{
+  "case": "dual-dependency-uplift",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:33:08+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 1733,
+  "elapsed_s": 18.937,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "bump",
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "3eac780f4284c128d15334c99bfc395fda3da5c4",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "bump"
+      ]
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    }
+  ],
+  "timing_matched": true,
+  "notified": true,
+  "changed_functions": [
+    "bump"
+  ],
+  "renamed_functions": {},
+  "b_function_changes": {
+    "a.py": {
+      "bump": {
+        "kind": "modified",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 4"
+      }
+    },
+    "b.py": {}
+  },
+  "c_function_changes": {
+    "c.py": {
+      "produce_c": {
+        "kind": "added",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return value + 10"
+      }
+    }
+  },
+  "failures": [],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "error": "produce_c 必须调用 a.py 的助手"
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return value + 10",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T153308Z-35f034c7d7c6",
+  "run_id": "20261210T153308Z-35f034c7d7c6-65d6a746f02a4a58",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:33:27+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 19.014,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T153308Z-35f034c7d7c6-65d6a746f02a4a58"
+}

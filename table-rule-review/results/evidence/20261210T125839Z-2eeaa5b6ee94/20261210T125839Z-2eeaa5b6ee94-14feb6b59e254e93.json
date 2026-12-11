@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T125839Z-2eeaa5b6ee94",
+  "run_id": "20261210T125839Z-2eeaa5b6ee94-14feb6b59e254e93",
+  "entry": "main_experiment/run_main.py",
+  "case": "checkpoint-holdout-negative-tail",
+  "method": "draft-impact",
+  "repeat": 1,
+  "started_at": "2026-12-10T12:58:47+00:00",
+  "finished_at": "2026-12-10T12:58:48+00:00",
+  "status": "completed",
+  "reason": null,
+  "tokens": 670,
+  "api_tokens": null,
+  "elapsed_s": 1.032,
+  "wall_elapsed_s": 1.108,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T125839Z-2eeaa5b6ee94-14feb6b59e254e93",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

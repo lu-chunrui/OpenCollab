@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T163221Z-151fa3520fd9",
+  "run_id": "20261210T163221Z-151fa3520fd9-be75c0ef67b54e21",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "case": "python-telegram-bot__python-telegram-bot__4024",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:32:21+00:00",
+  "finished_at": "2026-12-10T16:33:17+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 24637 of 17265 remaining tokens, leaving no output headroom",
+  "tokens": 140681,
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 58.802,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "requirements.txt"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-be75c0ef67b54e21",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "draft-application.diff",
+    "draft-hidden.log",
+    "draft-runtime.log",
+    "final-application.diff",
+    "final-hidden.log",
+    "public-draft.log",
+    "record.json",
+    "repair-runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

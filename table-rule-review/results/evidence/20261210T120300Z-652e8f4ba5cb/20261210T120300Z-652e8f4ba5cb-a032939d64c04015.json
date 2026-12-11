@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T120300Z-652e8f4ba5cb",
+  "run_id": "20261210T120300Z-652e8f4ba5cb-a032939d64c04015",
+  "entry": "run-original-parallel.py",
+  "case": "required-keyword",
+  "method": "Team-original-default-parallel",
+  "repeat": 1,
+  "started_at": "2026-12-10T12:03:00+00:00",
+  "finished_at": "2026-12-10T12:03:57+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 17760 of 11438 remaining tokens, leaving no output headroom",
+  "tokens": 221931,
+  "api_tokens": null,
+  "elapsed_s": 54.629,
+  "wall_elapsed_s": 58.108,
+  "passed": true,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T120300Z-652e8f4ba5cb-a032939d64c04015",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

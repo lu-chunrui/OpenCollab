@@ -1,0 +1,27 @@
+# team-budget-key-2x2x3-150k
+# task method repeat
+# Team-equal / Team-shared refer to the seat budget setting.
+# cases = ["required-keyword", "branch-equivalent-negative"]
+# modes = ["equal", "shared"]
+# repeats = 3
+# budget = 150000
+# model = "deepseek-flash"
+# temperature = 0.2
+# timeout_s = 180
+# delivery = "analyst"
+# parallel_modes = 2
+# parallel_cases_per_mode = 2
+# framework_and_runner_sha256 = "b01df6288a27ba56623d36439dbdf3545081624c0972f36759de41c2db97462e"
+# git_head = "500ea571b5ebce3ea52576735dee146bb547d9f2"
+required-keyword Team-equal 1
+branch-equivalent-negative Team-equal 1
+branch-equivalent-negative Team-shared 1
+required-keyword Team-shared 1
+required-keyword Team-equal 2
+branch-equivalent-negative Team-equal 2
+branch-equivalent-negative Team-shared 2
+required-keyword Team-shared 2
+branch-equivalent-negative Team-equal 3
+required-keyword Team-equal 3
+branch-equivalent-negative Team-shared 3
+required-keyword Team-shared 3

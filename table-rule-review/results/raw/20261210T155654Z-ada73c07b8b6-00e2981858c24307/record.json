@@ -1,0 +1,135 @@
+{
+  "case": "checkpoint-holdout-negative-tail",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:35+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11560 of 8192 remaining tokens, leaving no output headroom",
+  "initial_tokens": 129969,
+  "tokens": 130795,
+  "verification": {
+    "initial_code": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      -8,
+      -7,
+      -6,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "actual": -7
+      },
+      {
+        "input": -8,
+        "expected": 2,
+        "actual": -4
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 826,
+    "repair_role": "team-coder-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 47.209,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "ca1ffc1155435918f81f143833158baf7624b665",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "team-coder-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "team-coder-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Diagnosed the repo: a.py defines read_value (value+10) and bump; b.py imports bump; c.py is empty; test_public.py asserts produce_c(0)==10. Sent the Coder the exact c.py to write (from a import read_value; def produce_c(value): return read_value(value)), with instructions to leave a.py/b.py alone and to commit and return the sha. Sent the Tester a verification checklist. Waiting for their replies.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    if value < -7:\n        return result + 6\n    return result\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-00e2981858c24307",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:02:32+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 59.448,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-00e2981858c24307"
+}

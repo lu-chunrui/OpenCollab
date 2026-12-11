@@ -1,0 +1,106 @@
+{
+  "case": "dual-dependency-uplift",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T14:53:22+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11335 of 6850 remaining tokens, leaving no output headroom",
+  "tokens": 130274,
+  "elapsed_s": 37.219,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "abb9d1b346c46e145f4b1b5608319c75de07d46e",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "tester",
+      "functions": []
+    },
+    {
+      "event": "b_published",
+      "actor": "tester",
+      "commit": "3d9a1bf72263dc79b76618aea146c88b92fd219e",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Delivered c.py. Checked out the Coder's commit 08345f0 (c.py only: `from a import read_value` + `def produce_c(value): return read_value(value)`), leaving B's a.py (bump now value+4, read_value still value+10) and b.py untouched, and committed it as 410b567 in the delivered tree. Verified myself: `python3 -B test_public.py` exits 0; produce_c gives 10, 11, 17, 110, 5 for 0, 1, 7, 100, -5 and returns int; produce_b(0) == 4 (B's updated helper); AST shows c.py has exactly one ImportFrom (from a import read_value, no alias) and one function, produce_c — no loops, annotations, or docstrings. The superseded draft (read_value + bump - (value+1)) was not shipped.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentFailure",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T145259Z-e1fec58d5e15",
+  "run_id": "20261210T145259Z-e1fec58d5e15-289478bf3166405c",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T14:54:07+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 45.555,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T145259Z-e1fec58d5e15-289478bf3166405c"
+}

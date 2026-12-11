@@ -1,0 +1,1322 @@
+{
+  "baseline_plan": "plans/20261210T131354Z-ead3c205849a.json",
+  "method_before": "draft-impact-verified",
+  "method_after": "draft-impact-verified-context",
+  "pilot": {
+    "cases_count": 4,
+    "plan": "plans/20261210T132825Z-f5dc65f836bd.json",
+    "summary": {
+      "before": {
+        "passed": 0,
+        "total_tokens": 12323,
+        "mean_tokens": 3080.75,
+        "retries": 4
+      },
+      "after": {
+        "passed": 4,
+        "total_tokens": 4003,
+        "mean_tokens": 1000.75,
+        "retries": 1
+      }
+    },
+    "improved_cases": [
+      "dual-dependency-discount",
+      "dual-dependency-identity",
+      "dual-dependency-large-offset",
+      "optional-default-negative"
+    ],
+    "regressed_cases": [],
+    "cases_with_extra_context": [
+      "dual-dependency-discount",
+      "dual-dependency-identity",
+      "dual-dependency-large-offset"
+    ],
+    "cases": [
+      {
+        "case": "dual-dependency-discount",
+        "repair_context": {
+          "first_helpers": [
+            "read_value"
+          ],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 7412,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-af8e65c0283b459d/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 789,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132825Z-f5dc65f836bd-5bd071b6ab1342e2/record.json"
+        }
+      },
+      {
+        "case": "dual-dependency-identity",
+        "repair_context": {
+          "first_helpers": [
+            "read_value"
+          ],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 1638,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-921817fbf743453e/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 789,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132825Z-f5dc65f836bd-94b3fbf8542f4c35/record.json"
+        }
+      },
+      {
+        "case": "dual-dependency-large-offset",
+        "repair_context": {
+          "first_helpers": [
+            "read_value"
+          ],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 1637,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-5e22ca9d0895455c/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 789,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132825Z-f5dc65f836bd-75b6e1d2361f4bc0/record.json"
+        }
+      },
+      {
+        "case": "optional-default-negative",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 1636,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-a0196f3b279645bd/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 1636,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132825Z-f5dc65f836bd-33b856a6758c415a/record.json"
+        }
+      }
+    ]
+  },
+  "full": {
+    "cases_count": 55,
+    "plan": "plans/20261210T132842Z-76b09ac72008.json",
+    "summary": {
+      "before": {
+        "passed": 51,
+        "total_tokens": 43218,
+        "mean_tokens": 785.78,
+        "retries": 7
+      },
+      "after": {
+        "passed": 54,
+        "total_tokens": 36753,
+        "mean_tokens": 668.24,
+        "retries": 6
+      }
+    },
+    "improved_cases": [
+      "dual-dependency-discount",
+      "dual-dependency-identity",
+      "dual-dependency-large-offset",
+      "optional-default-negative"
+    ],
+    "regressed_cases": [
+      "edge-behavior-upper-limit"
+    ],
+    "cases_with_extra_context": [
+      "dual-dependency-discount",
+      "dual-dependency-identity",
+      "dual-dependency-large-offset"
+    ],
+    "cases": [
+      {
+        "case": "b-only-decrement",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-8ecea8e6e54c471c/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-88e779f1d9ee4fb4/record.json"
+        }
+      },
+      {
+        "case": "b-only-identity",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-5bfe50a3a8cd4759/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-eac869b2ffc64c9a/record.json"
+        }
+      },
+      {
+        "case": "b-only-split-add",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-644ee1e70d5f4b3f/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-cbc1383d5bbf44b8/record.json"
+        }
+      },
+      {
+        "case": "b-only-subtract-negative",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-8ec496a148e143ac/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-4a24321f80d84bae/record.json"
+        }
+      },
+      {
+        "case": "branch-equivalent-inclusive",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 711,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-c055fe83b6b9459a/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 712,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-0229daa6620444bf/record.json"
+        }
+      },
+      {
+        "case": "branch-equivalent-minus-three",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 718,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-b4517ef5868840d0/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 718,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-9447e1af768e4aad/record.json"
+        }
+      },
+      {
+        "case": "branch-equivalent-outliers",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 731,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-9f70604597e049b7/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 732,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-24772f8fa2624586/record.json"
+        }
+      },
+      {
+        "case": "branch-equivalent-zero",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 714,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-3a94eedd4dbf4cd6/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 714,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-af4b3d1bc6604f4c/record.json"
+        }
+      },
+      {
+        "case": "dual-dependency-both-changed",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 795,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-f9d799b4a3a4456b/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 786,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-db1c42e105464695/record.json"
+        }
+      },
+      {
+        "case": "dual-dependency-discount",
+        "repair_context": {
+          "first_helpers": [
+            "read_value"
+          ],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 7412,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-af8e65c0283b459d/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 789,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-0d5b5182c02e4706/record.json"
+        }
+      },
+      {
+        "case": "dual-dependency-identity",
+        "repair_context": {
+          "first_helpers": [
+            "read_value"
+          ],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 1638,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-921817fbf743453e/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 789,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-49c38d4307ed4e93/record.json"
+        }
+      },
+      {
+        "case": "dual-dependency-large-offset",
+        "repair_context": {
+          "first_helpers": [
+            "read_value"
+          ],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 1637,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-5e22ca9d0895455c/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 789,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-2462ce68d1164639/record.json"
+        }
+      },
+      {
+        "case": "edge-behavior-negative",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 761,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-aa2d6889b41243c6/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 1701,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-98ce66a2a30a4d02/record.json"
+        }
+      },
+      {
+        "case": "edge-behavior-outliers",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 1888,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-7379db575944414e/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 1889,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-fa521c363a644783/record.json"
+        }
+      },
+      {
+        "case": "edge-behavior-upper-limit",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 1700,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-ee767f13039a4599/record.json"
+        },
+        "after": {
+          "passed": false,
+          "tokens": 1690,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-eec39225f77e410c/record.json"
+        }
+      },
+      {
+        "case": "edge-behavior-zero",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 738,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-63aea63fab5a4697/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 1665,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-2ac4802542cf4d87/record.json"
+        }
+      },
+      {
+        "case": "equivalent",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 701,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-627205c1892b45a1/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 701,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-d69d0f47ef154762/record.json"
+        }
+      },
+      {
+        "case": "equivalent-cancel",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 698,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-3fafc48f8e9944cc/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 699,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-30b8cd2da34947c8/record.json"
+        }
+      },
+      {
+        "case": "equivalent-commute",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 696,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-84050073373048bc/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 695,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-d80acd2ca5f44551/record.json"
+        }
+      },
+      {
+        "case": "equivalent-split-add",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 698,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-a8f6f37ee01245b2/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 698,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-bf114d62d99a4335/record.json"
+        }
+      },
+      {
+        "case": "equivalent-subtract-negative",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 696,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-0d3ce35b672b4680/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 695,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-f778dac0419e419c/record.json"
+        }
+      },
+      {
+        "case": "format-only-comment",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-b430a15258174616/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-dfc74fe6b0054370/record.json"
+        }
+      },
+      {
+        "case": "format-only-line-wrap",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-8b4dcbf76861482c/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-9efa5913c49b45fc/record.json"
+        }
+      },
+      {
+        "case": "format-only-parentheses",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-bd0f627f1ecf464e/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-59c454340b4f4e50/record.json"
+        }
+      },
+      {
+        "case": "format-only-spacing",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-f59c37eaa7d04720/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-fca9de3bc69c42ca/record.json"
+        }
+      },
+      {
+        "case": "format-only-trailing-comma",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-a5116d5f09774c8b/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-d39393c6eb994aea/record.json"
+        }
+      },
+      {
+        "case": "no-update",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-a42d89cc76f94a46/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-c0488447f51c4d81/record.json"
+        }
+      },
+      {
+        "case": "no-update-combine",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-cd4b2c9083134e7a/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-a5f48f2a6d1746ce/record.json"
+        }
+      },
+      {
+        "case": "no-update-discount",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-2c63c5b0b6a94d05/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-aac35c07711e4125/record.json"
+        }
+      },
+      {
+        "case": "no-update-normalize",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-8705eca57fc34418/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-30d93d33de1649de/record.json"
+        }
+      },
+      {
+        "case": "no-update-use-read",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-fb616cbe57b240a3/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 0,
+          "c_revisions": 0,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-819a8d96cc234b1f/record.json"
+        }
+      },
+      {
+        "case": "optional-default-decreased",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 766,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-ac3be0c146444cd6/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 766,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-91f8e02cfcf14b7d/record.json"
+        }
+      },
+      {
+        "case": "optional-default-increased",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 1636,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-f3c5411db656463c/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 1637,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-3ae4de7e35044539/record.json"
+        }
+      },
+      {
+        "case": "optional-default-negative",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": false,
+          "tokens": 1636,
+          "c_revisions": 2,
+          "checkpoint_status": "verification_failed",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-a0196f3b279645bd/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 1640,
+          "c_revisions": 2,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-e1d378401f4c481b/record.json"
+        }
+      },
+      {
+        "case": "optional-default-offset-compensated",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 712,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-d35bf952c01b477a/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 712,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-23fa763451404a60/record.json"
+        }
+      },
+      {
+        "case": "optional-default-preserved",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 712,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-b343a69902b24fb0/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 712,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-e8ac359b86f943d4/record.json"
+        }
+      },
+      {
+        "case": "positional-only-changed-default",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 762,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-8797cf5ea2a94b15/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 762,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-2ad2b2b4a2554293/record.json"
+        }
+      },
+      {
+        "case": "positional-only-compatible",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 695,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-8980bc4b11fc43b6/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 695,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-ebee4235be3a4ea1/record.json"
+        }
+      },
+      {
+        "case": "positional-only-keyword-caller",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 794,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-e05ce6d17b334f88/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 794,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-693dfff50f644201/record.json"
+        }
+      },
+      {
+        "case": "positional-only-reordered",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 797,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-dbe08e8e0ce1447c/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 797,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-2e8f95f3b1ac46ce/record.json"
+        }
+      },
+      {
+        "case": "positional-only-required-offset",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 797,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-2d4f454df6464eea/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 796,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-23ca44765b634090/record.json"
+        }
+      },
+      {
+        "case": "rename",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 765,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-57fa958f33a445ba/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 765,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-3c1ab381a11d442a/record.json"
+        }
+      },
+      {
+        "case": "rename-discount",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 782,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-6ea40df18a8c4e2e/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 782,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-77f7336642cb4f57/record.json"
+        }
+      },
+      {
+        "case": "rename-identity",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 783,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-282bc01857f84574/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 783,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-bee22ff2232c47fe/record.json"
+        }
+      },
+      {
+        "case": "rename-premium",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 782,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-f853a12031b44d62/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 782,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-07425b09220c4726/record.json"
+        }
+      },
+      {
+        "case": "rename-uplift",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 782,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-e3b895244f2a44ce/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 782,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-c6305a15046e4983/record.json"
+        }
+      },
+      {
+        "case": "required-keyword-adjustment",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 803,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-97c853342d984eb4/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 803,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-a320a4d990b74851/record.json"
+        }
+      },
+      {
+        "case": "required-keyword-delta",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 800,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-6c34befd3cdf4a72/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 800,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-9c5b2851c5244439/record.json"
+        }
+      },
+      {
+        "case": "required-keyword-offset",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 799,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-458de3d6cc2a4624/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 800,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-7f18a87481a74f5d/record.json"
+        }
+      },
+      {
+        "case": "required-keyword-surcharge",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 809,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-14368a2a73d84298/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 809,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-5a12348284b949f0/record.json"
+        }
+      },
+      {
+        "case": "return-shape",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 773,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-19b6e9cae2f74f9f/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 773,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-69d7bd153cc44792/record.json"
+        }
+      },
+      {
+        "case": "return-shape-both-shifted",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 777,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-749085920d764da9/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 776,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-91ff0f5242f14b2b/record.json"
+        }
+      },
+      {
+        "case": "return-shape-negative-base",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 774,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-fc71249c216b48ab/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 774,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-9168a90f4ef84699/record.json"
+        }
+      },
+      {
+        "case": "return-shape-renormalize",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 776,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-11dcde3326894d4d/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 777,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-3871396441e14dc0/record.json"
+        }
+      },
+      {
+        "case": "return-shape-swapped",
+        "repair_context": {
+          "first_helpers": [],
+          "retry_extra_helpers": []
+        },
+        "before": {
+          "passed": true,
+          "tokens": 774,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T131354Z-ead3c205849a-1febec4e9a1d4693/record.json"
+        },
+        "after": {
+          "passed": true,
+          "tokens": 774,
+          "c_revisions": 1,
+          "checkpoint_status": "complete",
+          "record_path": "results/raw/20261210T132842Z-76b09ac72008-c1df657fa7654859/record.json"
+        }
+      }
+    ]
+  }
+}

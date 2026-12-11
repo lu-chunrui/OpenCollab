@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T152347Z-c6618ad03daf",
+  "entry": "main_experiment/run_live_dependency.py",
+  "created_at": "2026-12-10T15:23:47+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "dataset": "50",
+    "temperature": 0.2,
+    "budget": 150000,
+    "timeout_s": 180,
+    "plan_only": false,
+    "c_notification_revision": "declared-rename",
+    "upstream_publisher": "scripted B commit during registered C checkpoint"
+  },
+  "runs": [
+    {
+      "case": "required-keyword",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-identity",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-discount",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "rename",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "rename-discount",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "rename-premium",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "no-update",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-combine",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-comment",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-default",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-window",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "method": "live-dependency",
+      "repeat": 1
+    }
+  ]
+}

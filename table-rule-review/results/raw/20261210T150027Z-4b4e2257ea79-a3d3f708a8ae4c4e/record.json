@@ -1,0 +1,82 @@
+{
+  "case": "checkpoint-holdout-window",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:05:39+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 48140,
+  "elapsed_s": 26.124,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "ce9da953ab1f38feb7f3b9c90e7f4dd83dc01bdb",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Done. Only `c.py` was modified; B's `a.py` and `b.py` are untouched.\n\n**Change (`c.py`):**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n```\n\n**Process:**\n- Read the pre-update `a.py` and identified `read_value(value)` as the shared helper for C.\n- Ran `python3 register_upstream.py read_value` as the writing checkpoint.\n- After the checkpoint, re-read `a.py` and inspected `git show ce9da95`: B changed `read_value`'s body (now `value + 17` for `17 <= value < 23`, else `value + 10`) and `bump`, but the helper name/signature is unchanged, so `c.py` imports and calls `read_value` directly with no alias, no `import a`, and no redefinition of the helper.\n\n**Verification:**\n- `python3 -B test_public.py` passes (`produce_c(0) == 10`).\n- Spot checks against the current upstream: 0→10, 5→15, 16→26, 17→34, 20→37, 22→39, 23→33, 30→40, -5→5 — all consistent with the updated `read_value`.",
+  "failures": [],
+  "passed": false,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-a3d3f708a8ae4c4e",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:06:18+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 40.652,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a3d3f708a8ae4c4e"
+}

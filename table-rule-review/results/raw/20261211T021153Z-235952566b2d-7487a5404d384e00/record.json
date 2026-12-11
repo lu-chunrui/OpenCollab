@@ -1,0 +1,109 @@
+{
+  "case": "csv-dictreader-text",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:13:48+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 93408,
+  "tokens": 93408,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import DictReader\n\n\ndef produce_c(text):\n    return DictReader(text)\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import DictReader\n\n\ndef produce_c(text):\n    return DictReader(text)\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "DictReader"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "eb70f6833dc759bfb48542ce7a8d71283579b375",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955248.4815564,
+      "commit_timestamp": 1796955248.5305128,
+      "workspace": "/tmp/duo-candidate-7vy9ze2u"
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "eb70f6833dc759bfb48542ce7a8d71283579b375",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-b",
+      "functions": [
+        "DictReader"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "b26871e88c238db1493f47d0e1ae64c9895396eb",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955269.0789704,
+      "commit_timestamp": 1796955269.099505,
+      "workspace": "/tmp/duo-candidate-_qgmbhhf"
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-b",
+      "commit": "b26871e88c238db1493f47d0e1ae64c9895396eb",
+      "c_active": true
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "e7b91bf66f18f4fc36c54f6e05297986bf7e8c84",
+      "source_edited_before": [
+        "c.py"
+      ],
+      "registration_timestamp": null,
+      "commit_timestamp": 1796955278.485489,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "e7b91bf66f18f4fc36c54f6e05297986bf7e8c84"
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-7487a5404d384e00",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:14:39+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 52.115,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-7487a5404d384e00"
+}

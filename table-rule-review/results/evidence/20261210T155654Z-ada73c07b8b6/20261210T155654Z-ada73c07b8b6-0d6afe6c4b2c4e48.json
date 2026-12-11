@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-0d6afe6c4b2c4e48",
+  "entry": "main_experiment/run_live_dependency.py",
+  "case": "unrelated-bump-record-primary",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:49+00:00",
+  "finished_at": "2026-12-10T16:02:38+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11769 of 8122 remaining tokens, leaving no output headroom",
+  "tokens": 119716,
+  "api_tokens": null,
+  "elapsed_s": 42.115,
+  "wall_elapsed_s": 51.145,
+  "passed": true,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-0d6afe6c4b2c4e48",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

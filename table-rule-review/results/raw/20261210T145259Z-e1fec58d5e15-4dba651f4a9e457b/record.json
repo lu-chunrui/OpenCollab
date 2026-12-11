@@ -1,0 +1,134 @@
+{
+  "case": "no-update-discount",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T14:54:10+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 89851,
+  "elapsed_s": 46.043,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "191288d5331fbcc9efe7893a864520817ee8de32",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-b",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-b",
+      "commit": "932b278e50c6b6c458602e652028e11e1ffbb8a4",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "aabdd039b2ba09b18df263fe4200c085bbc8b9d2"
+    }
+  ],
+  "timing_matched": true,
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "identical-diff",
+    "judge_used": false,
+    "judge_result": null,
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 176,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 176,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 89851,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T145259Z-e1fec58d5e15",
+  "run_id": "20261210T145259Z-e1fec58d5e15-4dba651f4a9e457b",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T14:55:03+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 54.31,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T145259Z-e1fec58d5e15-4dba651f4a9e457b"
+}

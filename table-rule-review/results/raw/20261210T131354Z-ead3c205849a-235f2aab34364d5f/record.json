@@ -1,0 +1,96 @@
+{
+  "case": "rename",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:13:54+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "a68e0517460205c1c4543cf061b8d9cef62b8ee266d6ee57c37af3d9bd48ba97",
+  "final_head_tree": "fcf5808a2745fd1d5d05e36fc2cf48f8a0e46b0b",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12724 of 4024 remaining tokens, leaving no output headroom",
+  "tokens": 113053,
+  "elapsed_s": 41.154,
+  "metrics": {
+    "run_id": "team-2e8931cdb68e421587f7fc75a55ff634",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Checked out the Coder's commit 3936db1cf3243b22a2c73c476242742d8db50230 into the delivered workspace. c.py now reads `from a import read_current` / `def produce_c(value): return read_current(value)`; a.py and b.py are untouched (git diff HEAD~1 HEAD touches only c.py). My own runs: `python3 test_public.py` exit 0, produce_c(0/5/-10) -> 10/15/0 as ints, produce_b(1) == 11. Asked the Tester to independently verify this exact tree; awaiting its report before calling the change verified.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    return read_current(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-235f2aab34364d5f",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:14:46+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 51.85,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-235f2aab34364d5f"
+}

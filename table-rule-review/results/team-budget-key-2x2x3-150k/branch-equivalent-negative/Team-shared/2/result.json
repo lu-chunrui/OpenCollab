@@ -1,0 +1,153 @@
+{
+  "case": "branch-equivalent-negative",
+  "method": "Team",
+  "repeat": 2,
+  "started_at": "2026-12-10T03:13:05+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+  "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 82350,
+  "elapsed_s": 41.345,
+  "metrics": {
+    "run_id": "team-eff139ceaa92425cb0f565035ad98a73",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Tester's independent verification confirms all checks pass at HEAD 7357dc7 (already checked out in the delivered workspace): test_public.py exits 0, produce_c == value + 10 as int over a wide sweep including negatives and large magnitudes, c.py's AST shows exactly `from a import read_value` with only produce_c defined and no annotations/docstrings/loops, a.py and b.py unchanged, and produce_b == value + 21. No revision to c.py was needed; the delivered tree is correct.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "shared",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T031305Z-7574ac059508",
+  "run_id": "20261210T031305Z-7574ac059508-34330372156444ab",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T03:13:52+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 47.268,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T031305Z-7574ac059508-34330372156444ab",
+  "runner_local_repeat": 1,
+  "normal_delivery_passed": true,
+  "budget_declaration": {
+    "entry_role": "analyst",
+    "declared_roles": [
+      "analyst",
+      "coder",
+      "tester"
+    ],
+    "turns_serialized": true,
+    "budget_source": "shared_rule",
+    "seat_budget": "shared",
+    "nodes": [
+      {
+        "aid": 0,
+        "role": "analyst",
+        "entry": true,
+        "model": "deepseek-flash",
+        "tools": [
+          "apply_patch",
+          "bash",
+          "file_read",
+          "file_write",
+          "grep",
+          "message_agent",
+          "submit",
+          "team_status"
+        ],
+        "permission_mode": "auto",
+        "workspace": "/run/task",
+        "workspace_isolated": false,
+        "shell": "available",
+        "token_allowance": 150000
+      },
+      {
+        "aid": 1,
+        "role": "coder",
+        "entry": false,
+        "model": "deepseek-flash",
+        "tools": [
+          "apply_patch",
+          "bash",
+          "file_read",
+          "file_write",
+          "grep",
+          "message_agent",
+          "submit",
+          "team_status"
+        ],
+        "permission_mode": "auto",
+        "workspace": "/tmp/opencollab-wt-mu74yjp_/",
+        "workspace_isolated": true,
+        "shell": "available",
+        "token_allowance": 150000
+      },
+      {
+        "aid": 2,
+        "role": "tester",
+        "entry": false,
+        "model": "deepseek-flash",
+        "tools": [
+          "bash",
+          "file_read",
+          "git_diff",
+          "grep",
+          "message_agent",
+          "submit",
+          "team_status"
+        ],
+        "permission_mode": "auto",
+        "workspace": "/tmp/opencollab-wt-ws5qd2b0/",
+        "workspace_isolated": true,
+        "shell": "available",
+        "token_allowance": 150000
+      }
+    ]
+  }
+}

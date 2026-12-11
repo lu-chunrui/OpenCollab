@@ -1,0 +1,93 @@
+{
+  "case": "ip-v6-compress",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:12:45+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 10186 of 5696 remaining tokens, leaving no output headroom",
+  "initial_passed": false,
+  "passed": true,
+  "initial_tokens": 144304,
+  "tokens": 144949,
+  "repair_tokens": 645,
+  "verification": {
+    "passed": false,
+    "public_failures": [
+      {
+        "error": "ImportError: 只能从 a 导入本题的共享函数。"
+      }
+    ],
+    "evaluation_failures": [
+      {
+        "error": "ImportError: 只能从 a 导入本题的共享函数。"
+      }
+    ],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import IPAddress\n\n\ndef produce_c(text):\n    return IPAddress(text).compressed\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import IPv6Address\n\n\ndef produce_c(text):\n    return IPv6Address(text).compressed\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "IPAddress"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "bdf4d75450b21b38a7b5ac9395424c11a3312e51",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955196.3364544,
+      "commit_timestamp": 1796955196.3815908,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "bdf4d75450b21b38a7b5ac9395424c11a3312e51",
+      "c_active": true
+    }
+  ],
+  "repair": {
+    "status": "completed",
+    "reason": "None",
+    "tokens": 645,
+    "seconds": 6.986,
+    "events": [],
+    "output": {
+      "code": "from a import IPv6Address\n\n\ndef produce_c(text):\n    return IPv6Address(text).compressed\n"
+    },
+    "failures": []
+  },
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-98a8af2b24784565",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:13:52+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 69.596,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-98a8af2b24784565"
+}

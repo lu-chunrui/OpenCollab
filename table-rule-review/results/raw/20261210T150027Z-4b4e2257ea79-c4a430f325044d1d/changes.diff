@@ -1,0 +1,34 @@
+diff --git a/a.py b/a.py
+index f0628e2..7740d3f 100644
+--- a/a.py
++++ b/a.py
+@@ -1,5 +1,5 @@
+ def read_value(value):
+-    return value + 10
++    return {"base": value + 31, "reserved": value + -12}
+ 
+ 
+ def bump(value):
+diff --git a/b.py b/b.py
+index 7abc7f2..0a2020a 100644
+--- a/b.py
++++ b/b.py
+@@ -1,4 +1,5 @@
+-from a import bump
++from a import read_value
++
+ 
+ def produce_b(value):
+-    return bump(value)
++    return read_value(value)["reserved"]
+diff --git a/c.py b/c.py
+index e69de29..b35b732 100644
+--- a/c.py
++++ b/c.py
+@@ -0,0 +1,6 @@
++from a import read_value
++
++
++def produce_c(value):
++    result = read_value(value)["base"]
++    return result - 21

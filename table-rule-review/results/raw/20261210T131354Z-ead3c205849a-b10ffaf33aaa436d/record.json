@@ -1,0 +1,99 @@
+{
+  "case": "optional-default-increased",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:16:52+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "33d2de44510fa66691c884c4e8d237890d577d8c956d636a38b26fc17b03b06d",
+  "final_head_tree": "29f5b7c78e0767d3a78ac17fddd7afcc3b65ec62",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 80335,
+  "elapsed_s": 20.384,
+  "metrics": {
+    "run_id": "agent-95d2312ba93a4dedb5502a0e9e179378",
+    "steps": 13,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The fix is complete and verified.\n\n**Change:** In `c.py`, `produce_c` now calls the shared helper as `read_value(value, bias=10)` instead of `read_value(value)`.\n\n**Why:** The upstream update changed `a.py`'s `read_value` signature to `read_value(value, *, bias=16)` with a new default of `16`. The old draft relied on the previous default (`+10`), so it would have returned `value + 16`. Passing `bias=10` explicitly restores the required `value + 10` behavior while still going through the shared helper.\n\n**Constraints respected:** Only `c.py` was modified; `a.py` and `b.py` are untouched. `c.py` uses `from a import read_value` (no alias), defines only `produce_c(value)`, and uses no annotations, docstrings, loops, or extra imports.\n\n**Verification:** `python3 test_public.py` passes, and edge checks confirm `produce_c(0)==10`, `produce_c(5)==15`, `produce_c(-10)==0`, with `produce_b` still returning `3`.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-b10ffaf33aaa436d",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:17:24+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 32.296,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-b10ffaf33aaa436d"
+}

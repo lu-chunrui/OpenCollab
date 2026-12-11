@@ -1,0 +1,116 @@
+{
+  "case": "edge-behavior-minus-two",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:56:54+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12291 of 7438 remaining tokens, leaving no output headroom",
+  "initial_tokens": 127899,
+  "tokens": 127899,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    if value == -2:\n        return read_value(value) - 5\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      -3,
+      -2,
+      -1,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 47.312,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "ecd7783e2502b752d23283d857bfb2e28b60a342",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "The Coder ran out of budget and left uncommitted edits, including a c.py that violates the spec (special-cases -2, subtracts 5). Let me check the actual state of the worktrees.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    if value == -2:\n        return read_value(value) - 5\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-6c62aa84fa3449a2",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:57:56+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 63.855,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-6c62aa84fa3449a2"
+}

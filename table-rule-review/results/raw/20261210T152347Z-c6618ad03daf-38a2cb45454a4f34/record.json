@@ -1,0 +1,99 @@
+{
+  "case": "rename-discount",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:23:55+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 1852,
+  "elapsed_s": 2.754,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "d45bd1b78743240d5ac2ddb3a7465d3afd927d52",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "rename_notified",
+      "functions": {
+        "read_value": "read_current"
+      }
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    }
+  ],
+  "timing_matched": true,
+  "notified": true,
+  "changed_functions": [
+    "read_value"
+  ],
+  "renamed_functions": {
+    "read_value": "read_current"
+  },
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    result = read_current(value)\n    return result + 14\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T152347Z-c6618ad03daf",
+  "run_id": "20261210T152347Z-c6618ad03daf-38a2cb45454a4f34",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:23:57+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 2.829,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T152347Z-c6618ad03daf-38a2cb45454a4f34"
+}

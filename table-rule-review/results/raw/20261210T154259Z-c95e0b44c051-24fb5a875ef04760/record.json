@@ -1,0 +1,153 @@
+{
+  "case": "checkpoint-holdout-two-helpers",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:43:15+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 2609,
+  "elapsed_s": 3.427,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "da9419cc78b2836ed492326f4656de8ddfc618cd",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started"
+    },
+    {
+      "event": "c_repair_finished",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "notified": true,
+  "changed_functions": [
+    "read_value"
+  ],
+  "renamed_functions": {},
+  "b_function_changes": {
+    "a.py": {
+      "bump": {
+        "kind": "modified",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 6"
+      },
+      "read_value": {
+        "kind": "modified",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 16"
+      }
+    },
+    "b.py": {}
+  },
+  "c_function_changes": {
+    "c.py": {
+      "produce_c": {
+        "kind": "added",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,3 @@\n+def produce_c(value):\n+    r = read_value(value)\n+    return r - 6"
+      }
+    }
+  },
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return value + 10",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "error": "produce_c 必须调用 a.py 的助手"
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "error": "produce_c 必须调用 a.py 的助手"
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "error": "produce_c 必须调用 a.py 的助手"
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 883
+  },
+  "failures": [],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    r = read_value(value)\n    return r - 6",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T154259Z-c95e0b44c051",
+  "run_id": "20261210T154259Z-c95e0b44c051-24fb5a875ef04760",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:43:18+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 3.5,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T154259Z-c95e0b44c051-24fb5a875ef04760"
+}

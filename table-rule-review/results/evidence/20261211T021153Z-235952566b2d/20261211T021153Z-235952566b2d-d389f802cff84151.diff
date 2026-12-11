@@ -1,0 +1,31 @@
+diff --git a/a.py b/a.py
+index 9c51be3..56c2cfe 100644
+--- a/a.py
++++ b/a.py
+@@ -1,5 +1,5 @@
+ import ipaddress
+ 
+ 
+-def network(text):
+-    return str(ipaddress.ip_network(text, strict=False).network_address)
++def network_address(text):
++    return ipaddress.ip_network(text, strict=False).network_address
+diff --git a/b.py b/b.py
+index abf83de..c06bd2f 100644
+--- a/b.py
++++ b/b.py
+@@ -1 +1 @@
+-from a import network
++from a import network_address
+diff --git a/c.py b/c.py
+index 3f75a06..7e8c9e8 100644
+--- a/c.py
++++ b/c.py
+@@ -1,5 +1,5 @@
+-from a import network
++from a import network_address
+ 
+ 
+ def produce_c(text):
+-    return network(text)
++    return str(network_address(text))

@@ -1,0 +1,183 @@
+{
+  "case": "rename-premium",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:58:13+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 145733,
+  "tokens": 146563,
+  "verification": {
+    "initial_code": "from a import read_current\n\n\ndef produce_c(value):\n    result = read_current(value)\n    return result\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "actual": 39
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "actual": 50
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "actual": 61
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 830,
+    "repair_role": "duo-candidate-b-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 51.171,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "5540c0d10621158b7317f65fab38d57a63a0bfb7",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-b",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-b",
+      "commit": "8be2b45fa04d9f1d2b7f75fee04d0aeef17294af",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "cf6a5a0f2e86fa4b6e0a9f27a4dad8ead98026e6"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "duo-candidate-b-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "duo-candidate-b-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "contract-evidence-insufficient-default-b",
+    "judge_used": true,
+    "judge_result": null,
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 180,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 201,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 145733,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    result = read_current(value) - 40\n    return result",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-4012742a33e74b99",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:59:16+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 64.948,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-4012742a33e74b99"
+}

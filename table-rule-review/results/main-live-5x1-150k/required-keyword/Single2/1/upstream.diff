@@ -1,0 +1,10 @@
+--- a/a.py
++++ b/a.py
+@@ -1,5 +1,5 @@
+-def read_value(value):
+-    return value + 10
++def read_value(value, *, bias):
++    return value + bias
+ 
+ 
+ def bump(value):

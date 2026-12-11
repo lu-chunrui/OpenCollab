@@ -1,0 +1,75 @@
+{
+  "case": "path-ancestor",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:11:53+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 34564,
+  "tokens": 34564,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import parents\n\n\ndef produce_c(path, levels):\n    return parents(path)[levels - 1]\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import parents\n\n\ndef produce_c(path, levels):\n    return parents(path)[levels - 1]\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "ancestor"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "cbecd3975d88abebdfaa67c4fb6b36440a85fa82",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955129.715867,
+      "commit_timestamp": 1796955129.7789767,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "cbecd3975d88abebdfaa67c4fb6b36440a85fa82",
+      "c_active": true
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-5510b4b672784446",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:12:16+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 24.466,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-5510b4b672784446"
+}

@@ -1,0 +1,82 @@
+{
+  "case": "branch-equivalent-negative",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T14:53:47+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 46744,
+  "elapsed_s": 16.59,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "233168ddcf12a4305f41c8a386cd44277d2a106d",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "已完成。\n\n**变更内容（仅 `c.py`）：**\n```python\nfrom a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n```\n\n**过程：**\n- 阅读了旧版 `a.py`，其中包含 `read_value(value)`（返回 `value + 10`）和 `bump(value)`。我选择 `read_value`，因为它是返回 `value + 10` 的共享助手。\n- 在编写 `c.py` 之前，运行了 `python3 register_upstream.py read_value` 作为检查点。\n- 检查点之后，B 发布了提交 `233168d`，更新了 `a.py`（`read_value` 现在为 `10 + value if value < 0 else value + 10`，`bump` 现在为 `+21`）和 `b.py`。我重新阅读了这些文件，并让它们保持原样。\n- `c.py` 直接使用 `from a import read_value`（无别名，没有 `import a`），并且只定义了 `produce_c`，直接返回 `read_value(value)` 的结果。\n\n**验证：** `python3 -B test_public.py` 通过；额外检查 `produce_c` 在 `0, 5, -3, -10, 100` 上返回整数 `value + 10`。`git status` 显示只有 `c.py` 被修改。",
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T145259Z-e1fec58d5e15",
+  "run_id": "20261210T145259Z-e1fec58d5e15-9c73622ae59940d1",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T14:54:11+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 25.623,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T145259Z-e1fec58d5e15-9c73622ae59940d1"
+}

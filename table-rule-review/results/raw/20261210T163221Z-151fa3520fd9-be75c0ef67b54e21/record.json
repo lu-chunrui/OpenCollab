@@ -1,0 +1,69 @@
+{
+  "case": "python-telegram-bot__python-telegram-bot__4024",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:32:21+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 24637 of 17265 remaining tokens, leaving no output headroom",
+  "initial_tokens": 132735,
+  "repair_tokens": 7946,
+  "tokens": 140681,
+  "initial_passed": false,
+  "passed": false,
+  "verification": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [
+      "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/app/telegram/request/_httpxrequest.py\", line 177, in __init__\n    self._client = self._build_client()\n                   ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/telegram/request/_httpxrequest.py\", line 212, in _build_client\n    return httpx.AsyncClient(**self._client_kwargs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/deps/httpx/_client.py\", line 1419, in __init__\n    warnings.warn(message, DeprecationWarning)\nDeprecationWarning: The 'proxies' argument is now deprecated. Use 'proxy' or 'mounts' instead.\n"
+    ],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": false,
+  "events": [
+    {
+      "event": "manifest_committed",
+      "commit": "d9b437b4c1c1e8d7879cddfea8e35b27de21a8f3",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "d9b437b4c1c1e8d7879cddfea8e35b27de21a8f3"
+    }
+  ],
+  "repair": {
+    "status": "completed",
+    "reason": "None",
+    "tokens": 7946,
+    "seconds": 7.424,
+    "events": [],
+    "output": "",
+    "failures": []
+  },
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261210T163221Z-151fa3520fd9",
+  "run_id": "20261210T163221Z-151fa3520fd9-be75c0ef67b54e21",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-10T16:33:17+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 58.802,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "requirements.txt"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-be75c0ef67b54e21"
+}

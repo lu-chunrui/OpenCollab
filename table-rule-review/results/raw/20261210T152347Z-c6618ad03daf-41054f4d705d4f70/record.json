@@ -1,0 +1,71 @@
+{
+  "case": "dual-dependency-uplift",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:23:48+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 1818,
+  "elapsed_s": 7.654,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "bump",
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "5cd877a0612583a4fdcd60be68b315f2daece290",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "bump"
+      ]
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    }
+  ],
+  "timing_matched": true,
+  "notified": true,
+  "changed_functions": [
+    "bump"
+  ],
+  "renamed_functions": {},
+  "failures": [],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "error": "produce_c 必须调用 a.py 的助手"
+  },
+  "final_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return value + 10\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T152347Z-c6618ad03daf",
+  "run_id": "20261210T152347Z-c6618ad03daf-41054f4d705d4f70",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:23:55+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 7.723,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T152347Z-c6618ad03daf-41054f4d705d4f70"
+}

@@ -1,0 +1,13 @@
+diff --git a/a.py b/a.py
+index 0c71a99..c02a33d 100644
+--- a/a.py
++++ b/a.py
+@@ -5,7 +5,7 @@ import io
+ def writer(rows):
+     stream = io.StringIO()
+     csv.writer(stream, lineterminator='\n').writerows(rows)
+-    return stream.getvalue().encode('utf-8')
++    return stream.getvalue()
+ 
+ 
+ def row_count(rows):

@@ -1,0 +1,72 @@
+{
+  "case": "no-update-normalize",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:03:15+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11101 of 7819 remaining tokens, leaving no output headroom",
+  "tokens": 131828,
+  "elapsed_s": 52.049,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "c",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "c",
+      "commit": "56c739f2dd9019669e7370c00207c74691181d06",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": false,
+  "output": "The Coder made the edit but ran out of budget before committing. Let me check the state and whether the Tester is still alive.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "error": "c.py 缺少有效源码"
+  },
+  "final_c": "",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-6ab4a18980164a7f",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:04:21+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 67.483,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "b.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-6ab4a18980164a7f"
+}

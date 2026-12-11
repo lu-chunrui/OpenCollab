@@ -1,0 +1,82 @@
+{
+  "case": "required-keyword-surcharge",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:02:56+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 46828,
+  "elapsed_s": 24.729,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "2df7a8740b8c6033fbb6dc5145b5f2e25d94cd1e",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Done. Only `c.py` was modified; `a.py` and `b.py` remain as B committed them.\n\n**What I did:**\n1. Read the old `a.py` and identified `read_value` as the shared helper needed for `produce_c`.\n2. Ran `python3 register_upstream.py read_value` as the writing checkpoint.\n3. After the checkpoint, re-read `a.py` and found B's new commit (`2df7a87`) changed the signature to `read_value(value, *, surcharge)` returning `value + surcharge`.\n4. Wrote `c.py` to call the helper with `surcharge=10`, so `produce_c(value)` returns `value + 10`.\n\n**c.py:**\n```\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, surcharge=10)\n```\n\n**Verification:** `python3 -B test_public.py` passes (`produce_c(0) == 10`); spot checks gave `produce_c(5) == 15`, `produce_c(-10) == 0`, and `produce_b(0) == 32` (B's own surcharge), confirming the shared helper is used correctly.",
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, surcharge=10)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-a6d9e7ac40894f16",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:03:30+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 35.699,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-a6d9e7ac40894f16"
+}

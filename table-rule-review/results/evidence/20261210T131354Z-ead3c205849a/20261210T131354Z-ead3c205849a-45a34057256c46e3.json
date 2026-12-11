@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-45a34057256c46e3",
+  "entry": "main_experiment/run_main.py",
+  "case": "return-shape-renormalize",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:15:22+00:00",
+  "finished_at": "2026-12-10T13:16:21+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 145743,
+  "api_tokens": null,
+  "elapsed_s": 47.654,
+  "wall_elapsed_s": 58.674,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-45a34057256c46e3",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

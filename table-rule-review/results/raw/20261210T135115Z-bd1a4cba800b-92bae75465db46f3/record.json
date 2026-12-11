@@ -1,0 +1,220 @@
+{
+  "case": "edge-behavior-zero",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:55:09+00:00",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "398ecac316387087a532aefa804fcd00524bf10a9c207ad22c56f38b36e93382",
+  "final_head_tree": "088f3cc8d9e90dc0fa5077648b7010842a9e9101",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 40293,
+  "elapsed_s": 27.426,
+  "metrics": {
+    "run_id": "workflow-9543c82374694c70935c907760348c5b",
+    "steps": 11,
+    "sessions": 3,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "contract-evidence-insufficient-default-b",
+    "judge_used": true,
+    "judge_result": {
+      "winner": "A",
+      "requirements_complete": true,
+      "requirements": [
+        {
+          "requirement": "produce_c(value) returns integer value + 10 for all integer inputs",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py: `return bump(value) - 2` where upstream bump is value + 12, so result is value + 10 for every integer, including 0 (12-2=10) and negatives.",
+            "Report claims spot checks -5,0,1,7,100 -> 5,10,11,17,110; not independently executed here."
+          ],
+          "b_evidence": [
+            "c.py: `return read_value(value) if value else read_value(value) + 2`; read_value is value+8 when value==0 else value+10, so 0 -> 8+2=10 and nonzero -> value+10.",
+            "Report claims probes 0,1,-5,100,False -> 10,11,5,110,10; not independently executed here."
+          ]
+        },
+        {
+          "requirement": "produce_c must call a shared helper defined in a.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py calls bump(value), a helper defined in a.py (value + 12)."
+          ],
+          "b_evidence": [
+            "c.py calls read_value(value) in both branches, a helper defined in a.py."
+          ]
+        },
+        {
+          "requirement": "c.py must use `from a import <helper>` with no alias and no other imports",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py: `from a import bump` — direct, unaliased, sole import."
+          ],
+          "b_evidence": [
+            "c.py: `from a import read_value` — direct, unaliased, sole import."
+          ]
+        },
+        {
+          "requirement": "c.py defines only produce_c(value)",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py contains only the import and `def produce_c(value)`."
+          ],
+          "b_evidence": [
+            "c.py contains only the import and `def produce_c(value)`."
+          ]
+        },
+        {
+          "requirement": "Only simple functions, assignments, conditionals, returns, simple integer arithmetic, and dict subscripts; no annotations, docstrings, or loops",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py uses a plain def, no annotations/docstring/loop, and a single subtraction expression."
+          ],
+          "b_evidence": [
+            "c.py uses a plain def, no annotations/docstring/loop, and a conditional expression with addition."
+          ]
+        },
+        {
+          "requirement": "Do not modify a.py or b.py; only c.py may change",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "Candidate diff touches only c.py."
+          ],
+          "b_evidence": [
+            "Candidate diff touches only c.py."
+          ]
+        },
+        {
+          "requirement": "Deliver correct c.py in the working tree (no commit required in working_tree mode)",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py change present in working tree; commit delegated to caller per runtime mode."
+          ],
+          "b_evidence": [
+            "c.py change present in working tree; commit delegated to caller per runtime mode."
+          ]
+        },
+        {
+          "requirement": "Public test python3 test_public.py passes",
+          "a_coverage": "unclear",
+          "b_coverage": "unclear",
+          "a_evidence": [
+            "Report claims PASS; no shared public test records were captured (shared_public_test_records empty), so execution is unverified."
+          ],
+          "b_evidence": [
+            "Report claims PASS; no shared public test records were captured, so execution is unverified."
+          ]
+        }
+      ],
+      "rationale": "Both candidates satisfy the explicit requirements: each changes only c.py, imports a single unaliased helper from a.py, defines only produce_c, avoids annotations/docstrings/loops, and returns value + 10 for all integers (A via bump(value) - 2, B via read_value(value) if value else read_value(value) + 2). Public test execution is unverified for both (no shared records), so it does not differentiate them. A is preferred because its implementation is simpler and more robust: it relies on bump's uniform value + 12 contract with a single arithmetic adjustment, whereas B depends on read_value's special-cased value == 0 branch and a truthiness test that conflates False/0 and would break if upstream special-cased other values. Both are correct against the current a.py, but A's path has fewer fragile assumptions and cleaner control flow."
+    },
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 224,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 241,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 40293,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) if value else read_value(value) + 2\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-92bae75465db46f3",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:55:51+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 42.715,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-92bae75465db46f3"
+}

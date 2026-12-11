@@ -1,0 +1,75 @@
+{
+  "case": "ip-broadcast",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:12:16+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 51225,
+  "tokens": 51225,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import broadcast_address\n\n\ndef produce_c(text):\n    return str(broadcast_address(text))\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import broadcast_address\n\n\ndef produce_c(text):\n    return str(broadcast_address(text))\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "broadcast"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "ee4946a849ef5f341a71558fddfbf4b5b7ab62d5",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955157.1238124,
+      "commit_timestamp": 1796955157.1701405,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "ee4946a849ef5f341a71558fddfbf4b5b7ab62d5",
+      "c_active": true
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-e2be41a75a4f41d1",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:12:43+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 28.332,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-e2be41a75a4f41d1"
+}

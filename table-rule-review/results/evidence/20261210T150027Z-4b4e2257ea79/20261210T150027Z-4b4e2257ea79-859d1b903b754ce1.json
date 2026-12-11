@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-859d1b903b754ce1",
+  "entry": "main_experiment/run_live_dependency.py",
+  "case": "edge-behavior-upper-limit",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:05:26+00:00",
+  "finished_at": "2026-12-10T15:06:38+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 115122,
+  "api_tokens": null,
+  "elapsed_s": 62.046,
+  "wall_elapsed_s": 74.124,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-859d1b903b754ce1",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

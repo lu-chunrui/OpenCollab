@@ -1,0 +1,143 @@
+{
+  "case": "rename-discount",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:58:02+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12124 of 8184 remaining tokens, leaving no output headroom",
+  "initial_tokens": 129944,
+  "tokens": 130763,
+  "verification": {
+    "initial_code": "from a import read_current\n\n\ndef produce_c(value):\n    return read_current(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "actual": -15
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "actual": -4
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "actual": 7
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 819,
+    "repair_role": "team-coder-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 36.321,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "C",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "C",
+      "commit": "696d8623dea013edbae415159df690810a08fdd5",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "team-coder-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "team-coder-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": false,
+  "output": "The Coder ran out of budget before it could act. Let me check whether it committed anything, and check on the Tester.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    return read_current(value) + 14\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-54c21a0124494581",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:58:54+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 53.131,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-54c21a0124494581"
+}

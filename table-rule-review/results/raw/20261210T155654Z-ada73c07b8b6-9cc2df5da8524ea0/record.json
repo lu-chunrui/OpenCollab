@@ -1,0 +1,100 @@
+{
+  "case": "checkpoint-holdout-record",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:59:38+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 60020,
+  "tokens": 60020,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"] - 21\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 31.862,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "94563068e57e753656c1e082e2adabd4d44b9e4f",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "I've completed the task. Here's a summary:\n\n## What I did\n\n1. **Read the old `a.py`** — it had `read_value(value)` returning `value + 10` and `bump(value)` returning `value + 1`. I decided `produce_c` would use `read_value`.\n\n2. **Registered the checkpoint** with `python3 register_upstream.py read_value` before writing `c.py`, as required.\n\n3. **Re-read `a.py` after the checkpoint** — B had published a new version where `read_value(value)` now returns a dict: `{\"base\": value + 31, \"reserved\": value + -12}`. Neither key is `value + 10` directly, so I used the dict result with simple integer arithmetic: `read_value(value)[\"base\"] - 21` (equivalently `[\"reserved\"] + 22`).\n\n4. **Wrote `c.py`** using only `from a import read_value` (no alias, no `import a`), defining only `produce_c(value)` with a single return expression using a dict subscript and integer subtraction.\n\n## Verification\n- `python3 -B test_public.py` → passes (`produce_c(0) == 10`).\n- Edge cases (`0, 1, -5, 42, 1000`) all return `value + 10`.\n- `git status` shows only `c.py` modified; B's `a.py` and `b.py` are untouched.\n\nFinal `c.py`:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"] - 21\n```",
+  "failures": [],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"] - 21\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-9cc2df5da8524ea0",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:00:22+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 45.751,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-9cc2df5da8524ea0"
+}

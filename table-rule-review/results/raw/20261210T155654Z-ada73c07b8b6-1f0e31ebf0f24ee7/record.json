@@ -1,0 +1,100 @@
+{
+  "case": "positional-only-keyword-caller",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:00:28+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 41874,
+  "tokens": 41874,
+  "verification": {
+    "initial_code": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 20.829,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "457ddea9e8a4a8aee9be840ef1406be59ada56a6",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "I've completed the task. Here's a summary:\n\n**What I did:**\n1. Read the old `a.py`, which defined `read_value(value)` returning `value + 10` (plus `bump`). I chose `read_value` as the shared helper.\n2. Ran `python3 register_upstream.py read_value` to mark the writing checkpoint before writing `c.py`.\n3. After the checkpoint returned, I re-read `a.py` and checked Git: B had published a new version where `read_value` is now **positional-only** (`def read_value(value, /)`), and `b.py` was updated to `from a import read_value` / `return read_value(value)`.\n4. Because the helper is positional-only, calling `read_value(value=value)` would raise a `TypeError`, so I wrote `c.py` to call it positionally.\n\n**Final `c.py`:**\n```python\nfrom a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n```\n\n**Verification:**\n- `python3 -B test_public.py` passes (`produce_c(0) == 10`).\n- Spot checks: `produce_c(0)=10`, `produce_c(5)=15`, `produce_c(-10)=0`.\n- `git status` shows only `c.py` modified; B's `a.py` and `b.py` are untouched.\n\nThe only deviation from the literal draft instruction (`read_value(value=value)`) was necessary: B's upstream update made the parameter positional-only, so a keyword call would fail. The positional call preserves the required behavior (returns `value + 10`) while using the shared helper imported directly via `from a import read_value`.",
+  "failures": [],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-1f0e31ebf0f24ee7",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:00:59+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 31.392,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-1f0e31ebf0f24ee7"
+}

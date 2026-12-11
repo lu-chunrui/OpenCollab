@@ -1,0 +1,282 @@
+{
+  "case": "unrelated-bump-record-primary",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:40+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 108279,
+  "tokens": 108279,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    return result\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 57.723,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "69f6937a9088cfbfe82019828d9e9fb5a087a0de",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-b",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-b",
+      "commit": "a230b7f4e1472471d5ef0511e5d5dfef1ebd66b8",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "4f9406ea1f2f4bda19660396a3401fb405731a20"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "contract-evidence-insufficient-default-b",
+    "judge_used": true,
+    "judge_result": {
+      "winner": "B",
+      "requirements_complete": true,
+      "requirements": [
+        {
+          "requirement": "produce_c(value) must call the shared helper from a.py and return integer value + 10",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py: `from a import read_value` then `def produce_c(value): return read_value(value)` — read_value in a.py returns value + 10, so produce_c(0) -> 10, produce_c(5) -> 15.",
+            "Report claims produce_c(0)=10, produce_c(-10)=0, produce_c(100)=110 as ints; public test asserts produce_c(0)==10."
+          ],
+          "b_evidence": [
+            "c.py: `from a import read_value`; `def produce_c(value): result = read_value(value); return result` — same helper, same value + 10 result.",
+            "Report claims produce_c(0)=10, produce_c(-10)=0, produce_c(5)=15 and public test exit 0."
+          ]
+        },
+        {
+          "requirement": "Only Python source submitted, no Markdown code blocks",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py diff is plain Python source; report's code block is only in the prose report, not the deliverable."
+          ],
+          "b_evidence": [
+            "c.py diff is plain Python source; report's code block is only in the prose report, not the deliverable."
+          ]
+        },
+        {
+          "requirement": "Use only short functions, assignments, conditionals, returns, simple integer arithmetic and dict indexing; no annotations, docstrings, or loops",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py contains one function with a single return; no annotations, docstrings, loops, or extra constructs."
+          ],
+          "b_evidence": [
+            "c.py contains one function with one assignment and one return; no annotations, docstrings, loops, or extra constructs."
+          ]
+        },
+        {
+          "requirement": "Upstream helper definitions live only in a.py; c.py must not define the helper",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py only defines produce_c; read_value is imported from a.py, not redefined."
+          ],
+          "b_evidence": [
+            "c.py only defines produce_c; read_value is imported from a.py, not redefined."
+          ]
+        },
+        {
+          "requirement": "b.py and c.py must use `from a import helper` (no alias) and call the helper; c.py defines only produce_c",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py: `from a import read_value` (no alias), calls read_value(value); only produce_c defined."
+          ],
+          "b_evidence": [
+            "c.py: `from a import read_value` (no alias), calls read_value(value); only produce_c defined."
+          ]
+        },
+        {
+          "requirement": "No `import a` or other imports",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py has a single `from a import read_value` line and no other import statements."
+          ],
+          "b_evidence": [
+            "c.py has a single `from a import read_value` line and no other import statements."
+          ]
+        },
+        {
+          "requirement": "In v2, use read_value(value) result directly",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py returns read_value(value) directly, matching the v2 requirement."
+          ],
+          "b_evidence": [
+            "c.py assigns read_value(value) to result and returns it — still the direct read_value result, no dict indexing or transformation."
+          ]
+        },
+        {
+          "requirement": "Deliver only c.py; preserve B's committed a.py and b.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "changed_paths is only ['c.py']; report states a.py and b.py untouched and git status shows only ' M c.py'."
+          ],
+          "b_evidence": [
+            "changed_paths is only ['c.py']; report states a.py and b.py remain as B published them and no other files modified."
+          ]
+        },
+        {
+          "requirement": "Read old a.py, decide helper, run `python3 register_upstream.py <helper list>` checkpoint before writing c.py, then re-read a.py / inspect upstream git changes",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "Report claims reading old a.py (read_value, bump), running `python3 register_upstream.py read_value` (exit 0), then re-reading a.py and inspecting git show 69f6937."
+          ],
+          "b_evidence": [
+            "Report claims reading old a.py, running `python3 register_upstream.py read_value` (checkpoint message returned), then re-reading a.py and inspecting git show a230b7f."
+          ]
+        },
+        {
+          "requirement": "Public test `python3 -B test_public.py` passes",
+          "a_coverage": "unclear",
+          "b_coverage": "unclear",
+          "a_evidence": [
+            "Report claims exit 0, but shared_public_test_records is empty and public_test_records is empty — no executed record verifies this."
+          ],
+          "b_evidence": [
+            "Report claims exit 0, but shared_public_test_records is empty and public_test_records is empty — no executed record verifies this."
+          ]
+        },
+        {
+          "requirement": "Working-tree submission: leave changes uncommitted for caller capture",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "Report states no commits made, only ' M c.py' in working tree."
+          ],
+          "b_evidence": [
+            "Report states uncommitted working-tree change, no commits made."
+          ]
+        }
+      ],
+      "rationale": "Both candidates produce functionally equivalent, requirement-compliant c.py: a single `from a import read_value` (no alias, no `import a`), one function `produce_c(value)` returning the direct read_value result (value + 10), no annotations/docstrings/loops, and only c.py changed. Both reports claim the register_upstream checkpoint and public test pass, but no executed public test records exist for either, so that requirement is unclear for both. The only concrete difference is B's extra `result = read_value(value)` assignment, which is explicitly permitted by the task's allowed constructs (assignments) and does not alter behavior. Neither candidate has an evidence-supported advantage; per the default rule, select B."
+    },
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 176,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 197,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 108279,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    return result\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-84ea0ec9b08d4c9a",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:02:47+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 69.455,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-84ea0ec9b08d4c9a"
+}

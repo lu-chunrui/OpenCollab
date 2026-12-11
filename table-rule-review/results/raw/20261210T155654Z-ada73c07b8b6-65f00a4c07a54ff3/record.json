@@ -1,0 +1,162 @@
+{
+  "case": "checkpoint-holdout-window",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:22+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11466 of 6433 remaining tokens, leaving no output headroom",
+  "initial_tokens": 133048,
+  "tokens": 133897,
+  "verification": {
+    "initial_code": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11,
+      16,
+      17,
+      18,
+      22,
+      23,
+      24
+    ],
+    "initial_failures": [
+      {
+        "input": 17,
+        "expected": 27,
+        "actual": 34
+      },
+      {
+        "input": 18,
+        "expected": 28,
+        "actual": 35
+      },
+      {
+        "input": 22,
+        "expected": 32,
+        "actual": 39
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 849,
+    "repair_role": "team-coder-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 45.934,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "f54e4a7cec2f4bcc2ea4aac6b332021bb1a43138",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "tester",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "tester",
+      "commit": "6f8c2f1470d70572e741103a3a29217e78da8668",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "team-coder-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "team-coder-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Read the workspace: a.py has read_value (value+10) and bump; b.py uses bump; c.py is empty; test_public.py asserts produce_c(0)==10. Sent the Coder the exact c.py content (`from a import read_value` + `def produce_c(value): return read_value(value)`), the constraints (no aliases/imports/annotations/docstrings/loops, don't touch a.py/b.py, run the register_upstream.py checkpoint, run test_public.py, commit and send sha). Sent the Tester a verification plan (public test, multiple inputs, import shape, a.py/b.py unchanged, style rules, checkpoint). Waiting for their replies; will check out the Coder's sha when it arrives.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    if 17 <= value < 23:\n        return result - 7\n    return result",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-65f00a4c07a54ff3",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:02:18+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 58.279,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-65f00a4c07a54ff3"
+}

@@ -1,0 +1,94 @@
+{
+  "case": "dual-dependency-both-changed",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:24:03+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 1866,
+  "elapsed_s": 2.091,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "bump",
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "2d3715bf71fbb5b1fcf420660573243c0d148b38",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "bump",
+        "read_value"
+      ]
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    }
+  ],
+  "timing_matched": true,
+  "notified": true,
+  "changed_functions": [
+    "bump",
+    "read_value"
+  ],
+  "renamed_functions": {},
+  "failures": [],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      -8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      17,
+      24,
+      112
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T152347Z-c6618ad03daf",
+  "run_id": "20261210T152347Z-c6618ad03daf-ba23cdc4821543f2",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:24:05+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 2.171,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T152347Z-c6618ad03daf-ba23cdc4821543f2"
+}

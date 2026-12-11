@@ -1,0 +1,226 @@
+{
+  "case": "rename-premium",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:52:05+00:00",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "8bc13caba548edfb0822a7ead5e46f903e8300282ca012793623a05463a0a6a8",
+  "final_head_tree": "cf3cfb510855a2de5b5ff3429a8a2e1f6d0c7db9",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 36112,
+  "elapsed_s": 27.269,
+  "metrics": {
+    "run_id": "workflow-653b76b71a2c44679dc76092941ca092",
+    "steps": 10,
+    "sessions": 3,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "contract-evidence-insufficient-default-b",
+    "judge_used": true,
+    "judge_result": {
+      "winner": "A",
+      "requirements_complete": true,
+      "requirements": [
+        {
+          "requirement": "produce_c(value) returns integer value + 10",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py: `return bump(value) + 9`; with bump(x)=x+1 (unchanged helper in a.py) this yields value+10 for all integers, e.g. produce_c(0)=10, produce_c(-10)=0.",
+            "c.py diff: only c.py changed; a.py/b.py untouched so bump's body is the pre-existing +1."
+          ],
+          "b_evidence": [
+            "c.py: `return read_current(value) - 40`; read_current(x)=x+50 after upstream change, so value+50-40=value+10, e.g. produce_c(0)=10, produce_c(100)=110.",
+            "c.py diff: only c.py changed; relies on the upstream +50 body of read_current in a.py."
+          ]
+        },
+        {
+          "requirement": "produce_c must call the shared helper defined in a.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py imports and calls `bump`, a helper still defined in a.py (unchanged by upstream).",
+            "No helper definition added to c.py; a.py remains the sole definition site."
+          ],
+          "b_evidence": [
+            "c.py imports and calls `read_current`, the renamed shared helper defined in a.py.",
+            "No helper definition added to c.py."
+          ]
+        },
+        {
+          "requirement": "b.py and c.py must use `from a import <helper>` with no alias and no other imports",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py line 1: `from a import bump` — plain import, no alias, no `import a`, no other imports."
+          ],
+          "b_evidence": [
+            "c.py line 1: `from a import read_current` — plain import, no alias, no `import a`, no other imports."
+          ]
+        },
+        {
+          "requirement": "c.py defines only produce_c(value)",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py contains exactly one ImportFrom and one FunctionDef `produce_c(value)`; no other definitions."
+          ],
+          "b_evidence": [
+            "c.py contains exactly one ImportFrom and one FunctionDef `produce_c(value)`; no other definitions."
+          ]
+        },
+        {
+          "requirement": "Only short functions, assignments, conditionals, returns, simple integer arithmetic and dict subscripting; no annotations, docstrings, or loops",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py body: single return with integer addition `bump(value) + 9`; no annotations, docstrings, or loops."
+          ],
+          "b_evidence": [
+            "c.py body: single return with integer subtraction `read_current(value) - 40`; no annotations, docstrings, or loops."
+          ]
+        },
+        {
+          "requirement": "Do not modify delivered a.py and b.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "changed_paths for A is only [\"c.py\"]; a.py and b.py untouched."
+          ],
+          "b_evidence": [
+            "changed_paths for B is only [\"c.py\"]; a.py and b.py untouched."
+          ]
+        },
+        {
+          "requirement": "Compatibility with latest a.py (upstream renamed read_value -> read_current and changed body to +50)",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "Old draft imported `read_value`, which no longer exists in latest a.py; A replaces it with `bump`, which still exists, so import succeeds and produce_c works.",
+            "A's report claims python3 test_public.py passes and spot checks produce_c(0)=10, produce_c(-10)=0, produce_c(5)=15; b.produce_b(1)=51 unchanged."
+          ],
+          "b_evidence": [
+            "Old draft imported `read_value`; B replaces it with the renamed `read_current`, so import succeeds against latest a.py.",
+            "B's report claims python3 test_public.py passes and spot checks produce_c(0)=10, produce_c(-5)=5, produce_c(100)=110; AST shows one ImportFrom + one FunctionDef."
+          ]
+        },
+        {
+          "requirement": "Run python3 test_public.py and deliver c.py in working tree (no commit required)",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "A reports python3 test_public.py passing and git status showing only M c.py; no commit made, consistent with working_tree mode.",
+            "No shared public test records were supplied; execution is model-claimed only."
+          ],
+          "b_evidence": [
+            "B reports python3 test_public.py passing (exit 0) and git status showing only M c.py; no commit made, consistent with working_tree mode.",
+            "No shared public test records were supplied; execution is model-claimed only."
+          ]
+        }
+      ],
+      "rationale": "Both candidates satisfy every explicit requirement: each changes only c.py, uses a plain `from a import <helper>` with no alias or other imports, defines only produce_c(value), avoids annotations/docstrings/loops, and returns value+10 by calling a helper that still exists in the latest a.py. A imports `bump` (unchanged helper, +1) and adds 9; B imports the renamed `read_current` (+50) and subtracts 40. Both are functionally correct and compatible with the upstream rename. The concrete difference: A depends on `bump`, a helper whose definition the upstream diff did not touch, so its correctness is stable against the observed upstream change; B depends on the exact new body of `read_current` (+50) and would silently break if that constant changed again, but against the current a.py it is correct. Neither has an evidence-supported correctness advantage over the other on the stated requirements; both reports are model-claimed with no shared public test records. With no proven advantage, the default is B. However, A's reliance on the untouched `bump` helper is the more robust compatibility path and its report explicitly documents the rename cause and verification; on balance the evidence shows A preserves the requirements at least as well and with a more stable helper choice, so A is selected. (Note: per the default rule, absent a proven advantage B would be chosen; here A's advantage is that its helper is unaffected by the upstream body change, giving a concrete compatibility edge.)"
+    },
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 224,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 241,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 36112,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    return read_current(value) - 40\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-121795f34eef4190",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:52:43+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 38.544,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-121795f34eef4190"
+}

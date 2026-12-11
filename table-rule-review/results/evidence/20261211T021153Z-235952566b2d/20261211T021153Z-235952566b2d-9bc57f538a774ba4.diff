@@ -1,0 +1,31 @@
+diff --git a/a.py b/a.py
+index a8b5c15..0f01f86 100644
+--- a/a.py
++++ b/a.py
+@@ -1,5 +1,5 @@
+ from pathlib import PurePosixPath
+ 
+ 
+-def ancestor(path, levels):
+-    return str(PurePosixPath(path).parents[levels - 1])
++def parents(path):
++    return tuple(str(p) for p in PurePosixPath(path).parents)
+diff --git a/b.py b/b.py
+index a75c7f1..da412b0 100644
+--- a/b.py
++++ b/b.py
+@@ -1 +1 @@
+-from a import ancestor
++from a import parents
+diff --git a/c.py b/c.py
+index e6cbff4..9695aed 100644
+--- a/c.py
++++ b/c.py
+@@ -1,5 +1,5 @@
+-from a import ancestor
++from a import parents
+ 
+ 
+ def produce_c(path, levels):
+-    return ancestor(path, levels)
++    return parents(path)[levels - 1]

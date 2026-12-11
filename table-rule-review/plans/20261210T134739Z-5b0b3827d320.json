@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T134739Z-5b0b3827d320",
+  "entry": "main_experiment/run_main.py",
+  "created_at": "2026-12-10T13:47:39+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "budget": 150000,
+    "parallel": 8,
+    "timeout_s": 180,
+    "team_seat_budget": "equal",
+    "team_delivery": "analyst",
+    "framework": "/mnt/d/OpenCollab-main/OpenCollab-main",
+    "repeats": 12
+  },
+  "runs": [
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 2
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 2
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 3
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 3
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 4
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 4
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 5
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 5
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 6
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 6
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 7
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 7
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 8
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 8
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 9
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 9
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 10
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 10
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 11
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 11
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "repeat": 12
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 12
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "case": "checkpoint-holdout-keyword",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:59:02+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11457 of 8042 remaining tokens, leaving no output headroom",
+  "initial_tokens": 127616,
+  "tokens": 128380,
+  "verification": {
+    "initial_code": "",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "error": "本轮没有交出可验收的 c.py。"
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 764,
+    "repair_role": "team-coder-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 38.352,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "C",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "C",
+      "commit": "6b3bcc8617164c7537416f73892b5b19754a115d",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "team-coder-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "team-coder-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": false,
+  "output": "The Coder's diff is wrong: `read_value(value, reserve=10)` — a.py's `read_value` takes one argument. Let me check whether the Coder committed anything, and whether B's new a.py has landed.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, reserve=10)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-5dce175cd95c44f9",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:59:52+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 51.858,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-5dce175cd95c44f9"
+}

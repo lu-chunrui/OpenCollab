@@ -1,0 +1,22 @@
+diff --git a/a.py b/a.py
+index a8b85fb..e46d436 100644
+--- a/a.py
++++ b/a.py
+@@ -2,5 +2,5 @@ import csv
+ import io
+ 
+ 
+-def DictReader(payload):
+-    return list(csv.DictReader(io.StringIO(payload.decode('utf-8'))))
++def DictReader(text):
++    return list(csv.DictReader(io.StringIO(text)))
+diff --git a/c.py b/c.py
+index df53979..48553c9 100644
+--- a/c.py
++++ b/c.py
+@@ -2,4 +2,4 @@ from a import DictReader
+ 
+ 
+ def produce_c(text):
+-    return DictReader(text.encode('utf-8'))
++    return DictReader(text)

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T145259Z-e1fec58d5e15",
+  "entry": "main_experiment/run_live_dependency.py",
+  "created_at": "2026-12-10T14:52:59+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "budget": 150000,
+    "timeout_s": 180,
+    "upstream_publisher": "scripted B commit during registered C checkpoint"
+  },
+  "runs": [
+    {
+      "case": "required-keyword",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "b-only",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "b-only",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "b-only",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-identity",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-discount",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "live-dependency",
+      "repeat": 1
+    }
+  ]
+}

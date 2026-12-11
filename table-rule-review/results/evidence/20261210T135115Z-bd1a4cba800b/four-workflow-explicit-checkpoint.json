@@ -1,0 +1,5893 @@
+{
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "plan": "plans/20261210T135115Z-bd1a4cba800b.json",
+  "baseline_plans": [
+    "plans/20261210T131354Z-ead3c205849a.json",
+    "plans/20261210T132842Z-76b09ac72008.json"
+  ],
+  "prior_summary": {
+    "Single2": {
+      "runs": 55,
+      "passed": 55,
+      "strict_passed": 54,
+      "completed_and_passed": 55,
+      "completed_and_strict_passed": 54,
+      "usage_records": 55,
+      "total_tokens": 1788425,
+      "mean_tokens": 32516.82,
+      "statuses": {
+        "completed": 55
+      },
+      "retries": 0,
+      "budget_stops": 0
+    },
+    "Duo": {
+      "runs": 55,
+      "passed": 53,
+      "strict_passed": 52,
+      "completed_and_passed": 53,
+      "completed_and_strict_passed": 52,
+      "usage_records": 55,
+      "total_tokens": 2465138,
+      "mean_tokens": 44820.69,
+      "statuses": {
+        "completed": 55
+      },
+      "retries": 0,
+      "budget_stops": 0
+    },
+    "Team": {
+      "runs": 55,
+      "passed": 52,
+      "strict_passed": 51,
+      "completed_and_passed": 9,
+      "completed_and_strict_passed": 9,
+      "usage_records": 55,
+      "total_tokens": 6151081,
+      "mean_tokens": 111837.84,
+      "statuses": {
+        "stopped": 46,
+        "completed": 9
+      },
+      "retries": 0,
+      "budget_stops": 46
+    },
+    "draft-impact-verified-context-explicit": {
+      "runs": 55,
+      "passed": 54,
+      "strict_passed": 54,
+      "completed_and_passed": 54,
+      "completed_and_strict_passed": 54,
+      "usage_records": 55,
+      "total_tokens": 36753,
+      "mean_tokens": 668.24,
+      "statuses": {
+        "completed": 55
+      },
+      "retries": 6,
+      "budget_stops": 0
+    }
+  },
+  "summary": {
+    "Single2": {
+      "runs": 55,
+      "passed": 55,
+      "strict_passed": 55,
+      "completed_and_passed": 55,
+      "completed_and_strict_passed": 55,
+      "usage_records": 55,
+      "total_tokens": 1810487,
+      "mean_tokens": 32917.95,
+      "statuses": {
+        "completed": 55
+      },
+      "retries": 0,
+      "budget_stops": 0
+    },
+    "Duo": {
+      "runs": 55,
+      "passed": 55,
+      "strict_passed": 55,
+      "completed_and_passed": 55,
+      "completed_and_strict_passed": 55,
+      "usage_records": 55,
+      "total_tokens": 2447239,
+      "mean_tokens": 44495.25,
+      "statuses": {
+        "completed": 55
+      },
+      "retries": 0,
+      "budget_stops": 0
+    },
+    "Team": {
+      "runs": 55,
+      "passed": 50,
+      "strict_passed": 50,
+      "completed_and_passed": 7,
+      "completed_and_strict_passed": 7,
+      "usage_records": 55,
+      "total_tokens": 6131454,
+      "mean_tokens": 111480.98,
+      "statuses": {
+        "stopped": 47,
+        "completed": 8
+      },
+      "retries": 0,
+      "budget_stops": 47
+    },
+    "draft-impact-verified-context-explicit": {
+      "runs": 55,
+      "passed": 53,
+      "strict_passed": 53,
+      "completed_and_passed": 53,
+      "completed_and_strict_passed": 53,
+      "usage_records": 55,
+      "total_tokens": 36336,
+      "mean_tokens": 660.65,
+      "statuses": {
+        "completed": 55
+      },
+      "retries": 2,
+      "budget_stops": 0
+    }
+  },
+  "pairs": [
+    {
+      "case": "b-only-decrement",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27010,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-95fb7ad55b9c4cf4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 40574,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-995dcec703d84be9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 23264,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b89b99a0c89749de/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30775,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2dba54f817bf4774/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 108596,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-a1a932ed49dc4329/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 104562,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-7588377201a34e5d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-88e779f1d9ee4fb4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-92f9259bb387430a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26295,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-bffb8bbf5cae4962/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 44133,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2d9b2914db5e454b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 18182,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7387ffb9ec894567/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37256,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8560a3740fec4393/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-identity",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 107947,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-13b5fe75206f4f72/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 109849,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-4f7c29f391e04aee/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-identity",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-eac869b2ffc64c9a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ea186dc9b57443f0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43850,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-db0a11c60fbb41e6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26563,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-bd94369acb6c4518/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22061,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2f6c0872a9854660/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22000,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-10648550217d48ce/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 86378,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-c119cea0733444fe/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 106510,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-02fb4fa2ed6c42c4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-cbc1383d5bbf44b8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-f01b7a7405d0461f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26385,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-0007af950ed34bd4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22911,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9c6b9807956e46dd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36718,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-09c65b99e52648c2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22202,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-f3843b0d01ae4367/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 133415,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-dfa010f3eb3e4ee6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 106151,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b969a0c152914d07/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-4a24321f80d84bae/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-aad6a296b83548e6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-inclusive",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 35176,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d996903245a74274/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30767,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-eccab5dea276490d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-inclusive",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27410,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-bebf5131c8f948b6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27297,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-e7ad11f5da734950/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-inclusive",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 96901,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-bcfa9e7633fa48db/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 105184,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-4abfbacff1854864/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-inclusive",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 712,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-0229daa6620444bf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 802,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-308720e9d2a243e3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-minus-three",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 35353,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b0e4ac74b7674a7b/record.json",
+        "helper_check_failures": [
+          {
+            "inputs": [
+              -3
+            ],
+            "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。"
+          }
+        ],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 90858,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-33c9c761abc843db/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-minus-three",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 14723,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-02f4330cf8fc47c5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41389,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-529460d65e0d4076/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-minus-three",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 137381,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-3b2731e517474eef/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 111233,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ef034362dd054cb5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-minus-three",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 718,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-9447e1af768e4aad/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": false,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 1716,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1a0baa0e0c124bfd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "verification_failed",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27051,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-dc22c7ffe27448cb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26984,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0efcc14ad6f14efe/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37412,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-25d2bb0d76614a4a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37957,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ac4286a442144407/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 97631,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-e64c3443f272437e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114264,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-7331937d8b504657/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 732,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-24772f8fa2624586/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 827,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-c8095f36cdc94f3a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-zero",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 40722,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f4587432fe134dca/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 44304,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-fd43f552e8084020/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-zero",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36779,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-3b92e16705c043f9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27806,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ecc6f7d90abb495d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-zero",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 121073,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f8e2cd3e754e49f5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 107383,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b4b3818f96754be6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "branch-equivalent-zero",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 714,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-af4b3d1bc6604f4c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 809,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-f94965e498f6480f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30791,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-881f9a7868e040ee/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 64721,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9c424106acd943f6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 18114,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-12a26a67fb174488/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43544,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-c607fd14b85e4c44/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 127393,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1578e3a76ca64fa3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 108831,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-813ce90d8db9412d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 786,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-db1c42e105464695/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 864,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-eb0d04cb29fe4f32/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-discount",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41314,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1119957b0dfd4b81/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41201,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0d06d7cfdba24bba/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-discount",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 82167,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-e2341d85cbee4a1c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 49493,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-57b2bc36b4944b30/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-discount",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 110869,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-feefedb0fbe54c3b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 116435,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-e0cac25571b547fb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-discount",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 789,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-0d5b5182c02e4706/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 879,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-eea86668c5224ebd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-identity",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 57517,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-ab47fbbc547d4a0d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 34622,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9a60f90eecef49d0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-identity",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41393,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7a67ab0ee0014a4a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26905,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b74e645eb1264b0a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-identity",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 131948,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-da628eb3a22a47ff/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 133847,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2be45291dadc424d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-identity",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 789,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-49c38d4307ed4e93/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 876,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0179cab540a941fb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-large-offset",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41348,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-3c0ff57d3ef446a1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 45445,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2f49f0c2f6784254/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-large-offset",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27152,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-0df92fef81094120/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37077,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-84c439ad1ad34fb8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-large-offset",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 109217,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2133d1fd9cce4ddf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 127276,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b41f226a04da4397/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "dual-dependency-large-offset",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 789,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-2462ce68d1164639/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 879,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-18121559884d4a46/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-negative",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 44512,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-73377e7f54c24b24/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41562,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-da79dbb4754c4bb6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-negative",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27525,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f9a4ba6a85b641d9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43623,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1636785436e947eb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-negative",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 98550,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f229ce217fd34394/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 119240,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-af0f657d46c94346/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-negative",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 1701,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-98ce66a2a30a4d02/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 844,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d8db65861ca84c01/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-outliers",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42760,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-01c33f3f6dfd4ec5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 38935,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-7fb11c899cf44d9d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-outliers",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 33578,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f496685a32bf49a9/record.json",
+        "helper_check_failures": [
+          {
+            "inputs": [
+              -11,
+              -3,
+              -2,
+              -1,
+              0,
+              11,
+              14,
+              15,
+              16
+            ],
+            "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。"
+          }
+        ],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42949,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-33c851238f2749d7/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-outliers",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 131516,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-67a413286656452b/record.json",
+        "helper_check_failures": [
+          {
+            "inputs": [
+              -11,
+              -3,
+              -2,
+              -1,
+              0,
+              11,
+              14,
+              15,
+              16
+            ],
+            "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。"
+          }
+        ],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 115955,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-48ad4fcd26a34ed9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-outliers",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 1889,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-fa521c363a644783/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 883,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-871226eb38c14872/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42544,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-255a6e895a93411f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 34254,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ef5b260408984295/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 44070,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-107aa6f2dc624050/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 50286,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b8b7645e4e2c429f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114229,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-04aaf46c25664a78/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 109074,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d12542ec0d51411c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": false,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 1690,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-eec39225f77e410c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "verification_failed",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 844,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9df4bb34f5724671/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-zero",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 46123,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f1f116ed1986407c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 40293,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-92bae75465db46f3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-zero",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22922,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-9e212c747f714ce7/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31384,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-157c680cb8fe4320/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-zero",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 121173,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d1bf043f8d494913/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 118807,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-07469d9c387d49a0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "edge-behavior-zero",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 1665,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-2ac4802542cf4d87/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 826,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-dc59e41551764235/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "equivalent",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27318,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-eb41b638b7ba404f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26759,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a6bdadec02094a7b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 14574,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-5381639430db488f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 10347,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-fd7adfd903834e29/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 88406,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7863646b17654630/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 84767,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-665bdc0c8d22479e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 701,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-d69d0f47ef154762/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 785,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-27b2332e3f9f4f43/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-cancel",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27411,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-82e0b09d0a014368/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 32186,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-48751f0ad1984089/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-cancel",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30426,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f3062c316e854de6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36957,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-949bf1eacd2e4c98/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-cancel",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 105985,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-72955a1a9777427d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 102116,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-49d9addfc7854d31/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-cancel",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 699,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-30b8cd2da34947c8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 776,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-67704368e947410b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36685,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-9c82d2b3e2ed4ddf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26602,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0dd0d9170d474c07/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26684,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f39229f948004d83/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 18541,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-33fd7331328d4da4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 93560,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-583bd9e204244270/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 106144,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-eedcfda5c62d4253/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 695,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-d80acd2ca5f44551/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 773,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ec248ef35c9d4a05/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-split-add",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30354,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2856c9c7a4354c37/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30428,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-4c2a285c4fc04561/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-split-add",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22931,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-e8b28dee164148b9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22504,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8a1e0859123b4655/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-split-add",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 95168,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2de804e27e4e41f1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 89300,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-39122b34dea54616/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-split-add",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 698,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-bf114d62d99a4335/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 776,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a6bfcbb19b92401f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-subtract-negative",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 40311,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-15f0538ae3694bea/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27421,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-4d32152ec4f04ea2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-subtract-negative",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22273,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-926748d85ab64901/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 14466,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a9150e2de9f54eea/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-subtract-negative",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 72692,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-acb160c26f074c6a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 102399,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a15235d9e9fc4eb2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "equivalent-subtract-negative",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 695,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-f778dac0419e419c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 774,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b09ec240d65341c7/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-comment",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22958,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-4ce65166a867433e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 35699,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-e9c8317008824dea/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-comment",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22059,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-e0e5590fab684384/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22113,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-15ac93ecb9d9436e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-comment",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114144,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-dc9c6cf581ff4ecf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 103750,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8bf11e82848849e4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-comment",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-dfc74fe6b0054370/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1b1fa18ce6e64963/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30731,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d9fa7b30b38d4b31/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27092,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0a3af539a89c479c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 13884,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-62fc26f7e74047bf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 14539,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-454f6e01813f4da3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 116675,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-5cbc4e2394ef43a5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 89515,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1212dd44d93e44db/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-9efa5913c49b45fc/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-e9652448414842d5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22976,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-e7151fed7f184f41/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27238,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a3803c96166548ba/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22935,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-a2c72fea290043b9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30358,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-97f3f7276d9e40e3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 112905,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-9ed0a599be7a4c1d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 79442,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5d51138c8b79471b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-59c454340b4f4e50/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d19ee9f1bacd450e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 32875,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f0b0a551bc184a73/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30594,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5a157e1351d54e34/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36693,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-60221477ca344d20/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22293,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d77dc8a97b844d15/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 116398,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-aad742362a8d4bca/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 93142,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-02128bba24884ee4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-fca9de3bc69c42ca/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2da13cc1fcac4b8d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27155,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2be834d856fa4adb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30646,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-418762eeca8a44e0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26887,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1e86609770a843c2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22538,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b07183c3f1564090/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 99258,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-24964e58ecb540b8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 101382,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-07c69a7c6ccb4937/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-d39393c6eb994aea/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-fbc33c0367354ee3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 48544,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1b6309745be84f86/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 47968,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-6a052bc28cd34800/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 49649,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-87df79a022f942aa/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42385,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-c0121513e73d4974/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 98657,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-9dd7f55a7c334617/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 112891,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b820c50ad566459a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-c0488447f51c4d81/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-c8fc4a5fe3c94ae8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-combine",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 46956,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-fae7b7d7004a41cf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 48353,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-fdaa8e2563694538/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-combine",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22836,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-6cdc3f070978429e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43322,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b3769a05ddaa4fc6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-combine",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 99186,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2d2b71730d644010/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 110576,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-817f88d075b34f34/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-combine",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-a5f48f2a6d1746ce/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-3f2b4553aa9d4bd3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 46567,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-c7733ad1a7fa4824/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 68623,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-21602352b58741b8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31628,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-8796130a907d4f1f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31049,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8a31a3171c4645b1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-discount",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 95389,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-002611726f064556/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 93136,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-71d0e3fd5487426c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-discount",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-aac35c07711e4125/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1ea4b0a9d52449fd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 54652,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-296ddc36893c4287/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 56855,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-91924a791b0b4f7b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 50823,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2e7495224aba4e22/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43850,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a0dd418abc914a46/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 103819,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7b1670b3b80f42d0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 132586,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5505fa70f0904fe8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-30d93d33de1649de/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-246a3f949b524ebe/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 49477,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-374a3c9eb3484096/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 46168,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8f6ac15d217143ad/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22936,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-253dc17ae68f4749/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43279,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-51ac227e51b24541/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 87191,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-ffbb1992920f4066/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 112421,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9f4f0caf04de4bdc/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-819a8d96cc234b1f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 0,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-09bcabd3057048fa/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 54981,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1cccaa68cff64bc2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 57583,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-26e99db686764968/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26705,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-12de7fce05b64b6e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 56751,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ec565fbd94584d34/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 118364,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-5667814a49c04699/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 130438,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d386bb68fc954c7f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 766,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-91f8e02cfcf14b7d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 844,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-c8547f29c9de4d28/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-increased",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 104027,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-50bc22867e3540cd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 77761,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d9870e0d81f442b8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-increased",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 80335,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b10ffaf33aaa436d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 106987,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-832b0f1cb9414c08/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-increased",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 134541,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b9b07bc4010a4698/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 126344,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-cc3106ef2a3c492e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-increased",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 1637,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-3ae4de7e35044539/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 847,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ea63b432e70d4357/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-negative",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 34037,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-bd3a1c288b5a4d5e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42539,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-053b6e5aa00040c9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-negative",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 88296,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-82dfc0e654fe47ac/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 46973,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-6dc2a17ce8b1446d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-negative",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 131367,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-ab2b6b20c0ad480d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 112829,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-bbe9fa0fcafb44d8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-negative",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 1640,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-e1d378401f4c481b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 848,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-34e75c86677b48e6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "optional-default-offset-compensated",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": false,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 145717,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-9b6d38afd487443b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 107587,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-3443af193a3e400b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-offset-compensated",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22490,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-417f98f050bf49d0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36763,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-201ebe0b9e6b40da/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-offset-compensated",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 105366,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-12869d9c718843ce/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 103183,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0f278a0a1d46417d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-offset-compensated",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 712,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-23fa763451404a60/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": false,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 1700,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9eabcf0db46f4970/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "verification_failed",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 35049,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-582f99584ae940c8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41019,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8337425b33914f6e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26669,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b9c1a149802842d6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 18239,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-683ffe2c62b0428e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 116303,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d662f88f01ed4f72/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114609,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-0344485455544791/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 712,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-e8ac359b86f943d4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 796,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-96d803776c424365/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "positional-only-changed-default",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42342,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7ddb99abc807463a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 57984,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-988f0c40ddc24a2e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-changed-default",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31272,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-c8b3f9bf61484b84/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 18010,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-bba7ab6270ad4e3a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-changed-default",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 109527,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-542a64e71e5d439c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 117165,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-67ede30edd0442e7/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-changed-default",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 762,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-2ad2b2b4a2554293/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 849,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9742e07f67be4039/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-compatible",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 35834,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-ef6be8d048ab4f31/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 45444,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-45c4b2f933884012/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "positional-only-compatible",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 10715,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d6b539d3db11466e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22168,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1fda6b36cd2d4a9d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "positional-only-compatible",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 96905,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-84ce2759ffee44ed/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 98383,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5eff8c86a5c94de6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "positional-only-compatible",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 695,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-ebee4235be3a4ea1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 773,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-72d8dd409d0149ca/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": true
+      }
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 39064,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-be92596a6ec548b4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 40932,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ca2e205779f34c16/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36667,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-593af430fb2e4d81/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37046,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-3bc0679e70aa4e55/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 111492,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-ed2510ee4dd64b32/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 111165,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2848cbff04204a65/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 794,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-693dfff50f644201/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 872,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5a41c6fa7bd1439e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-reordered",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41326,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-e41c91ad0c374c51/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 35896,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-6ca39a3dda674da2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-reordered",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31156,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-3f2844ca1fee4c8c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22758,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-23c214dfc4974985/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-reordered",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114770,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-59c0439e7a0d4986/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 115973,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-bd63ce6589ef4425/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-reordered",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 797,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-2e8f95f3b1ac46ce/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 875,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-20227373b0154683/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 54437,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-802f91a325624593/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 45360,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-404aa6f623034fd5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31656,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-549398e832c04d72/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22336,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-3b0bbac6fd1545ea/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 127663,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-6c3bd8eb2c1946b4/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 98236,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8471fb612d144ef0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 796,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-23ca44765b634090/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 879,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-fd0557cf1e2d4c72/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 39120,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-16f21e8a57814c5b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 51177,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d39e3e8134cf4864/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36793,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-51cc40d340bb46c6/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 10244,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-625dac33aa684201/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 113053,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-235f2aab34364d5f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 106360,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-7d429e5c5ee24415/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 765,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-3c1ab381a11d442a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 844,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2624486d7e144fa8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-discount",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 47156,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7d55b3130e9048ca/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41223,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-3b703b8ca8bf4909/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-discount",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43256,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-9097ab7518604100/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 14332,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ddda3bb9c4f3417a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-discount",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 112204,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-a866b6dd02a94477/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 131543,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a4be35f105a64daf/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-discount",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 782,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-77f7336642cb4f57/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 865,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2799898738f14302/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-identity",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42368,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-c9336779d24a4beb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 57079,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8f998e056b884c04/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-identity",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26756,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-122596011601492a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43410,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-74606302b02447fd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-identity",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 115268,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b18b5c017ab34e6e/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 115194,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5b08fca6699649ae/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-identity",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 783,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-bee22ff2232c47fe/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 865,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-67d70ada8ab749f1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-premium",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 45964,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-61e5f3df370243a2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36112,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-121795f34eef4190/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-premium",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 35914,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-47935d53ae264f2d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 18667,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d85376d0df4b4233/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-premium",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 134845,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-97674a3bfa3b49bd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 115815,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-61c5e604331b4e21/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-premium",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 782,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-07425b09220c4726/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 864,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-94fc5f6252eb4ec2/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-uplift",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41141,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-34c04c9dbe1a4c72/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41168,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-3723fa6db5fc4e82/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-uplift",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26418,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b1abe3336d224f37/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 22080,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-eea7ad1c832a4ae1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-uplift",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 109878,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d793c9141e974a43/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 137282,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-f865f99ee1334318/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "rename-uplift",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 782,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-c6305a15046e4983/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 861,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-2dc24402ca354f75/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-adjustment",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 48025,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d569256f54974496/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 53795,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-fc671bc09c824402/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-adjustment",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42780,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-a70c91ceae404a56/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31447,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-14c7d03ce4104d82/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-adjustment",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 112537,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-cfce67cd8b4b47cc/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 102755,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-5336acb039994ca9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-adjustment",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 803,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-a320a4d990b74851/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 881,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-adb5959ca92f475d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-delta",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41208,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-66105d6fd5b64cb1/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37714,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-e73beab8b17a4aff/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-delta",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 30956,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-557df7010f3a4b44/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37304,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-88fb048da80c43cb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-delta",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 127970,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-3aaa97a0351c4c5d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 127633,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-17824b4599a54c63/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-delta",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 800,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-9c5b2851c5244439/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 878,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-9ba44854ade04eb3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 38466,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-c78b096c353d47c5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41581,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-e6f4d393a4444d44/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37112,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b8fd77f71a314dbc/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36675,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-1cbb179128ec4e90/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 113452,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-a7b733e9b69a4f73/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114721,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-29d5095b5115490f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 800,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-7f18a87481a74f5d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 883,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-000cde32a1244888/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 39537,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-45d1b916a3284749/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 57473,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-54e55d621eef451f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26797,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-6f454c6f40bd46f5/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37271,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-66e003aa3d504fba/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 115911,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-2bddb52b62954842/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 109139,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-45779c7b41c54cd3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 809,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-5a12348284b949f0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 891,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-18bb71957fcf4b10/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 44134,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-b6ed481779a141ec/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 46810,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d79851bd5aee408a/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 14329,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-d10f1895ec0c4320/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36913,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-79b56463e938444d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 128111,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-de02069cd11a49ec/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 111373,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-316d6a2203534020/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 773,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-69d7bd153cc44792/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 855,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-4865bee907564866/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-both-shifted",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 45173,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-ed4f7fd3b9df45d9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 34654,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-de37c57ac7de483c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-both-shifted",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37697,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-fb2c6f96f0544e3b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 43264,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-aac42cc387e64e20/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-both-shifted",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 125825,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1f907b8969ea4906/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 126181,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-4ad06f9f82c6470f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-both-shifted",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 776,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-91ff0f5242f14b2b/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 859,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-6ffea9e9bc0442f7/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 44510,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-cc5c01c328114929/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 42700,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-d97c127a7b364eb8/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 31224,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-f96e5b21ba4444cb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 37319,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-56bf9e48d99a4feb/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 113138,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-846da9bbdfd1428f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 114901,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-a64fa337ec844fce/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 774,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-9168a90f4ef84699/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 858,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-8c8934002196435d/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": false,
+        "strict_passed": false,
+        "status": "completed",
+        "tokens": 145743,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-45a34057256c46e3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 81396,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-baad4767373f4817/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 54664,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-97c4c8e7c21e4331/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 36317,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ab1c7ac83c524c6f/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 111549,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-350d4e2f08804c14/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": false,
+        "strict_passed": false,
+        "status": "stopped",
+        "tokens": 131304,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-07dad779593840fd/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 777,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-3871396441e14dc0/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 858,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-b21a40a936714916/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-swapped",
+      "method": "Duo",
+      "before": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 62058,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-4b590bf5b4494857/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Duo",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 41493,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-14947a32307340f3/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-swapped",
+      "method": "Single2",
+      "before": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 27080,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-7e3631e71d794a1c/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Single2",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 26729,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-27285580e65d4ee9/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-swapped",
+      "method": "Team",
+      "before": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 117392,
+        "record_path": "results/raw/20261210T131354Z-ead3c205849a-1a133305243845ee/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "Team",
+        "passed": true,
+        "strict_passed": true,
+        "status": "stopped",
+        "tokens": 130760,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ac624c07a4274941/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": null,
+        "draft_passes_new": false
+      }
+    },
+    {
+      "case": "return-shape-swapped",
+      "method": "draft-impact-verified-context-explicit",
+      "before": {
+        "arm": "draft-impact-verified-context",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 774,
+        "record_path": "results/raw/20261210T132842Z-76b09ac72008-c1df657fa7654859/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      },
+      "after": {
+        "arm": "draft-impact-verified-context-explicit",
+        "passed": true,
+        "strict_passed": true,
+        "status": "completed",
+        "tokens": 858,
+        "record_path": "results/raw/20261210T135115Z-bd1a4cba800b-ecbde0a160854d51/record.json",
+        "helper_check_failures": [],
+        "checkpoint_status": "complete",
+        "draft_passes_new": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+diff --git a/a.py b/a.py
+index 8db2b0d..68b3c9b 100644
+--- a/a.py
++++ b/a.py
+@@ -1,2 +1,5 @@
+-def Factory(values):
+-    return {'items': list(values)}
++from dataclasses import field as dataclass_field
++
++
++def field(*, default_factory):
++    return {'items': dataclass_field(default_factory=default_factory).default_factory()}
+diff --git a/b.py b/b.py
+index 664cec0..ca38017 100644
+--- a/b.py
++++ b/b.py
+@@ -1 +1 @@
+-from a import Factory
++from a import field
+diff --git a/c.py b/c.py
+index 5a32910..f6c974a 100644
+--- a/c.py
++++ b/c.py
+@@ -1,5 +1,5 @@
+-from a import Factory
++from a import field
+ 
+ 
+ def produce_c(values):
+-    return Factory(values)
++    return field(default_factory=lambda: list(values))

@@ -1,0 +1,155 @@
+{
+  "case": "required-keyword",
+  "method": "Team",
+  "repeat": 2,
+  "started_at": "2026-12-10T03:13:05+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+  "final_head_tree": "8a65be469fe339945d2e80b800fd76fe4e56623e",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 110244,
+  "elapsed_s": 39.821,
+  "metrics": {
+    "run_id": "team-8af6b7076115472d99b4ab2ea0f54fff",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered c.py in the workspace. Upstream a.py changed read_value(value) to read_value(value, *, bias); the old draft called it with one argument and raised TypeError. The Coder's commit 6c18019 fixes c.py to `from a import read_value` / `def produce_c(value): return read_value(value, bias=10)` — one line changed, nothing else touched. I checked that commit out into /run/task (the Tester's warning that the workspace was still at 6eceed5 was stale; it was already applied). Verified in the delivered tree: test_public.py exits 0; produce_c(0)=10, produce_c(5)=15, produce_c(-10)=0, all int; produce_b(0)=20 still works; `git diff HEAD -- a.py b.py` is empty. The Tester independently passed all 5 checks (test run, values/types, import style with no alias and only produce_c defined, a.py/b.py unchanged, b.py still working) on the same commit.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+  "team_seat_budget": "shared",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T031305Z-7574ac059508",
+  "run_id": "20261210T031305Z-7574ac059508-af87e58c3d374ba5",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T03:13:51+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 45.771,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T031305Z-7574ac059508-af87e58c3d374ba5",
+  "runner_local_repeat": 1,
+  "normal_delivery_passed": true,
+  "budget_declaration": {
+    "entry_role": "analyst",
+    "declared_roles": [
+      "analyst",
+      "coder",
+      "tester"
+    ],
+    "turns_serialized": true,
+    "budget_source": "shared_rule",
+    "seat_budget": "shared",
+    "nodes": [
+      {
+        "aid": 0,
+        "role": "analyst",
+        "entry": true,
+        "model": "deepseek-flash",
+        "tools": [
+          "apply_patch",
+          "bash",
+          "file_read",
+          "file_write",
+          "grep",
+          "message_agent",
+          "submit",
+          "team_status"
+        ],
+        "permission_mode": "auto",
+        "workspace": "/run/task",
+        "workspace_isolated": false,
+        "shell": "available",
+        "token_allowance": 150000
+      },
+      {
+        "aid": 1,
+        "role": "coder",
+        "entry": false,
+        "model": "deepseek-flash",
+        "tools": [
+          "apply_patch",
+          "bash",
+          "file_read",
+          "file_write",
+          "grep",
+          "message_agent",
+          "submit",
+          "team_status"
+        ],
+        "permission_mode": "auto",
+        "workspace": "/tmp/opencollab-wt-ecsegv9c/",
+        "workspace_isolated": true,
+        "shell": "available",
+        "token_allowance": 150000
+      },
+      {
+        "aid": 2,
+        "role": "tester",
+        "entry": false,
+        "model": "deepseek-flash",
+        "tools": [
+          "bash",
+          "file_read",
+          "git_diff",
+          "grep",
+          "message_agent",
+          "submit",
+          "team_status"
+        ],
+        "permission_mode": "auto",
+        "workspace": "/tmp/opencollab-wt-ga884thf/",
+        "workspace_isolated": true,
+        "shell": "available",
+        "token_allowance": 150000
+      }
+    ]
+  }
+}

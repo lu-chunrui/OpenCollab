@@ -16,11 +16,18 @@ from opencollab.application.workflow import WorkflowContext
 from opencollab.application.workflow_registry import workflow
 
 from three_file_cases import A_V2, CASES, DATASET, OLD_A, SAMPLES, Case
-from workflow import CONCURRENCY, TIMEOUT, TOTAL_BUDGET, notification, patch, record
+from workflow import CONCURRENCY, TIMEOUT, TOTAL_BUDGET, ModuleView, notification, patch, record, request_impact_review
 
 
 POLICIES = ("late", "always", "impact")
 BENCHMARK_POLICIES = ("single", "always", "impact", "draft-impact")
+VERIFIED_DRAFT_POLICY = "draft-impact-verified"
+CONTEXT_DRAFT_POLICY = "draft-impact-verified-context"
+CONTEXT_EXPLICIT_PROMPT_POLICY = "draft-impact-verified-context-explicit"
+PRECHECK_GATED_DRAFT_POLICY = "draft-impact-verified-context-explicit-gated"
+EXPLICIT_DRAFT_POLICIES = (CONTEXT_EXPLICIT_PROMPT_POLICY, PRECHECK_GATED_DRAFT_POLICY)
+CONTEXT_DRAFT_POLICIES = (CONTEXT_DRAFT_POLICY, *EXPLICIT_DRAFT_POLICIES)
+VERIFIED_DRAFT_POLICIES = (VERIFIED_DRAFT_POLICY, *CONTEXT_DRAFT_POLICIES)
 BENCHMARK_CASES = ("b-only", "required-keyword", "edge-behavior-minus-two",
                    "branch-equivalent-negative", "dual-dependency-uplift")
 HELPERS = {"read_value", "read_current", "bump"}
@@ -105,16 +112,16 @@ def load_source(source: str, role: str, upstream: ModuleType | None = None) -> M
     return module
 
 
-def check(upstream: str, source: str, role: str, increment: int) -> dict:
-    expected = [value + increment for value in SAMPLES]
+def check(upstream: str, source: str, role: str, increment: int, *, samples=SAMPLES) -> dict:
+    expected = [value + increment for value in samples]
     try:
         a = load_source(upstream, "a")
         if role == "a":
-            actual = [a.read_value(value) for value in SAMPLES]
-            bump_ok = [a.bump(value) for value in SAMPLES] == [value + 1 for value in SAMPLES]
+            actual = [a.read_value(value) for value in samples]
+            bump_ok = [a.bump(value) for value in samples] == [value + 1 for value in samples]
         else:
             produce = getattr(load_source(source, role, a), f"produce_{role}")
-            actual = [produce(value) for value in SAMPLES]
+            actual = [produce(value) for value in samples]
             bump_ok = True
         passed = bump_ok and all(type(value) is int and value == wanted for value, wanted in zip(actual, expected))
         observed = [value if type(value) is int else f"<返回类型 {type(value).__name__}>" for value in actual]
@@ -167,18 +174,21 @@ def check_update(case, initial, latest):
         return {"passed": False, "error": str(error)}
 
 
+def draft_targets(tree: ast.Module) -> list[str]:
+    imported = {item.name for node in tree.body if isinstance(node, ast.ImportFrom)
+                and node.module == "a" and not node.level for item in node.names
+                if item.name in HELPERS and item.asname is None}
+    return sorted({node.func.id for node in ast.walk(tree) if isinstance(node, ast.Call)
+                   and isinstance(node.func, ast.Name) and node.func.id in imported})
+
+
 def draft_notification(initial, latest, draft):
     if initial == latest:
         return None, "unchanged", []
     try:
-        tree = ast.parse(draft)
+        targets = draft_targets(ast.parse(draft))
     except SyntaxError:
         return patch(initial, latest), "draft_cannot_be_parsed", []
-    imported = {item.name for node in tree.body if isinstance(node, ast.ImportFrom)
-                and node.module == "a" and not node.level for item in node.names
-                if item.name in HELPERS and item.asname is None}
-    targets = sorted({node.func.id for node in ast.walk(tree) if isinstance(node, ast.Call)
-                      and isinstance(node.func, ast.Name) and node.func.id in imported})
     if not targets:
         return patch(initial, latest), "draft_dependencies_unknown", []
     changes = []
@@ -193,6 +203,105 @@ def draft_notification(initial, latest, draft):
     if changes:
         return patch(initial, latest), "multiple_draft_dependencies_changed", targets
     return None, "no_draft_dependency_changed", targets
+
+
+def unchanged_helper_context(initial: str, latest: str, draft: str) -> dict[str, str]:
+    try:
+        targets = draft_targets(ast.parse(draft))
+        before, after = ModuleView.parse(initial), ModuleView.parse(latest)
+    except SyntaxError:
+        return {}
+    if before.has_duplicate_names or after.has_duplicate_names:
+        return {}
+    relevant = {name: node for target in targets for name, node in after.dependency_tree(target).items()}
+    return {
+        name: ast.unparse(node)
+        for name, node in sorted(relevant.items())
+        if name in before.functions and ast.dump(before.functions[name]) == ast.dump(node)
+    }
+
+
+def draft_probe_inputs(initial: str, latest: str) -> tuple[int, ...]:
+    """Use public smoke inputs and integer comparison boundaries in changed helpers."""
+    samples = {-11, 0, 11}
+    before = {node.name: node for node in ast.parse(initial).body if isinstance(node, ast.FunctionDef)}
+    after = {node.name: node for node in ast.parse(latest).body if isinstance(node, ast.FunctionDef)}
+    for name in before.keys() | after.keys():
+        old, new = before.get(name), after.get(name)
+        if old is not None and new is not None and ast.dump(old) == ast.dump(new):
+            continue
+        for function in (old, new):
+            if function is None:
+                continue
+            for comparison in (node for node in ast.walk(function) if isinstance(node, ast.Compare)):
+                operands = (comparison.left, *comparison.comparators)
+                for left, right in zip(operands, operands[1:]):
+                    if isinstance(right, ast.Name) and right.id == "value":
+                        left, right = right, left
+                    if not isinstance(left, ast.Name) or left.id != "value":
+                        continue
+                    if isinstance(right, ast.UnaryOp) and isinstance(right.op, (ast.UAdd, ast.USub)):
+                        sign = -1 if isinstance(right.op, ast.USub) else 1
+                        right = right.operand
+                    else:
+                        sign = 1
+                    if isinstance(right, ast.Constant) and type(right.value) is int:
+                        boundary = sign * right.value
+                        samples.update((boundary - 1, boundary, boundary + 1))
+    return tuple(sorted(samples))
+
+
+def inputs_independent_of_helper_result(upstream: str, source: str, probes: tuple[int, ...]) -> list[int]:
+    """Find public inputs whose output survives changes to every called helper result."""
+    module = load_source(upstream, "a")
+    independent = set(probes)
+    for target in draft_targets(ast.parse(source)):
+        original = getattr(module, target)
+
+        def shifted(*args, **kwargs):
+            result = original(*args, **kwargs)
+            if type(result) is int:
+                return result + 1
+            if type(result) is dict:
+                return {key: val + 1 if type(val) is int else val for key, val in result.items()}
+            return result
+
+        setattr(module, target, shifted)
+        try:
+            produce = load_source(source, "c", module).produce_c
+            for value in tuple(independent):
+                try:
+                    observed = produce(value)
+                except CHECK_ERRORS:
+                    continue
+                if type(observed) is int and observed != value + 10:
+                    independent.remove(value)
+        finally:
+            setattr(module, target, original)
+        if not independent:
+            break
+    return sorted(independent)
+
+
+def draft_probe_failures(upstream: str, source: str, probes: tuple[int, ...], *, require_helper_result=False) -> list[dict]:
+    failures = []
+    for value in probes:
+        result = check(upstream, source, "c", 10, samples=(value,))
+        if not result["passed"]:
+            failure = {"input": value, "expected": value + 10}
+            if "error" in result:
+                failure["error"] = result["error"]
+            else:
+                failure["actual"] = result["actual"][0]
+            failures.append(failure)
+    if require_helper_result and probes and not failures:
+        independent = inputs_independent_of_helper_result(upstream, source, probes)
+        if independent:
+            failures.append({
+                "inputs": independent,
+                "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。",
+            })
+    return failures
 
 
 @workflow(name="three-file-single-agent")
@@ -292,33 +401,111 @@ async def apply_policy(ctx, inputs):
     if policy == "impact":
         diff, reason = notification(initial, latest, "symbol", "read_value")
         targets = ["read_value"]
-    elif policy == "draft-impact":
+    elif policy == "draft-impact" or policy in VERIFIED_DRAFT_POLICIES:
         diff, reason, targets = draft_notification(initial, latest, draft)
     elif policy == "always" and initial != latest:
         diff, reason = patch(initial, latest), "file_changed"
     else:
         diff, reason = None, "unchanged" if initial == latest else "commit_without_notice"
+    verified = policy in VERIFIED_DRAFT_POLICIES
+    add_helper_context = policy in CONTEXT_DRAFT_POLICIES
+    gate_on_precheck = policy == PRECHECK_GATED_DRAFT_POLICY
+    probes = draft_probe_inputs(initial, latest) if verified else ()
+    draft_failures = draft_probe_failures(latest, draft, probes, require_helper_result=add_helper_context)
+    should_revise = bool(draft_failures) or (bool(diff) and not gate_on_precheck)
+    review = None
+    if gate_on_precheck and not should_revise:
+        if diff:
+            helpers = unchanged_helper_context(initial, latest, draft)
+            review_prompt = (
+                f"你负责审查上游变化是否影响现有的 c.py 草稿。{C_TASK}\n"
+                "草稿已经通过程序的公开检查。请审查其他输入是否仍可能出错，只提交判定和理由。"
+                "如果确认行为仍符合要求，返回 skip。发现具体受影响的输入或行为，返回 notify 并写明原因。"
+                "证据不足时返回 uncertain。\n"
+                f"公开检查通过的输入：{list(probes)}\n草稿：\n{draft}\n相关上游差异：\n{diff}"
+            )
+            if helpers:
+                review_prompt += "\n草稿依赖的未改动助手：\n" + "\n\n".join(helpers.values())
+            review = await request_impact_review(ctx, review_prompt)
+            should_revise = review["verdict"] != "skip"
+            reason = {"notify": "reviewer_requested_revision", "skip": "reviewer_confirmed_compatible_draft",
+                      "uncertain": "reviewer_uncertain"}[review["verdict"]]
+        else:
+            reason = "draft_passed_latest_public_checks"
     final = draft
-    if diff:
+    revisions = 0
+    first_helpers = {}
+    retry_helpers = {}
+    if should_revise:
+        change_context = diff if diff or not gate_on_precheck else "未定位到相关函数的差异，请根据草稿检查结果修订。"
+        prompt = (f"{RULES}\n你负责 c.py。{C_TASK}"
+                  f"根据差异审查草稿，必要时更新。用 structured_output 提交完整 c.py。\n草稿：\n{draft}\n"
+                  f"上游变更：\n{change_context}")
+        if verified:
+            prompt += (
+                f"\n从上游变更生成的公开检查输入：{list(probes)}。"
+                f"\n草稿检查的失败结果：{json.dumps(draft_failures, ensure_ascii=False)}。"
+                "\n修订必须保持任务要求对所有输入的行为。"
+            )
+        if review is not None:
+            prompt += f"\n依赖变更审查结果：{review['reason']}。"
+        if policy in EXPLICIT_DRAFT_POLICIES:
+            prompt += (
+                "\n共享助手的返回值必须参与 produce_c 的返回值计算。"
+                "在 return 表达式中直接使用助手的结果，或先把结果赋给变量，再用它计算返回值。"
+                "每条返回路径、包括受上游变更影响的分支，都必须从助手的返回值计算结果。"
+                "在受影响的分支对该返回值做必要的补偿。不要只调用或比较助手结果，再返回独立计算的值。"
+            )
+        if add_helper_context:
+            first_helpers = unchanged_helper_context(initial, latest, draft)
+            if first_helpers:
+                prompt += "\n新版 a.py 中草稿会用到、定义未改动的助手：\n" + "\n\n".join(first_helpers.values())
         result = await ctx.agent(
-            f"{RULES}\n你负责 c.py。{C_TASK}"
-            f"根据差异审查草稿，必要时更新。用 structured_output 提交完整 c.py。\n草稿：\n{draft}\n"
-            f"上游变更：\n{diff}",
+            prompt,
             schema=CODE, label="c_revise", thinking=False, budget=7000,
         )
         final = (result or {}).get("code", "")
+        revisions = 1
+    first_failures = (draft_probe_failures(latest, final, probes, require_helper_result=add_helper_context)
+                      if revisions else draft_failures)
+    final_failures = first_failures
+    if verified and first_failures:
+        retry_prompt = (
+            f"{prompt}\n第一次提交的 c.py：\n{final}\n"
+            f"这份提交在公开检查中失败：{json.dumps(first_failures, ensure_ascii=False)}。"
+        )
+        if add_helper_context:
+            retry_helpers = {name: source for name, source in unchanged_helper_context(initial, latest, final).items()
+                             if name not in first_helpers}
+            if retry_helpers:
+                retry_prompt += "\n第一次提交新增使用、定义未改动的助手：\n" + "\n\n".join(retry_helpers.values())
+        result = await ctx.agent(
+            retry_prompt + "\n请根据失败结果修订一次，用 structured_output 提交完整 c.py。",
+            schema=CODE, label="c_retry", thinking=False, budget=7000,
+        )
+        final = (result or {}).get("code", final)
+        revisions += 1
+        final_failures = draft_probe_failures(latest, final, probes, require_helper_result=add_helper_context)
     files["c.py"] = final
     final_check = check(latest, final, "c", 10)
     valid_draft = setup["c_on_v2"]["passed"]
     draft_survives = setup["c_on_latest"]["passed"]
+    notice = should_revise if gate_on_precheck else bool(diff)
     return {
-        "status": "complete", "files": files, "notified": bool(diff), "reason": reason, "diff": diff,
+        "status": "verification_failed" if final_failures else "complete",
+        "files": files, "notified": should_revise, "reason": reason, "diff": diff,
         "tracked_helpers": targets,
-        "revisions": int(bool(diff)), "code_changed": final != draft, "c_check": final_check,
-        "passed": final_check["passed"] and setup["b_check"]["passed"]
+        "revisions": revisions, "code_changed": final != draft, "c_check": final_check,
+        "passed": not final_failures and final_check["passed"] and setup["b_check"]["passed"]
         and setup.get("a_latest_check", {"passed": True})["passed"],
-        "unnecessary_notice": bool(diff) and valid_draft and draft_survives,
-        "missed_notice": not diff and valid_draft and not draft_survives,
+        "unnecessary_notice": notice and valid_draft and draft_survives,
+        "missed_notice": not notice and valid_draft and not draft_survives,
+        **({"public_checks": {"inputs": probes, "draft_failures": draft_failures,
+                              "first_failures": first_failures, "final_failures": final_failures}}
+           if verified else {}),
+        **({"repair_context": {"first_helpers": list(first_helpers), "retry_extra_helpers": list(retry_helpers)}}
+           if add_helper_context else {}),
+        **({"impact_review": review} if review is not None else {}),
     }
 
 
@@ -337,7 +524,8 @@ class ReplaySession:
     async def run_loop(self, cancel_event=None):
         payload = {
             "a": {"code": A_V2}, "b": {"code": self.case.b, "a_patch": self.case.v3},
-            "c": {"code": self.case.c_draft}, "c_revise": {"code": self.case.c},
+            "c": {"code": self.case.c_draft}, "c_revise": {"code": self.case.c}, "c_retry": {"code": self.case.c},
+            "impact_review": {"verdict": "skip", "reason": "Scripted review for a compatible draft"},
             "single": {"a_v2": A_V2, "a_latest": self.case.v3 or A_V2, "b": self.case.b, "c": self.case.c},
         }[self.label]
         return await self.capture.execute_with_runtime(payload, None)
@@ -421,6 +609,8 @@ async def compare_after_setup(model, case, policy, prepared):
 
 
 async def run(args):
+    from experiment_archive import Batch
+
     model = None
     if args.live:
         from model import Model
@@ -434,6 +624,12 @@ async def run(args):
         default_cases = ("dual-dependency-uplift",)
     case_ids = list(args.case or default_cases)
     policies = BENCHMARK_POLICIES[1:] if checkpoint else BENCHMARK_POLICIES if args.benchmark else POLICIES
+    archive = Batch("three_file.py",
+                    [(case, policy, repeat) for repeat in range(1, args.repeats + 1)
+                     for case in case_ids for policy in policies],
+                    dict(dataset=DATASET, model=model.model if model else None, live=args.live,
+                         budget=TOTAL_BUDGET, timeout_s=TIMEOUT, checkpoint=checkpoint,
+                         benchmark=args.benchmark))
     rows = []
     setups = []
     for repeat in range(1, args.repeats + 1):
@@ -443,22 +639,35 @@ async def run(args):
             prepared = None
             offset = (repeat - 1) % len(policies)
             for policy in policies[offset:] + policies[:offset]:
-                if policy == "single":
-                    action = await execute(model, case, single_agent, {"case": case_id})
-                    telemetry = end_to_end(action)
-                else:
-                    if prepared is None:
-                        prepared = await execute(None if checkpoint else model, case, prepare,
-                                                 {"case": case_id, "verify_update": comparison})
-                        setup = prepared["output"] or {"status": "setup_failed", "files": {}}
-                        save_sources(folder / "shared", setup["files"])
-                        setups.append({"case": case_id, "repeat": repeat, "result": prepared})
-                    action = await compare_after_setup(model, case, policy, prepared) if args.benchmark else await execute(
-                        model, case, apply_policy, {"setup": setup, "policy": policy},
-                    )
-                    telemetry = end_to_end(prepared, action) if args.benchmark else {}
-                save_sources(folder / policy, (action["output"] or {}).get("files", {}))
-                rows.append({"case": case_id, "repeat": repeat, "policy": policy, "result": action, **telemetry})
+                with archive.attempt(case_id, policy, repeat, secret=model.key if model else "") as archived:
+                    if policy == "single":
+                        action = await execute(model, case, single_agent, {"case": case_id})
+                        telemetry = end_to_end(action)
+                    else:
+                        if prepared is None:
+                            prepared = await execute(None if checkpoint else model, case, prepare,
+                                                     {"case": case_id, "verify_update": comparison})
+                            setup = prepared["output"] or {"status": "setup_failed", "files": {}}
+                            save_sources(folder / "shared", setup["files"])
+                            setups.append({"case": case_id, "repeat": repeat, "result": prepared})
+                        action = await compare_after_setup(model, case, policy, prepared) if args.benchmark else await execute(
+                            model, case, apply_policy, {"setup": setup, "policy": policy},
+                        )
+                        telemetry = end_to_end(prepared, action) if args.benchmark else {}
+                    save_sources(folder / policy, (action["output"] or {}).get("files", {}))
+                    row = {"case": case_id, "repeat": repeat, "policy": policy, "result": action, **telemetry}
+                    rows.append(row)
+                    outcome = action["output"] or {}
+                    baseline = None
+                    if policy != "single":
+                        baseline = dict(setup["files"])
+                        if "c.draft.py" in setup["files"]:
+                            baseline["c.py"] = setup["files"]["c.draft.py"]
+                    archived.structured_workspace(baseline, outcome.get("files", {}),
+                                                  allowed={"c.py"} if policy != "single" else None)
+                    archived.complete({**row, "setup": prepared if policy != "single" else None,
+                                       **{key: action.get(key) for key in ("status", "reason", "tokens", "elapsed_s")}},
+                                      passed=outcome.get("passed"))
             if comparison:
                 journal = {"setup": setups[-1], "runs": rows[-len(policies):]}
                 with (args.output / "progress.jsonl").open("a", encoding="utf-8") as log:

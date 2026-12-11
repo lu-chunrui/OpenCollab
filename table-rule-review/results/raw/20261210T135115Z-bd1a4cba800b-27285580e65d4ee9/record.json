@@ -1,0 +1,99 @@
+{
+  "case": "return-shape-swapped",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:52:37+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "b0778dd1ee083d8c3afcba85ed368b350d98dde4f43c4a9ddeda73c7b5078f08",
+  "final_head_tree": "eabb3aca35e56b1c65468cc1db1ad226c0c13b69",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 26729,
+  "elapsed_s": 14.066,
+  "metrics": {
+    "run_id": "agent-bf2480af8ca74d85b61c428e8c2b6cea",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "I fixed `c.py` to match the updated upstream `a.py`.\n\n**Change:** `read_value` in `a.py` now returns a dict `{\"base\": value + 24, \"reserved\": value + 10}` instead of a plain integer. The draft `c.py` returned that dict directly, so `produce_c` no longer returned an integer. I updated it to index the `\"reserved\"` key:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"reserved\"]\n```\n\nThis keeps the required `from a import read_value` (no alias), defines only `produce_c(value)`, and uses only a simple return with a dictionary subscript. `a.py` and `b.py` were left untouched.\n\n**Verification:**\n- `python3 test_public.py` passes (`produce_c(0) == 10`).\n- Edge checks for `0, 1, -5, 100` confirm `produce_c(v) == v + 10` and `produce_b(v) == v + 24`.\n- `git status` shows only `c.py` modified.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"reserved\"]\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-27285580e65d4ee9",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:53:02+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 26.3,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-27285580e65d4ee9"
+}

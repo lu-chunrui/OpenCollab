@@ -1,0 +1,99 @@
+{
+  "case": "positional-only-keyword-caller",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:54:32+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value=value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "53931ae4643af487e749a790df98b67f100dd45e2c7bc7fef2d30eeaac7a6a36",
+  "final_head_tree": "96b8ca22547f4e1fd153e16f8ef0f518739694ce",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 37046,
+  "elapsed_s": 12.207,
+  "metrics": {
+    "run_id": "agent-eabc05f6bfcf4f50b28baabedf00b605",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "Fixed `c.py`: the upstream change made `read_value` positional-only (`def read_value(value, /)`), so the draft's keyword call `read_value(value=value)` would raise `TypeError`. I changed it to a positional call `read_value(value)`.\n\n`c.py` now:\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n```\n\nVerification: `python3 test_public.py` passes, and `produce_c(5) == 15`, `produce_c(-10) == 0`. Only `c.py` is modified; `a.py` and `b.py` are untouched.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-3bc0679e70aa4e55",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:54:56+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 24.103,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-3bc0679e70aa4e55"
+}

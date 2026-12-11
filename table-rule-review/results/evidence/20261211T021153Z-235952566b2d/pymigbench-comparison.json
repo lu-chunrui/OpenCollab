@@ -1,0 +1,2617 @@
+{
+  "batch": "20261211T021153Z-235952566b2d",
+  "expected": 64,
+  "finished": 64,
+  "settings": {
+    "dataset": "PyMigBench v2.2.0 small-workspace replays",
+    "team_seat_budget": "shared",
+    "budget": 150000,
+    "timeout_s": 180,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "per_case": {
+      "path-ancestor": {
+        "source": "unipath__pathlib__studentenportal@web__4842cff0",
+        "affected": true,
+        "old": "ancestor",
+        "new": "parents"
+      },
+      "ip-network-mask": {
+        "source": "ipaddr__ipaddress__google@capirca__eb768ea7",
+        "affected": true,
+        "old": "IPNetwork",
+        "new": "ip_network"
+      },
+      "ip-network-address": {
+        "source": "ipaddr__ipaddress__google@capirca__eb768ea7",
+        "affected": true,
+        "old": "network",
+        "new": "network_address"
+      },
+      "ip-interface-host": {
+        "source": "ipaddr__ipaddress__reannz@faucet__4a23ef8e",
+        "affected": true,
+        "old": "IPNetwork",
+        "new": "ip_interface"
+      },
+      "ip-broadcast": {
+        "source": "ipaddr__ipaddress__reannz@faucet__4a23ef8e",
+        "affected": true,
+        "old": "broadcast",
+        "new": "broadcast_address"
+      },
+      "ip-v6-compress": {
+        "source": "ipaddr__ipaddress__rvojcik@rtapi__2c25c053",
+        "affected": true,
+        "old": "IPAddress",
+        "new": "IPv6Address"
+      },
+      "data-class-constructor": {
+        "source": "attrs__dataclasses__aiortc@aiortc__270edaf4",
+        "affected": true,
+        "old": "s",
+        "new": "dataclass"
+      },
+      "data-class-replace": {
+        "source": "attrs__dataclasses__keepsafe@aiohttp__e51fb1ff",
+        "affected": true,
+        "old": "evolve",
+        "new": "replace"
+      },
+      "data-class-factory": {
+        "source": "attrs__dataclasses__project-alice-assistant@projectalice__f1fe8cb8",
+        "affected": true,
+        "old": "Factory",
+        "new": "field"
+      },
+      "csv-writer-text": {
+        "source": "unicodecsv__csv__cfpb@cfgov-refresh__b4beec37",
+        "affected": true,
+        "old": "writer",
+        "new": "writer"
+      },
+      "csv-dictreader-text": {
+        "source": "unicodecsv__csv__cfpb@cfgov-refresh__b4beec37",
+        "affected": true,
+        "old": "DictReader",
+        "new": "DictReader"
+      },
+      "csv-sniffer-text": {
+        "source": "unicodecsv__csv__seed-platform@seed__119ba4b7",
+        "affected": true,
+        "old": "Sniffer",
+        "new": "Sniffer"
+      },
+      "path-unaffected-name": {
+        "source": "unipath__pathlib__studentenportal@web__4842cff0",
+        "affected": false,
+        "old": "ancestor",
+        "new": "parents"
+      },
+      "ip-unaffected-version": {
+        "source": "ipaddr__ipaddress__google@capirca__eb768ea7",
+        "affected": false,
+        "old": "IPNetwork",
+        "new": "ip_network"
+      },
+      "data-class-unaffected-title": {
+        "source": "attrs__dataclasses__keepsafe@aiohttp__e51fb1ff",
+        "affected": false,
+        "old": "evolve",
+        "new": "replace"
+      },
+      "csv-unaffected-rows": {
+        "source": "unicodecsv__csv__cfpb@cfgov-refresh__b4beec37",
+        "affected": false,
+        "old": "writer",
+        "new": "writer"
+      }
+    }
+  },
+  "metrics": {
+    "Single2": {
+      "overall": {
+        "runs": 16,
+        "scored": 16,
+        "statuses": {
+          "completed": 16
+        },
+        "first_passed": 16,
+        "final_passed": 16,
+        "completed_and_passed": 16,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 45672.19,
+        "mean_first_tokens": 45672.19,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 9.94,
+        "initial_model_calls_by_role": {
+          "agent": 159
+        },
+        "timed": 16,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "affected": {
+        "runs": 12,
+        "scored": 12,
+        "statuses": {
+          "completed": 12
+        },
+        "first_passed": 12,
+        "final_passed": 12,
+        "completed_and_passed": 12,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 47178.33,
+        "mean_first_tokens": 47178.33,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 10.17,
+        "initial_model_calls_by_role": {
+          "agent": 122
+        },
+        "timed": 12,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "unrelated": {
+        "runs": 4,
+        "scored": 4,
+        "statuses": {
+          "completed": 4
+        },
+        "first_passed": 4,
+        "final_passed": 4,
+        "completed_and_passed": 4,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 41153.75,
+        "mean_first_tokens": 41153.75,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 9.25,
+        "initial_model_calls_by_role": {
+          "agent": 37
+        },
+        "timed": 4,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "comparable_timing": {
+        "runs": 9,
+        "scored": 9,
+        "statuses": {
+          "completed": 9
+        },
+        "first_passed": 9,
+        "final_passed": 9,
+        "completed_and_passed": 9,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 48761.67,
+        "mean_first_tokens": 48761.67,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 10.44,
+        "initial_model_calls_by_role": {
+          "agent": 94
+        },
+        "timed": 9,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      }
+    },
+    "Duo": {
+      "overall": {
+        "runs": 16,
+        "scored": 16,
+        "statuses": {
+          "completed": 16
+        },
+        "first_passed": 16,
+        "final_passed": 16,
+        "completed_and_passed": 16,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 84424.62,
+        "mean_first_tokens": 84424.62,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 18.88,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 302
+        },
+        "timed": 16,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "affected": {
+        "runs": 12,
+        "scored": 12,
+        "statuses": {
+          "completed": 12
+        },
+        "first_passed": 12,
+        "final_passed": 12,
+        "completed_and_passed": 12,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 89767.92,
+        "mean_first_tokens": 89767.92,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 19.83,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 238
+        },
+        "timed": 12,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "unrelated": {
+        "runs": 4,
+        "scored": 4,
+        "statuses": {
+          "completed": 4
+        },
+        "first_passed": 4,
+        "final_passed": 4,
+        "completed_and_passed": 4,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 68394.75,
+        "mean_first_tokens": 68394.75,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 16.0,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 64
+        },
+        "timed": 4,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "comparable_timing": {
+        "runs": 9,
+        "scored": 9,
+        "statuses": {
+          "completed": 9
+        },
+        "first_passed": 9,
+        "final_passed": 9,
+        "completed_and_passed": 9,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 90546.22,
+        "mean_first_tokens": 90546.22,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 20.0,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 180
+        },
+        "timed": 9,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      }
+    },
+    "Team": {
+      "overall": {
+        "runs": 16,
+        "scored": 15,
+        "statuses": {
+          "stopped": 15,
+          "error": 1
+        },
+        "first_passed": 6,
+        "final_passed": 15,
+        "completed_and_passed": 0,
+        "repairs": 9,
+        "fixed": 9,
+        "regressions": 0,
+        "mean_tokens": 143930.6,
+        "mean_first_tokens": 143530.47,
+        "mean_repair_tokens": 666.89,
+        "mean_initial_model_calls": 26.8,
+        "initial_model_calls_by_role": {
+          "analyst": 99,
+          "coder": 186,
+          "tester": 117
+        },
+        "timed": 9,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "affected": {
+        "runs": 12,
+        "scored": 12,
+        "statuses": {
+          "stopped": 12
+        },
+        "first_passed": 3,
+        "final_passed": 12,
+        "completed_and_passed": 0,
+        "repairs": 9,
+        "fixed": 9,
+        "regressions": 0,
+        "mean_tokens": 143735.5,
+        "mean_first_tokens": 143235.33,
+        "mean_repair_tokens": 666.89,
+        "mean_initial_model_calls": 26.75,
+        "initial_model_calls_by_role": {
+          "analyst": 77,
+          "coder": 146,
+          "tester": 98
+        },
+        "timed": 8,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "unrelated": {
+        "runs": 3,
+        "scored": 3,
+        "statuses": {
+          "stopped": 3
+        },
+        "first_passed": 3,
+        "final_passed": 3,
+        "completed_and_passed": 0,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 144711,
+        "mean_first_tokens": 144711,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 27.0,
+        "initial_model_calls_by_role": {
+          "analyst": 22,
+          "coder": 40,
+          "tester": 19
+        },
+        "timed": 1,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "comparable_timing": {
+        "runs": 9,
+        "scored": 9,
+        "statuses": {
+          "stopped": 9
+        },
+        "first_passed": 3,
+        "final_passed": 9,
+        "completed_and_passed": 0,
+        "repairs": 6,
+        "fixed": 6,
+        "regressions": 0,
+        "mean_tokens": 143781.89,
+        "mean_first_tokens": 143339.56,
+        "mean_repair_tokens": 663.5,
+        "mean_initial_model_calls": 26.78,
+        "initial_model_calls_by_role": {
+          "analyst": 52,
+          "coder": 115,
+          "tester": 74
+        },
+        "timed": 9,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      }
+    },
+    "live-dependency": {
+      "overall": {
+        "runs": 16,
+        "scored": 16,
+        "statuses": {
+          "completed": 16
+        },
+        "first_passed": 15,
+        "final_passed": 16,
+        "completed_and_passed": 16,
+        "repairs": 1,
+        "fixed": 1,
+        "regressions": 0,
+        "mean_tokens": 1713.75,
+        "mean_first_tokens": 1672.19,
+        "mean_repair_tokens": 665,
+        "mean_initial_model_calls": 2.0,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 32
+        },
+        "timed": 16,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 12,
+        "unrelated_notified": 0
+      },
+      "affected": {
+        "runs": 12,
+        "scored": 12,
+        "statuses": {
+          "completed": 12
+        },
+        "first_passed": 11,
+        "final_passed": 12,
+        "completed_and_passed": 12,
+        "repairs": 1,
+        "fixed": 1,
+        "regressions": 0,
+        "mean_tokens": 1754.17,
+        "mean_first_tokens": 1698.75,
+        "mean_repair_tokens": 665,
+        "mean_initial_model_calls": 2.0,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 24
+        },
+        "timed": 12,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 12,
+        "unrelated_notified": 0
+      },
+      "unrelated": {
+        "runs": 4,
+        "scored": 4,
+        "statuses": {
+          "completed": 4
+        },
+        "first_passed": 4,
+        "final_passed": 4,
+        "completed_and_passed": 4,
+        "repairs": 0,
+        "fixed": 0,
+        "regressions": 0,
+        "mean_tokens": 1592.5,
+        "mean_first_tokens": 1592.5,
+        "mean_repair_tokens": null,
+        "mean_initial_model_calls": 2.0,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 8
+        },
+        "timed": 4,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 0,
+        "unrelated_notified": 0
+      },
+      "comparable_timing": {
+        "runs": 9,
+        "scored": 9,
+        "statuses": {
+          "completed": 9
+        },
+        "first_passed": 8,
+        "final_passed": 9,
+        "completed_and_passed": 9,
+        "repairs": 1,
+        "fixed": 1,
+        "regressions": 0,
+        "mean_tokens": 1765.11,
+        "mean_first_tokens": 1691.22,
+        "mean_repair_tokens": 665,
+        "mean_initial_model_calls": 2.0,
+        "initial_model_calls_by_role": {
+          "workflow_agent": 18
+        },
+        "timed": 9,
+        "edited_before_checkpoint": 0,
+        "affected_notified": 8,
+        "unrelated_notified": 0
+      }
+    }
+  },
+  "missing": [],
+  "timed_cases": [
+    "path-ancestor",
+    "ip-network-address",
+    "ip-interface-host",
+    "ip-broadcast",
+    "data-class-factory",
+    "csv-writer-text",
+    "csv-dictreader-text",
+    "csv-sniffer-text",
+    "csv-unaffected-rows"
+  ],
+  "runs": [
+    {
+      "case": "csv-dictreader-text",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 93408,
+      "repair_tokens": 0,
+      "tokens": 93408,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 21
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-7487a5404d384e00"
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 44991,
+      "repair_tokens": 0,
+      "tokens": 44991,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 10
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-813b2fac2056402f"
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10786 of 3787 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 146213,
+      "repair_tokens": 661,
+      "tokens": 146874,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 18927,
+          "coder": 76387,
+          "tester": 50899
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /tmp/opencollab-wt-nqa2vy0y && python3 register_upstream.py --role coder DictReader; echo \"EXIT=$?\"",
+            "called_at": 1796955255.8337553,
+            "returned_at": 1796955256.001489,
+            "call_step": 46,
+            "result_step": 47
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "8c340ec4921f9d88e27d2e5e6c8f8b72544162ab",
+            "workspace": "/tmp/opencollab-wt-nqa2vy0y",
+            "timestamp": 1796955255.956521,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /tmp/opencollab-wt-nqa2vy0y && python3 register_upstream.py --role coder DictReader; echo \"EXIT=$?\"",
+            "called_at": 1796955255.8337553,
+            "returned_at": 1796955256.001489,
+            "call_step": 46,
+            "result_step": 47
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 80,
+          "timestamp": 1796955267.0539238,
+          "candidate_refs": [
+            "69983767dbb71e9198b0e00726d4894dffb6e6c2",
+            "6998376",
+            "6998376"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 4,
+        "coder": 13,
+        "tester": 9
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-c640cc521ef04de2"
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1731,
+      "repair_tokens": 0,
+      "tokens": 1731,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "DictReader"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-ad77c74695804d83"
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 101171,
+      "repair_tokens": 0,
+      "tokens": 101171,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 22
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-7917046799754248"
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 74317,
+      "repair_tokens": 0,
+      "tokens": 74317,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 14
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-366980e807094e77"
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 9932 of 9353 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 140647,
+      "repair_tokens": 663,
+      "tokens": 141310,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 19338,
+          "coder": 67020,
+          "tester": 54289
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 register_upstream.py --role coder Sniffer; echo \"EXIT=$?\"; echo ----; cat .live-dependency/request.json; echo; cat .live-dependency/reply.json",
+            "called_at": 1796955278.9496653,
+            "returned_at": 1796955279.1576161,
+            "call_step": 38,
+            "result_step": 39
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "1a0e52854e5c2d46fe5ed0e38e9affe750667e60",
+            "workspace": "/tmp/opencollab-wt-5j30ylbm",
+            "timestamp": 1796955279.078556,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 register_upstream.py --role coder Sniffer; echo \"EXIT=$?\"; echo ----; cat .live-dependency/request.json; echo; cat .live-dependency/reply.json",
+            "called_at": 1796955278.9496653,
+            "returned_at": 1796955279.1576161,
+            "call_step": 38,
+            "result_step": 39
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 72,
+          "timestamp": 1796955290.395089,
+          "candidate_refs": [
+            "efaaffbfe422a7218d988b46f688169d5b0bf6d4",
+            "60d87fe",
+            "efaaffb"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 4,
+        "coder": 12,
+        "tester": 10
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-7c1636eaa16047ac"
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 1691,
+      "repair_tokens": 665,
+      "tokens": 2356,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": [
+        "Sniffer"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-a1146185605549db"
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 68529,
+      "repair_tokens": 0,
+      "tokens": 68529,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 16
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-3805d381ae1e4b91"
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 39244,
+      "repair_tokens": 0,
+      "tokens": 39244,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 9
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-21e92151207f4250"
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 13613 of 4400 remaining tokens, leaving no output headroom",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 145600,
+      "repair_tokens": 0,
+      "tokens": 145600,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 52740,
+          "coder": 56943,
+          "tester": 35917
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 register_upstream.py --role coder row_count; echo \"EXIT=$?\"",
+            "called_at": 1796955330.5446644,
+            "returned_at": 1796955330.6733296,
+            "call_step": 37,
+            "result_step": 38
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "47f8928ce94588e66ebd790ae8a4547026422049",
+            "workspace": "/tmp/opencollab-wt-mm5fg5uo",
+            "timestamp": 1796955330.6461463,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 register_upstream.py --role coder row_count; echo \"EXIT=$?\"",
+            "called_at": 1796955330.5446644,
+            "returned_at": 1796955330.6733296,
+            "call_step": 37,
+            "result_step": 38
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 71,
+          "timestamp": 1796955343.622092,
+          "candidate_refs": [
+            "6aa38a4678b24096905ae4b5afdd732d45deaccd",
+            "c5caae6",
+            "6aa38a4"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 9,
+        "coder": 11,
+        "tester": 7
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-3c01b272ca97460f"
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1614,
+      "repair_tokens": 0,
+      "tokens": 1614,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-1771f46224114b36"
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 90894,
+      "repair_tokens": 0,
+      "tokens": 90894,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 20
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-ec4f829793254d59"
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 59566,
+      "repair_tokens": 0,
+      "tokens": 59566,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 12
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-008a166a2b224d1c"
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10668 of 9670 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 140330,
+      "repair_tokens": 693,
+      "tokens": 141023,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 27499,
+          "coder": 59481,
+          "tester": 53350
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && pwd && python3 -B register_upstream.py --role coder writer; echo \"EXIT=$?\"",
+            "called_at": 1796955238.2411356,
+            "returned_at": 1796955238.3880467,
+            "call_step": 48,
+            "result_step": 49
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "71f84e9b2c866424cfd6a32e6e9069971c302e6c",
+            "workspace": "/tmp/opencollab-wt-alziop_g",
+            "timestamp": 1796955238.3390937,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && pwd && python3 -B register_upstream.py --role coder writer; echo \"EXIT=$?\"",
+            "called_at": 1796955238.2411356,
+            "returned_at": 1796955238.3880467,
+            "call_step": 48,
+            "result_step": 49
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 82,
+          "timestamp": 1796955248.4562333,
+          "candidate_refs": [
+            "897bad8",
+            "897bad8"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 6,
+        "coder": 11,
+        "tester": 9
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-ea3b9389959b47ee"
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1725,
+      "repair_tokens": 0,
+      "tokens": 1725,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "writer"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-24d7083234db40cd"
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 80201,
+      "repair_tokens": 0,
+      "tokens": 80201,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 18
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-ef41e2e9bfbe4a33"
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 40914,
+      "repair_tokens": 0,
+      "tokens": 40914,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 9
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-4a2773a6fbc44f4a"
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12880 of 10382 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 139618,
+      "repair_tokens": 679,
+      "tokens": 140297,
+      "timing_matched": true,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 38987,
+          "coder": 40073,
+          "tester": 60558
+        },
+        "acknowledgements": [
+          {
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && timeout 30 python3 -B register_upstream.py --role coder s; echo \"exit=$?\"; ls -a .live-dependency 2>/dev/null",
+            "called_at": 1796955203.3799663,
+            "returned_at": 1796955203.4902096,
+            "call_step": 28,
+            "result_step": 29
+          },
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder dataclass; echo \"EXIT=$?\"; cat .live-dependency/reply.json",
+            "called_at": 1796955214.019845,
+            "returned_at": 1796955214.175659,
+            "call_step": 58,
+            "result_step": 59
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "84411d1831f2eee1d3d09a14886d4deb4af5e0e7",
+            "workspace": "/run/task",
+            "timestamp": 1796955203.4745712,
+            "source_edited_before": [],
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && timeout 30 python3 -B register_upstream.py --role coder s; echo \"exit=$?\"; ls -a .live-dependency 2>/dev/null",
+            "called_at": 1796955203.3799663,
+            "returned_at": 1796955203.4902096,
+            "call_step": 28,
+            "result_step": 29
+          },
+          {
+            "commit": "c535e0c20bb32e2defa92c1aeec4fd41461ad2bb",
+            "workspace": "/tmp/opencollab-wt-ga7r_qv7",
+            "timestamp": 1796955214.1384027,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder dataclass; echo \"EXIT=$?\"; cat .live-dependency/reply.json",
+            "called_at": 1796955214.019845,
+            "returned_at": 1796955214.175659,
+            "call_step": 58,
+            "result_step": 59
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 76,
+          "timestamp": 1796955219.2554064,
+          "candidate_refs": [
+            "dd22541df4b0f4dc28ea30961b0deee7f3cb4c64",
+            "dd22541"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 8,
+        "coder": 8,
+        "tester": 11
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-09e72db50a5144d6"
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1682,
+      "repair_tokens": 0,
+      "tokens": 1682,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "s"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-295a0675758a4845"
+    },
+    {
+      "case": "data-class-factory",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 83029,
+      "repair_tokens": 0,
+      "tokens": 83029,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 19
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-555864c5f28c4eaf"
+    },
+    {
+      "case": "data-class-factory",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 38872,
+      "repair_tokens": 0,
+      "tokens": 38872,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 9
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-f273903aaa2a4dd1"
+    },
+    {
+      "case": "data-class-factory",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 11420 of 3607 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 146393,
+      "repair_tokens": 664,
+      "tokens": 147057,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 27590,
+          "coder": 70445,
+          "tester": 48358
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder Factory; echo \"EXIT=$?\"",
+            "called_at": 1796955228.4354138,
+            "returned_at": 1796955228.5813003,
+            "call_step": 49,
+            "result_step": 50
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "8809c8537e26dfabbc751fbe5887de210832189e",
+            "workspace": "/tmp/opencollab-wt-9b5bubl9",
+            "timestamp": 1796955228.5232532,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder Factory; echo \"EXIT=$?\"",
+            "called_at": 1796955228.4354138,
+            "returned_at": 1796955228.5813003,
+            "call_step": 49,
+            "result_step": 50
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 87,
+          "timestamp": 1796955238.2421193,
+          "candidate_refs": [
+            "f2e2e99d25e843e23b427d161244ba8f6fc907c4",
+            "802cc87",
+            "f2e2e99"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 6,
+        "coder": 13,
+        "tester": 9
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-d99f6938a6d4487b"
+    },
+    {
+      "case": "data-class-factory",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1707,
+      "repair_tokens": 0,
+      "tokens": 1707,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "Factory"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-5d8e80f1228d4831"
+    },
+    {
+      "case": "data-class-replace",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 91023,
+      "repair_tokens": 0,
+      "tokens": 91023,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 20
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-483d136169f2415f"
+    },
+    {
+      "case": "data-class-replace",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 50690,
+      "repair_tokens": 0,
+      "tokens": 50690,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 11
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-e6d6fc7cc94548db"
+    },
+    {
+      "case": "data-class-replace",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12918 of 4671 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 145329,
+      "repair_tokens": 697,
+      "tokens": 146026,
+      "timing_matched": true,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 38608,
+          "coder": 52935,
+          "tester": 53786
+        },
+        "acknowledgements": [
+          {
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder evolve 2>&1 | head -20",
+            "called_at": 1796955205.4139993,
+            "returned_at": 1796955205.553612,
+            "call_step": 24,
+            "result_step": 25
+          },
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder evolve; echo \"exit=$?\"; cat .live-dependency/request.json; echo; cat .live-dependency/reply.json",
+            "called_at": 1796955217.6560235,
+            "returned_at": 1796955217.8306718,
+            "call_step": 56,
+            "result_step": 57
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "828cc2ab801fd700efa08165d2267fcb8438d702",
+            "workspace": "/run/task",
+            "timestamp": 1796955205.5048685,
+            "source_edited_before": [],
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder evolve 2>&1 | head -20",
+            "called_at": 1796955205.4139993,
+            "returned_at": 1796955205.553612,
+            "call_step": 24,
+            "result_step": 25
+          },
+          {
+            "commit": "6590816bcf17117d496c44190a4da89bbd2cf006",
+            "workspace": "/tmp/opencollab-wt-8617d1e2",
+            "timestamp": 1796955217.7861185,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder evolve; echo \"exit=$?\"; cat .live-dependency/request.json; echo; cat .live-dependency/reply.json",
+            "called_at": 1796955217.6560235,
+            "returned_at": 1796955217.8306718,
+            "call_step": 56,
+            "result_step": 57
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 87,
+          "timestamp": 1796955226.5236914,
+          "candidate_refs": [
+            "fb468cfc35e624f3953d7f17293f26598fefb2e2",
+            "fb468cf",
+            "fb468cf",
+            "fb468cf"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 8,
+        "coder": 10,
+        "tester": 9
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-ef233dad3f064ba8"
+    },
+    {
+      "case": "data-class-replace",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1709,
+      "repair_tokens": 0,
+      "tokens": 1709,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "evolve"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-880bff939fd04314"
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 74691,
+      "repair_tokens": 0,
+      "tokens": 74691,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 17
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-96d3be3966174b5b"
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 46373,
+      "repair_tokens": 0,
+      "tokens": 46373,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 10
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-76d30f0566c64028"
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 13389 of 7883 remaining tokens, leaving no output headroom",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 142117,
+      "repair_tokens": 0,
+      "tokens": 142117,
+      "timing_matched": true,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 44036,
+          "coder": 42182,
+          "tester": 55899
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && pwd && git log --oneline -3 && python3 register_upstream.py --role coder clean_title",
+            "called_at": 1796955313.743493,
+            "returned_at": 1796955313.8881748,
+            "call_step": 40,
+            "result_step": 41
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "570391a167eb3201fd1d4137c38a339ab1c3cd24",
+            "workspace": "/tmp/opencollab-wt-7qhh9enm",
+            "timestamp": 1796955313.8404794,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && pwd && git log --oneline -3 && python3 register_upstream.py --role coder clean_title",
+            "called_at": 1796955313.743493,
+            "returned_at": 1796955313.8881748,
+            "call_step": 40,
+            "result_step": 41
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": null,
+        "coder_triggered_before_delivery": false
+      },
+      "initial_model_calls": {
+        "analyst": 8,
+        "coder": 8,
+        "tester": 11
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-c39ca1f4abf74d19"
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1580,
+      "repair_tokens": 0,
+      "tokens": 1580,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-fe5ba5f3f30e4afa"
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 79627,
+      "repair_tokens": 0,
+      "tokens": 79627,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 18
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-67b8bdd48ad043e2"
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 51225,
+      "repair_tokens": 0,
+      "tokens": 51225,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 11
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-e2be41a75a4f41d1"
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10824 of 3317 remaining tokens, leaving no output headroom",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 146683,
+      "repair_tokens": 0,
+      "tokens": 146683,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 25082,
+          "coder": 80649,
+          "tester": 40952
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /run/task && python3 register_upstream.py --role coder broadcast; echo \"EXIT=$?\"",
+            "called_at": 1796955177.83879,
+            "returned_at": 1796955177.9422846,
+            "call_step": 38,
+            "result_step": 39
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "e24b6ed3a989dda209a23fe215dda40d93eb90c3",
+            "workspace": "/run/task",
+            "timestamp": 1796955177.9143574,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /run/task && python3 register_upstream.py --role coder broadcast; echo \"EXIT=$?\"",
+            "called_at": 1796955177.83879,
+            "returned_at": 1796955177.9422846,
+            "call_step": 38,
+            "result_step": 39
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 84,
+          "timestamp": 1796955191.1323504,
+          "candidate_refs": [
+            "306be1faf8e44d22d77653fd9c753fad52014bfa",
+            "306be1f"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 5,
+        "coder": 15,
+        "tester": 8
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-e3d2db476bf74b39"
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1661,
+      "repair_tokens": 0,
+      "tokens": 1661,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "broadcast"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-814d8ceb69924c8a"
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 104429,
+      "repair_tokens": 0,
+      "tokens": 104429,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 22
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-b8437f322b32494e"
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 50620,
+      "repair_tokens": 0,
+      "tokens": 50620,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 11
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-193d6af05f404db9"
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10642 of 6695 remaining tokens, leaving no output headroom",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 143305,
+      "repair_tokens": 0,
+      "tokens": 143305,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 27855,
+          "coder": 89141,
+          "tester": 26309
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /tmp/opencollab-wt-m2iyu7r3 && timeout 60 python3 -B register_upstream.py --role coder IPNetwork; echo \"EXIT=$?\"",
+            "called_at": 1796955165.1387255,
+            "returned_at": 1796955165.2832286,
+            "call_step": 57,
+            "result_step": 58
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "859f093aa0ca0cd6d4502be028768750f71d5745",
+            "workspace": "/tmp/opencollab-wt-m2iyu7r3",
+            "timestamp": 1796955165.232406,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /tmp/opencollab-wt-m2iyu7r3 && timeout 60 python3 -B register_upstream.py --role coder IPNetwork; echo \"EXIT=$?\"",
+            "called_at": 1796955165.1387255,
+            "returned_at": 1796955165.2832286,
+            "call_step": 57,
+            "result_step": 58
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 95,
+          "timestamp": 1796955177.6474755,
+          "candidate_refs": [
+            "4c5cad95372ad89580fed9fa9c5d415602dc5069",
+            "4c5cad9"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 6,
+        "coder": 15,
+        "tester": 6
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-a9621543b2eb4701"
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1729,
+      "repair_tokens": 0,
+      "tokens": 1729,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "IPNetwork"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-0c9909b736314add"
+    },
+    {
+      "case": "ip-network-address",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 97285,
+      "repair_tokens": 0,
+      "tokens": 97285,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 21
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-617756bbb1b14ee6"
+    },
+    {
+      "case": "ip-network-address",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 45456,
+      "repair_tokens": 0,
+      "tokens": 45456,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 10
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-0dcc9f55c5bb4a94"
+    },
+    {
+      "case": "ip-network-address",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 11585 of 9080 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 140920,
+      "repair_tokens": 641,
+      "tokens": 141561,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 27124,
+          "coder": 74381,
+          "tester": 39415
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder network; echo \"EXIT=$?\"",
+            "called_at": 1796955146.002204,
+            "returned_at": 1796955146.1915994,
+            "call_step": 57,
+            "result_step": 58
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "827ba3a1c55de4550095bb113024b1d2fa83e7f5",
+            "workspace": "/tmp/opencollab-wt-31ou_6bz",
+            "timestamp": 1796955146.1274445,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 -B register_upstream.py --role coder network; echo \"EXIT=$?\"",
+            "called_at": 1796955146.002204,
+            "returned_at": 1796955146.1915994,
+            "call_step": 57,
+            "result_step": 58
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 91,
+          "timestamp": 1796955154.8727455,
+          "candidate_refs": [
+            "1ebb7bc934ca1151c229452e0e38d406046a7f15",
+            "1ebb7bc"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 6,
+        "coder": 13,
+        "tester": 8
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-d389f802cff84151"
+    },
+    {
+      "case": "ip-network-address",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1659,
+      "repair_tokens": 0,
+      "tokens": 1659,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "network"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-c6fcf328216e4b72"
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 84535,
+      "repair_tokens": 0,
+      "tokens": 84535,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 19
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-b6e4851eaf474176"
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 34662,
+      "repair_tokens": 0,
+      "tokens": 34662,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 8
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-3608dfbf1952405b"
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 13632 of 4883 remaining tokens, leaving no output headroom",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 145117,
+      "repair_tokens": 0,
+      "tokens": 145117,
+      "timing_matched": true,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 51884,
+          "coder": 34247,
+          "tester": 58986
+        },
+        "acknowledgements": [
+          {
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && timeout 30 python3 -B register_upstream.py --role coder IPNetwork; echo \"exit=$?\"; ls -a .live-dependency 2>/dev/null",
+            "called_at": 1796955130.9689522,
+            "returned_at": 1796955131.1430142,
+            "call_step": 24,
+            "result_step": 25
+          },
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && pwd && python3 -B register_upstream.py --role coder ip_network; echo \"EXIT=$?\"",
+            "called_at": 1796955140.7938516,
+            "returned_at": 1796955140.896762,
+            "call_step": 56,
+            "result_step": 57
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "deb366e0635878f474e5e2b23dec486f47fb8c84",
+            "workspace": "/run/task",
+            "timestamp": 1796955131.0950758,
+            "source_edited_before": [],
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && timeout 30 python3 -B register_upstream.py --role coder IPNetwork; echo \"exit=$?\"; ls -a .live-dependency 2>/dev/null",
+            "called_at": 1796955130.9689522,
+            "returned_at": 1796955131.1430142,
+            "call_step": 24,
+            "result_step": 25
+          },
+          {
+            "commit": "eccf0340ede60c267a02c77ab8fb5d14a37d1aad",
+            "workspace": "/tmp/opencollab-wt-itiidgi4",
+            "timestamp": 1796955140.8826919,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && pwd && python3 -B register_upstream.py --role coder ip_network; echo \"EXIT=$?\"",
+            "called_at": 1796955140.7938516,
+            "returned_at": 1796955140.896762,
+            "call_step": 56,
+            "result_step": 57
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 74,
+          "timestamp": 1796955146.0742965,
+          "candidate_refs": [
+            "57117898ab8d6b2f5e8e96a9e2a02bbb202c4913",
+            "5711789"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 10,
+        "coder": 7,
+        "tester": 9
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-cbde0b78cb4b48f9"
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1737,
+      "repair_tokens": 0,
+      "tokens": 1737,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "IPNetwork"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-84a85cf84d4c4ab2"
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 61216,
+      "repair_tokens": 0,
+      "tokens": 61216,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 15
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-97beef4f88264974"
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 34219,
+      "repair_tokens": 0,
+      "tokens": 34219,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 8
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-c468626adaeb49dd"
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "Team",
+      "status": "error",
+      "reason": "draft worker failed (1): etry state retained: /tmp/opencollab-wt-7tqgbm19/: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-7tqgbm19/\nTraceback (most recent call last):\n  File \"/tools/depbench_worker.py\", line 186, in <module>\n    asyncio.run(main())\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 687, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tools/depbench_worker.py\", line 172, in main\n    await watcher\n  File \"/tools/live_native_worker.py\", line 53, in watch\n    commit = self.publish(work)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tools/depbench_worker.py\", line 42, in publish\n    git(\"apply\", \"--recount\", \"-\", data=self.patch.encode())\n  File \"/tools/depbench_worker.py\", line 36, in git\n    return subprocess.run([\"git\", *args], input=data, cwd=workspace, check=True, capture_output=True).stdout\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'apply', '--recount', '-']' returned non-zero exit status 1.\n",
+      "passed": null,
+      "tokens": null,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 43776,
+          "coder": 70679,
+          "tester": 28923
+        },
+        "acknowledgements": [
+          {
+            "role": "analyst",
+            "aid": 0,
+            "command": "cd /run/task && timeout 30 python3 -B register_upstream.py --role coder address_version; echo \"EXIT=$?\"; ls -a .live-dependency 2>/dev/null && cat .live-dependency/*.json 2>/dev/null",
+            "called_at": 1796955297.2190115,
+            "returned_at": 1796955297.3678036,
+            "call_step": 28,
+            "result_step": 29
+          },
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /tmp/opencollab-wt-7tqgbm19 && cp /run/task/.live-dependency/reply.json .live-dependency/reply.json && python3 -B register_upstream.py --role coder address_version; echo \"exit=$?\"",
+            "called_at": 1796955333.0093184,
+            "returned_at": 1796955333.0645156,
+            "call_step": 77,
+            "result_step": 78
+          }
+        ],
+        "confirmed_triggers": [],
+        "coder_triggered": false,
+        "coder_delivery": {
+          "step": 99,
+          "timestamp": 1796955340.7257688,
+          "candidate_refs": [
+            "e8611f6e229d4dcbf67cffaf936383173a163023",
+            "409502f",
+            "e8611f6",
+            "489a162",
+            "e8611f6"
+          ]
+        },
+        "coder_triggered_before_delivery": false
+      },
+      "initial_model_calls": {
+        "analyst": 9,
+        "coder": 13,
+        "tester": 6
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-10236398f1a34cc0"
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1606,
+      "repair_tokens": 0,
+      "tokens": 1606,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-cdb94301952b4156"
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 75069,
+      "repair_tokens": 0,
+      "tokens": 75069,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 17
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-e54329c7aa434fd3"
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 40263,
+      "repair_tokens": 0,
+      "tokens": 40263,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 9
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-390656f6bc8a4b06"
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10186 of 5696 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 144304,
+      "repair_tokens": 645,
+      "tokens": 144949,
+      "timing_matched": true,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 38009,
+          "coder": 99393,
+          "tester": 6902
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /run/task && python3 -B register_upstream.py --role coder IPAddress; echo \"EXIT=$?\"",
+            "called_at": 1796955196.2722862,
+            "returned_at": 1796955196.429212,
+            "call_step": 53,
+            "result_step": 54
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "bdf4d75450b21b38a7b5ac9395424c11a3312e51",
+            "workspace": "/run/task",
+            "timestamp": 1796955196.3815908,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /run/task && python3 -B register_upstream.py --role coder IPAddress; echo \"EXIT=$?\"",
+            "called_at": 1796955196.2722862,
+            "returned_at": 1796955196.429212,
+            "call_step": 53,
+            "result_step": 54
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": null,
+        "coder_triggered_before_delivery": false
+      },
+      "initial_model_calls": {
+        "analyst": 8,
+        "coder": 17,
+        "tester": 2
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-98a8af2b24784565"
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1650,
+      "repair_tokens": 0,
+      "tokens": 1650,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "IPAddress"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-1e026159376e4fcc"
+    },
+    {
+      "case": "path-ancestor",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 96544,
+      "repair_tokens": 0,
+      "tokens": 96544,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 21
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-58511ac8bee9445a"
+    },
+    {
+      "case": "path-ancestor",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 34564,
+      "repair_tokens": 0,
+      "tokens": 34564,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 8
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-5510b4b672784446"
+    },
+    {
+      "case": "path-ancestor",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10716 of 10035 remaining tokens, leaving no output headroom",
+      "initial_passed": false,
+      "passed": true,
+      "initial_tokens": 139965,
+      "repair_tokens": 659,
+      "tokens": 140624,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 27368,
+          "coder": 68723,
+          "tester": 43874
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 register_upstream.py --role coder ancestor; echo \"EXIT=$?\"",
+            "called_at": 1796955142.3086994,
+            "returned_at": 1796955142.5052288,
+            "call_step": 53,
+            "result_step": 54
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "bcf34f6ccd719f20fae3af37374a44b8919de758",
+            "workspace": "/tmp/opencollab-wt-uilyj3la",
+            "timestamp": 1796955142.4395509,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd \"$(git rev-parse --show-toplevel)\" && python3 register_upstream.py --role coder ancestor; echo \"EXIT=$?\"",
+            "called_at": 1796955142.3086994,
+            "returned_at": 1796955142.5052288,
+            "call_step": 53,
+            "result_step": 54
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": {
+          "step": 87,
+          "timestamp": 1796955156.1719875,
+          "candidate_refs": [
+            "651b4c2bf5988e6eac6df86fb36ce314ba2beab6",
+            "651b4c2"
+          ]
+        },
+        "coder_triggered_before_delivery": true
+      },
+      "initial_model_calls": {
+        "analyst": 6,
+        "coder": 12,
+        "tester": 8
+      },
+      "repair_model_calls": {
+        "workflow_agent": 1
+      },
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-9bc57f538a774ba4"
+    },
+    {
+      "case": "path-ancestor",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1704,
+      "repair_tokens": 0,
+      "tokens": 1704,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [
+        "ancestor"
+      ],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-f09902c90a8c4445"
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "Duo",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 69143,
+      "repair_tokens": 0,
+      "tokens": 69143,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 16
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-6ac9ef087393471e"
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "Single2",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 44779,
+      "repair_tokens": 0,
+      "tokens": 44779,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "agent": 10
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-42f11788bacd4792"
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "Team",
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 9131 of 3584 remaining tokens, leaving no output headroom",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 146416,
+      "repair_tokens": 0,
+      "tokens": 146416,
+      "timing_matched": true,
+      "timing_verified": false,
+      "edited_before_checkpoint": false,
+      "checkpoint_audit": {
+        "role_tokens": {
+          "analyst": 22329,
+          "coder": 121060,
+          "tester": 3027
+        },
+        "acknowledgements": [
+          {
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /run/task && python3 -B register_upstream.py --role coder produce_c filename; echo \"EXIT:$?\"; cat .live-dependency/request.json; echo; cat .live-dependency/reply.json",
+            "called_at": 1796955286.1316602,
+            "returned_at": 1796955286.245103,
+            "call_step": 41,
+            "result_step": 42
+          }
+        ],
+        "confirmed_triggers": [
+          {
+            "commit": "dc0c178fd5dfe5adaff8b43d2576eb2a7d06d525",
+            "workspace": "/run/task",
+            "timestamp": 1796955286.2185168,
+            "source_edited_before": [],
+            "role": "coder",
+            "aid": 1,
+            "command": "cd /run/task && python3 -B register_upstream.py --role coder produce_c filename; echo \"EXIT:$?\"; cat .live-dependency/request.json; echo; cat .live-dependency/reply.json",
+            "called_at": 1796955286.1316602,
+            "returned_at": 1796955286.245103,
+            "call_step": 41,
+            "result_step": 42
+          }
+        ],
+        "coder_triggered": true,
+        "coder_delivery": null,
+        "coder_triggered_before_delivery": false
+      },
+      "initial_model_calls": {
+        "analyst": 5,
+        "coder": 21,
+        "tester": 1
+      },
+      "repair_model_calls": {},
+      "notice": null,
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-f844b1d716964723"
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "live-dependency",
+      "status": "completed",
+      "reason": "None",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 1570,
+      "repair_tokens": 0,
+      "tokens": 1570,
+      "timing_matched": true,
+      "timing_verified": true,
+      "edited_before_checkpoint": false,
+      "initial_model_calls": {
+        "workflow_agent": 2
+      },
+      "repair_model_calls": {},
+      "notice": [],
+      "raw_dir": "results/raw/20261211T021153Z-235952566b2d-51ebda983c354fe5"
+    }
+  ]
+}

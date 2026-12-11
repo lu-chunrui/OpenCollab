@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-e56b9bde38a54614",
+  "entry": "main_experiment/run_live_dependency.py",
+  "case": "edge-behavior-upper-limit",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:03+00:00",
+  "finished_at": "2026-12-10T16:01:59+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11322 of 7406 remaining tokens, leaving no output headroom",
+  "tokens": 133172,
+  "api_tokens": null,
+  "elapsed_s": 42.902,
+  "wall_elapsed_s": 58.318,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-e56b9bde38a54614",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

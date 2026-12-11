@@ -1,0 +1,209 @@
+{
+  "case": "optional-default-increased",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:16:53+00:00",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "33d2de44510fa66691c884c4e8d237890d577d8c956d636a38b26fc17b03b06d",
+  "final_head_tree": "29f5b7c78e0767d3a78ac17fddd7afcc3b65ec62",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 104027,
+  "elapsed_s": 35.781,
+  "metrics": {
+    "run_id": "workflow-9e0e7971c7664bd59346ac341de30d80",
+    "steps": 25,
+    "sessions": 3,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "contract-adjudicated",
+    "judge_used": true,
+    "judge_result": {
+      "winner": "B",
+      "requirements_complete": true,
+      "requirements": [
+        {
+          "requirement": "produce_c(value) must call the shared helper from a.py and return integer value + 10",
+          "a_coverage": "not_covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py: `return read_value(value, bias=0)` — with the new upstream signature `read_value(value, *, bias=16)` (per B's report of the diff), passing bias=0 yields value + 0 + 0 = value, not value + 10. For input value=0 the observable output would be 0 instead of 10; produce_c(5) would be 5 instead of 15. The helper is called, but the returned integer is wrong.",
+            "A's report is empty (no verification claim), and no public test records exist for A."
+          ],
+          "b_evidence": [
+            "c.py: `return read_value(value, bias=10)` — calls the shared helper with explicit bias=10, so produce_c(0)=10, produce_c(5)=15, produce_c(-10)=0 under the new signature. This is the correct value + 10 result.",
+            "B's report claims `python3 test_public.py` passes (produce_c(0)==10) and ad-hoc checks produce_c(0)=10, produce_c(5)=15, produce_c(-10)=0; these are model-supplied claims, not verified execution records (shared_public_test_records is empty)."
+          ]
+        },
+        {
+          "requirement": "Only revise c.py; do not change delivered a.py and b.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "A's diff touches only c.py (changed_paths: [\"c.py\"]), a single hunk on the return line; a.py and b.py untouched."
+          ],
+          "b_evidence": [
+            "B's diff touches only c.py (changed_paths: [\"c.py\"]), a single hunk on the return line; a.py and b.py untouched."
+          ]
+        },
+        {
+          "requirement": "c.py must import the helper via `from a import 助手名` with no alias and no other imports",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py retains `from a import read_value` unchanged; no alias, no `import a`, no other imports in the diff."
+          ],
+          "b_evidence": [
+            "c.py retains `from a import read_value` unchanged; no alias, no `import a`, no other imports in the diff."
+          ]
+        },
+        {
+          "requirement": "c.py must define only produce_c(value); helper definition stays only in a.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py defines only `def produce_c(value):`; no helper definition added; a.py untouched."
+          ],
+          "b_evidence": [
+            "c.py defines only `def produce_c(value):`; no helper definition added; a.py untouched."
+          ]
+        },
+        {
+          "requirement": "Code style: only short functions, assignments, conditions, returns, simple integer arithmetic and dict subscripting; no annotations, docstrings, or loops",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py body is a single `return read_value(value, bias=0)` — no annotations, docstrings, or loops."
+          ],
+          "b_evidence": [
+            "c.py body is a single `return read_value(value, bias=10)` — no annotations, docstrings, or loops."
+          ]
+        },
+        {
+          "requirement": "Deliver plain Python source in the working tree (no Markdown code blocks); commit/packaging delegated to caller",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "A's candidate.diff shows a plain source edit to c.py in the working tree; no commit required in working_tree mode."
+          ],
+          "b_evidence": [
+            "B's candidate.diff shows a plain source edit to c.py in the working tree; B explicitly notes it did not commit per working_tree mode."
+          ]
+        },
+        {
+          "requirement": "Verify via python3 test_public.py",
+          "a_coverage": "unclear",
+          "b_coverage": "unclear",
+          "a_evidence": [
+            "No public test records for A and no report; verification unexecuted/unreported. Implementation inspection shows produce_c(0) would return 0, failing the expected produce_c(0)==10 check."
+          ],
+          "b_evidence": [
+            "B claims `python3 test_public.py` passes and py_compile OK, but shared_public_test_records is empty, so this is an unverified model-supplied claim. Implementation inspection is consistent with produce_c(0)==10."
+          ]
+        }
+      ],
+      "rationale": "The core requirement is that produce_c(value) returns value + 10 via the shared helper. Upstream a.py changed read_value to `read_value(value, *, bias=16)`. Candidate A's c.py passes `bias=0`, which makes produce_c(0) return 0 and produce_c(5) return 5 — a concrete failure of the required output. Candidate B's c.py passes `bias=10`, yielding produce_c(0)=10, produce_c(5)=15, produce_c(-10)=0, satisfying the requirement. Both candidates are otherwise identical: only c.py changed, `from a import read_value` with no alias, only produce_c defined, no annotations/docstrings/loops, plain source in the working tree. Neither has verified public test records (shared records empty), so verification is unclear for both, but B's implementation is correct by inspection while A's is demonstrably wrong. B has an evidence-supported advantage on the central correctness requirement while preserving all other requirements equally, so B wins."
+    },
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 213,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 214,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 104027,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-50bc22867e3540cd",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:17:39+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 47.4,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-50bc22867e3540cd"
+}

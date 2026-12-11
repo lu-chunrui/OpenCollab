@@ -1,0 +1,32 @@
+diff --git a/a.py b/a.py
+index a2e6a9e..0b3bb3d 100644
+--- a/a.py
++++ b/a.py
+@@ -1,2 +1,6 @@
+-def evolve(name, score, updated):
+-    return {'name': name, 'score': updated}
++from dataclasses import make_dataclass, replace as clone, asdict
++
++
++def replace(name, original_score, *, score):
++    Entry = make_dataclass('Entry', ['name', 'score'], frozen=True)
++    return asdict(clone(Entry(name, original_score), score=score))
+diff --git a/b.py b/b.py
+index b9b4d25..0c7cde8 100644
+--- a/b.py
++++ b/b.py
+@@ -1 +1 @@
+-from a import evolve
++from a import replace
+diff --git a/c.py b/c.py
+index 6647553..6779380 100644
+--- a/c.py
++++ b/c.py
+@@ -1,5 +1,5 @@
+-from a import evolve
++from a import replace
+ 
+ 
+ def produce_c(name, score, updated):
+-    return evolve(name, score, updated)
++    return replace(name, score, score=updated)

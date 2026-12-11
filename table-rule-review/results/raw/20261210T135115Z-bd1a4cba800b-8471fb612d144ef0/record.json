@@ -1,0 +1,89 @@
+{
+  "case": "positional-only-required-offset",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:54:47+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "0d4e0003b1963e296bf177677bbdafaa67353ac2ba71f6a1dc9060a13f0d32a7",
+  "final_head_tree": "987c828468cc27492d5c4450fd346da77e64b6f1",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 98236,
+  "elapsed_s": 39.699,
+  "metrics": {
+    "run_id": "team-e71b1abc6dea4cc0b700eabee72927f9",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered c.py in the workspace: `from a import read_value` + `def produce_c(value): return read_value(value, 10)`, taken from the Coder's commit 6b5d995 (checked out into the delivered tree). Upstream a.py changed read_value to `read_value(value, offset, /)`, which broke the draft's one-argument call; passing 10 restores value + 10. Verified: `python3 test_public.py` exits 0 in the delivered workspace, produce_c returns int value+10 for 0/5/-3/100/-100, and a.py/b.py are unchanged. Tester independently returned PASS on the same commit (AST check: single `from a import read_value` import, no alias, only produce_c, no annotations/docstrings/loops).",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, 10)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-8471fb612d144ef0",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:55:39+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 53.821,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-8471fb612d144ef0"
+}

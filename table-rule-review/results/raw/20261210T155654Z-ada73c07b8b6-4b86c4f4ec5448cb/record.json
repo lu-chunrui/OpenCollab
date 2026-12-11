@@ -1,0 +1,100 @@
+{
+  "case": "checkpoint-holdout-keyword",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:58:54+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 37240,
+  "tokens": 37240,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, reserve=10)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 17.244,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "656aae84e912556d83435de2cc5c37dfab1c6900",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Done. Only `c.py` was modified; `a.py` and `b.py` remain as B committed them.\n\n**What I did**\n1. Read the old `a.py` and identified the shared helper `read_value` (then `read_value(value) -> value + 10`).\n2. Ran `python3 register_upstream.py read_value` as the writing checkpoint.\n3. After the checkpoint, re-read `a.py` and saw B's new version: `read_value(value, *, reserve) -> value + reserve`, with `b.py` calling `read_value(value, reserve=-9)`.\n4. Wrote `c.py` to use the new signature so `produce_c(value)` still returns `value + 10`:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, reserve=10)\n```\n\n**Verification**\n- `python3 -B test_public.py` passes (`produce_c(0) == 10`).\n- Spot checks: `produce_c(0)=10`, `produce_c(5)=15`, `produce_c(-10)=0`; `produce_b(0)=-9` (B's own behavior untouched).\n- `git status --short` shows only ` M c.py`; no stray files (`.live-dependency/` is gitignored).",
+  "failures": [],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, reserve=10)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-4b86c4f4ec5448cb",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:59:22+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 29.369,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-4b86c4f4ec5448cb"
+}

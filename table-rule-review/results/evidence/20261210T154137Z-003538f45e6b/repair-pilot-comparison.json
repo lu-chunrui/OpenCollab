@@ -1,0 +1,314 @@
+{
+  "baseline": "20261210T153308Z-35f034c7d7c6",
+  "pilot_batch": "20261210T154137Z-003538f45e6b",
+  "pilot": {
+    "totals": {
+      "cases": 9,
+      "old_passed": 0,
+      "draft_passed": 2,
+      "final_passed": 8,
+      "old_mean_tokens": 1755.22,
+      "new_mean_tokens": 2440.89,
+      "mean_delta_tokens": 685.67,
+      "repairs": 7,
+      "repairs_passed": 6,
+      "repair_regressions": [],
+      "total_repair_tokens": 6176,
+      "mean_tokens_per_repair": 882.29,
+      "notified": 9,
+      "passed_when_notified": 8,
+      "passed_without_notice": 0,
+      "gains": [
+        "checkpoint-holdout-negative-tail",
+        "checkpoint-holdout-two-helpers",
+        "dual-dependency-both-changed",
+        "dual-dependency-uplift",
+        "edge-behavior-minus-two",
+        "edge-behavior-upper-limit",
+        "rename-discount",
+        "rename-premium"
+      ],
+      "losses": [],
+      "remaining_failures": [
+        "checkpoint-holdout-window"
+      ]
+    },
+    "runs": [
+      {
+        "case": "checkpoint-holdout-negative-tail",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": true,
+        "old_tokens": 1723,
+        "new_tokens": 2584,
+        "repair_tokens": 861,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "input": -11,
+            "expected": -1,
+            "actual": -7
+          },
+          {
+            "input": -8,
+            "expected": 2,
+            "actual": -4
+          }
+        ],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-a04ee196b27546c9",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-42021857b5b3424f"
+      },
+      {
+        "case": "checkpoint-holdout-two-helpers",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": true,
+        "old_tokens": 1784,
+        "new_tokens": 2682,
+        "repair_tokens": 898,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "input": -11,
+            "expected": -1,
+            "actual": 5
+          },
+          {
+            "input": 0,
+            "expected": 10,
+            "actual": 16
+          },
+          {
+            "input": 11,
+            "expected": 21,
+            "actual": 27
+          }
+        ],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-409f94465fea445c",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-88bf63c8b3cf42fc"
+      },
+      {
+        "case": "checkpoint-holdout-window",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": false,
+        "old_tokens": 1726,
+        "new_tokens": 2605,
+        "repair_tokens": 884,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "input": 17,
+            "expected": 27,
+            "actual": 34
+          },
+          {
+            "input": 18,
+            "expected": 28,
+            "actual": 35
+          },
+          {
+            "input": 22,
+            "expected": 32,
+            "actual": 39
+          }
+        ],
+        "final_failures": [
+          {
+            "input": -11,
+            "expected": -1,
+            "actual": 9
+          },
+          {
+            "input": 0,
+            "expected": 10,
+            "actual": 20
+          },
+          {
+            "input": 11,
+            "expected": 21,
+            "actual": 31
+          },
+          {
+            "input": 16,
+            "expected": 26,
+            "actual": 36
+          },
+          {
+            "input": 17,
+            "expected": 27,
+            "actual": 30
+          },
+          {
+            "input": 18,
+            "expected": 28,
+            "actual": 31
+          },
+          {
+            "input": 22,
+            "expected": 32,
+            "actual": 35
+          },
+          {
+            "input": 23,
+            "expected": 33,
+            "actual": 43
+          },
+          {
+            "input": 24,
+            "expected": 34,
+            "actual": 44
+          }
+        ],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-377d887fca454227",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-72549aa11fd64b64"
+      },
+      {
+        "case": "dual-dependency-both-changed",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": true,
+        "old_tokens": 1784,
+        "new_tokens": 2682,
+        "repair_tokens": 898,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "input": -11,
+            "expected": -1,
+            "actual": 1
+          },
+          {
+            "input": 0,
+            "expected": 10,
+            "actual": 12
+          },
+          {
+            "input": 11,
+            "expected": 21,
+            "actual": 23
+          }
+        ],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-ac7fe1331a834b54",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-d148daf83b964638"
+      },
+      {
+        "case": "dual-dependency-uplift",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": true,
+        "final_passed": true,
+        "old_tokens": 1733,
+        "new_tokens": 1733,
+        "repair_tokens": 0,
+        "repair_attempted": false,
+        "initial_failures": [],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-65d6a746f02a4a58",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-90ee31b2b19f4d99"
+      },
+      {
+        "case": "edge-behavior-minus-two",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": true,
+        "old_tokens": 1723,
+        "new_tokens": 2565,
+        "repair_tokens": 842,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "input": -2,
+            "expected": 8,
+            "actual": 13
+          }
+        ],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-e5ac61644e684220",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-a22f8e12d1c64447"
+      },
+      {
+        "case": "edge-behavior-upper-limit",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": true,
+        "old_tokens": 1723,
+        "new_tokens": 2583,
+        "repair_tokens": 860,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "input": 12,
+            "expected": 22,
+            "actual": 30
+          },
+          {
+            "input": 13,
+            "expected": 23,
+            "actual": 31
+          }
+        ],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-41bbcbc991e94598",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-ab52eebb040c40ab"
+      },
+      {
+        "case": "rename-discount",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": false,
+        "final_passed": true,
+        "old_tokens": 1800,
+        "new_tokens": 2734,
+        "repair_tokens": 933,
+        "repair_attempted": true,
+        "initial_failures": [
+          {
+            "inputs": [
+              -11,
+              0,
+              11
+            ],
+            "error": "改变共享助手的返回值后，这些输入的 produce_c 返回值仍相同。请在对应的返回分支使用助手的计算结果。"
+          }
+        ],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-84b5b0c6b9a24390",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-94496f20070e4efb"
+      },
+      {
+        "case": "rename-premium",
+        "notified": true,
+        "timing_matched": true,
+        "old_passed": false,
+        "draft_passed": true,
+        "final_passed": true,
+        "old_tokens": 1801,
+        "new_tokens": 1800,
+        "repair_tokens": 0,
+        "repair_attempted": false,
+        "initial_failures": [],
+        "final_failures": [],
+        "old_record": "results/raw/20261210T153308Z-35f034c7d7c6-89fe667a68a1431e",
+        "new_record": "results/raw/20261210T154137Z-003538f45e6b-2d732b9f27834a06"
+      }
+    ]
+  }
+}

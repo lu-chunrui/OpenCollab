@@ -1,0 +1,59 @@
+{
+  "case": "eakmanrq__sqlframe__200",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:32:52+00:00",
+  "status": "failed",
+  "reason": "candidate source diff is unavailable",
+  "initial_tokens": 0,
+  "repair_tokens": 0,
+  "tokens": 0,
+  "initial_passed": false,
+  "passed": false,
+  "verification": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": false,
+  "events": [
+    {
+      "event": "manifest_committed",
+      "commit": "4204109dc562f57ed3312d5cfac97b3a5f7561a2",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "4204109dc562f57ed3312d5cfac97b3a5f7561a2"
+    }
+  ],
+  "repair": null,
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261210T163221Z-151fa3520fd9",
+  "run_id": "20261210T163221Z-151fa3520fd9-2cccc2c2e5f548f3",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-10T16:33:07+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 16.406,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "setup.py"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-2cccc2c2e5f548f3"
+}

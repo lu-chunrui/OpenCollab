@@ -1,0 +1,81 @@
+{
+  "case": "ip-v6-compress",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:12:48+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 1650,
+  "tokens": 1650,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import IPv6Address\n\n\ndef produce_c(text):\n    return IPv6Address(text).compressed\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import IPv6Address\n\n\ndef produce_c(text):\n    return IPv6Address(text).compressed\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "live-c",
+      "functions": [
+        "IPAddress"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "b1ba8c69adcd3550519f8fe931618e61ab62ec09",
+      "source_edited_before": [],
+      "registration_timestamp": null,
+      "commit_timestamp": 1796955184.2204542,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "live-c",
+      "commit": "b1ba8c69adcd3550519f8fe931618e61ab62ec09",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "IPAddress"
+      ]
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-1e026159376e4fcc",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:13:05+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 16.645,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-1e026159376e4fcc"
+}

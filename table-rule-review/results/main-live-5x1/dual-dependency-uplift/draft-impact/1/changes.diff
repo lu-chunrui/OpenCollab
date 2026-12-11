@@ -1,0 +1,9 @@
+--- a/c.py
++++ b/c.py
+@@ -2,4 +2,4 @@
+ 
+ 
+ def produce_c(value):
+-    return read_value(value) + bump(value) - (value + 1)
++    return read_value(value) + bump(value) - (value + 4)
+\ No newline at end of file

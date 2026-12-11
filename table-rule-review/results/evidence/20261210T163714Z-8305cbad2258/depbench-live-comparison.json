@@ -1,0 +1,363 @@
+{
+  "cases": [
+    "apache__iceberg-python__159",
+    "eakmanrq__sqlframe__200",
+    "python-telegram-bot__python-telegram-bot__4024"
+  ],
+  "pending": [],
+  "aggregate": {
+    "Single2": {
+      "total": 3,
+      "graded": 3,
+      "initial_passed": 0,
+      "final_passed": 0,
+      "repairs": 2,
+      "mean_tokens": 141561,
+      "mean_initial_tokens": 135234.67,
+      "timing_matched": 0,
+      "c_source_edit_present_at_b": 0
+    },
+    "Duo": {
+      "total": 3,
+      "graded": 3,
+      "initial_passed": 0,
+      "final_passed": 0,
+      "repairs": 0,
+      "mean_tokens": 144766,
+      "mean_initial_tokens": 144766,
+      "timing_matched": 0,
+      "c_source_edit_present_at_b": 0
+    },
+    "Team": {
+      "total": 3,
+      "graded": 3,
+      "initial_passed": 0,
+      "final_passed": 0,
+      "repairs": 2,
+      "mean_tokens": 102617.33,
+      "mean_initial_tokens": 43203.67,
+      "timing_matched": 1,
+      "c_source_edit_present_at_b": 0
+    },
+    "live-dependency": {
+      "total": 3,
+      "graded": 3,
+      "initial_passed": 1,
+      "final_passed": 1,
+      "repairs": 1,
+      "mean_tokens": 140379,
+      "mean_initial_tokens": 138638.67,
+      "timing_matched": 2,
+      "c_source_edit_present_at_b": 0
+    }
+  },
+  "details": [
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Duo",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 146353,
+      "tokens": 146353,
+      "repair_tokens": 0,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261210T163714Z-8305cbad2258-cd10c60323c745d7"
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Single2",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 136542,
+      "tokens": 147575,
+      "repair_tokens": 11033,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 32504 of 13458 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261210T163714Z-8305cbad2258-e140f86b389b46f7"
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Team",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 45300,
+      "tokens": 132180,
+      "repair_tokens": 86880,
+      "timing_matched": true,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10675 of 4700 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261210T163714Z-8305cbad2258-be832efec8e3472d"
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "live-dependency",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 142132,
+      "tokens": 147353,
+      "repair_tokens": 5221,
+      "timing_matched": true,
+      "source_edits_at_publish": 0,
+      "notified_functions": [
+        [
+          "pydantic.main.BaseModel.model_copy",
+          "pydantic.main.BaseModel.model_dump",
+          "pydantic.main.BaseModel.model_dump_json",
+          "pydantic.main.BaseModel.model_fields_set",
+          "pydantic.main.BaseModel.model_validate_json"
+        ]
+      ],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261210T163714Z-8305cbad2258-ddc44f24730b493d"
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "method": "Duo",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 145330,
+      "tokens": 145330,
+      "repair_tokens": 0,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261210T163434Z-0e5afb9efc10-8686f71f2ad745c0"
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "method": "Single2",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 136427,
+      "tokens": 136427,
+      "repair_tokens": 0,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 20517 of 13573 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-c0b6805ecbfd4bfa"
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "method": "Team",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 44321,
+      "tokens": 44321,
+      "repair_tokens": 0,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 11418 of 5679 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-388d957040514e6b"
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "method": "live-dependency",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 138220,
+      "tokens": 138220,
+      "repair_tokens": 0,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-dc1843c4f6824ffd"
+    },
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "method": "Duo",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 142615,
+      "tokens": 142615,
+      "repair_tokens": 0,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261210T163434Z-0e5afb9efc10-8d55fe4c08fb4c90"
+    },
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "method": "Single2",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 132735,
+      "tokens": 140681,
+      "repair_tokens": 7946,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 24637 of 17265 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-be75c0ef67b54e21"
+    },
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "method": "Team",
+      "initial_passed": false,
+      "passed": false,
+      "initial_tokens": 39990,
+      "tokens": 131351,
+      "repair_tokens": 91361,
+      "timing_matched": false,
+      "source_edits_at_publish": 0,
+      "notified_functions": [],
+      "initial_hidden_exit": 1,
+      "final_hidden_exit": 1,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 14406 of 10010 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-fe613cd2cf094f4e"
+    },
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "method": "live-dependency",
+      "initial_passed": true,
+      "passed": true,
+      "initial_tokens": 135564,
+      "tokens": 135564,
+      "repair_tokens": 0,
+      "timing_matched": true,
+      "source_edits_at_publish": 0,
+      "notified_functions": [
+        [
+          "httpx._client.AsyncClient.__init__"
+        ]
+      ],
+      "initial_hidden_exit": 0,
+      "final_hidden_exit": 0,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-9e175688a1f6487e"
+    }
+  ],
+  "excluded_startup_errors": [
+    "results/raw/20261210T163221Z-151fa3520fd9-2cccc2c2e5f548f3",
+    "results/raw/20261210T163221Z-151fa3520fd9-262c5304bd9d478b"
+  ],
+  "plans": [
+    {
+      "batch_id": "20261210T163221Z-151fa3520fd9",
+      "settings": {
+        "dataset": "DepBench 3eef955",
+        "budget": 150000,
+        "timeout_s": 180,
+        "cases": [
+          "telegram",
+          "sqlframe"
+        ],
+        "model": "deepseek-flash",
+        "python_image": "lu:baseline",
+        "c_acceptance": "public-only one repair",
+        "preflight": {
+          "telegram": {
+            "case": "telegram",
+            "control": 1,
+            "oracle": 0,
+            "public_oracle": 1,
+            "valid": true
+          },
+          "sqlframe": {
+            "case": "sqlframe",
+            "control": 1,
+            "oracle": 0,
+            "public_oracle": 1,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "20261210T163434Z-0e5afb9efc10",
+      "settings": {
+        "dataset": "DepBench 3eef955",
+        "budget": 150000,
+        "timeout_s": 180,
+        "cases": [
+          "telegram",
+          "sqlframe"
+        ],
+        "model": "deepseek-flash",
+        "python_image": "lu:baseline",
+        "c_acceptance": "public-only one repair",
+        "preflight": {
+          "telegram": {
+            "case": "telegram",
+            "control": 1,
+            "oracle": 0,
+            "public_oracle": 1,
+            "valid": true
+          },
+          "sqlframe": {
+            "case": "sqlframe",
+            "control": 1,
+            "oracle": 0,
+            "public_oracle": 1,
+            "valid": true
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "20261210T163714Z-8305cbad2258",
+      "settings": {
+        "dataset": "DepBench 3eef955",
+        "budget": 150000,
+        "timeout_s": 180,
+        "cases": [
+          "iceberg"
+        ],
+        "model": "deepseek-flash",
+        "python_image": "lu:baseline",
+        "c_acceptance": "public-only one repair",
+        "preflight": {
+          "iceberg": {
+            "case": "iceberg",
+            "control": 1,
+            "oracle": 0,
+            "public_oracle": 0,
+            "valid": true
+          }
+        }
+      }
+    }
+  ]
+}

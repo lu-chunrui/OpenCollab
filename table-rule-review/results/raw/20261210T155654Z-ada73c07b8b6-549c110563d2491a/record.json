@@ -1,0 +1,144 @@
+{
+  "case": "required-keyword-surcharge",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:58:45+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12485 of 8105 remaining tokens, leaving no output headroom",
+  "initial_tokens": 118959,
+  "tokens": 119725,
+  "verification": {
+    "initial_code": "",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "error": "本轮没有交出可验收的 c.py。"
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 766,
+    "repair_role": "team-coder-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 40.889,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "c",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "c",
+      "commit": "a245b0b0aa53321080cb21f2675c44f966a092f5",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "2d8cf5296cef1247392eeb37c89d6e21d2aa22fc",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "team-coder-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "team-coder-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "B has published a new upstream: `read_value(value, *, surcharge)` — so `produce_c` must pass `surcharge=10` to get value+10. The Coder's uncommitted edit was actually correct in intent. Let me inspect B's commits.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentFailure",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, surcharge=10)",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-549c110563d2491a",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:59:38+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 54.998,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-549c110563d2491a"
+}

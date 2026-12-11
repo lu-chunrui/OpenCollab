@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T020834Z-5c8385727cb7",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "created_at": "2026-12-11T02:08:34+00:00",
+  "settings": {
+    "dataset": "PyMigBench v2.2.0 small-workspace replays",
+    "team_seat_budget": "shared",
+    "budget": 150000,
+    "timeout_s": 180,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "per_case": {
+      "path-ancestor": {
+        "source": "unipath__pathlib__studentenportal@web__4842cff0",
+        "affected": true,
+        "old": "ancestor",
+        "new": "parents"
+      },
+      "ip-network-mask": {
+        "source": "ipaddr__ipaddress__google@capirca__eb768ea7",
+        "affected": true,
+        "old": "IPNetwork",
+        "new": "ip_network"
+      },
+      "ip-network-address": {
+        "source": "ipaddr__ipaddress__google@capirca__eb768ea7",
+        "affected": true,
+        "old": "network",
+        "new": "network_address"
+      },
+      "ip-interface-host": {
+        "source": "ipaddr__ipaddress__reannz@faucet__4a23ef8e",
+        "affected": true,
+        "old": "IPNetwork",
+        "new": "ip_interface"
+      },
+      "ip-broadcast": {
+        "source": "ipaddr__ipaddress__reannz@faucet__4a23ef8e",
+        "affected": true,
+        "old": "broadcast",
+        "new": "broadcast_address"
+      },
+      "ip-v6-compress": {
+        "source": "ipaddr__ipaddress__rvojcik@rtapi__2c25c053",
+        "affected": true,
+        "old": "IPAddress",
+        "new": "IPv6Address"
+      },
+      "data-class-constructor": {
+        "source": "attrs__dataclasses__aiortc@aiortc__270edaf4",
+        "affected": true,
+        "old": "s",
+        "new": "dataclass"
+      },
+      "data-class-replace": {
+        "source": "attrs__dataclasses__keepsafe@aiohttp__e51fb1ff",
+        "affected": true,
+        "old": "evolve",
+        "new": "replace"
+      },
+      "data-class-factory": {
+        "source": "attrs__dataclasses__project-alice-assistant@projectalice__f1fe8cb8",
+        "affected": true,
+        "old": "Factory",
+        "new": "field"
+      },
+      "csv-writer-text": {
+        "source": "unicodecsv__csv__cfpb@cfgov-refresh__b4beec37",
+        "affected": true,
+        "old": "writer",
+        "new": "writer"
+      },
+      "csv-dictreader-text": {
+        "source": "unicodecsv__csv__cfpb@cfgov-refresh__b4beec37",
+        "affected": true,
+        "old": "DictReader",
+        "new": "DictReader"
+      },
+      "csv-sniffer-text": {
+        "source": "unicodecsv__csv__seed-platform@seed__119ba4b7",
+        "affected": true,
+        "old": "Sniffer",
+        "new": "Sniffer"
+      },
+      "path-unaffected-name": {
+        "source": "unipath__pathlib__studentenportal@web__4842cff0",
+        "affected": false,
+        "old": "ancestor",
+        "new": "parents"
+      },
+      "ip-unaffected-version": {
+        "source": "ipaddr__ipaddress__google@capirca__eb768ea7",
+        "affected": false,
+        "old": "IPNetwork",
+        "new": "ip_network"
+      },
+      "data-class-unaffected-title": {
+        "source": "attrs__dataclasses__keepsafe@aiohttp__e51fb1ff",
+        "affected": false,
+        "old": "evolve",
+        "new": "replace"
+      },
+      "csv-unaffected-rows": {
+        "source": "unicodecsv__csv__cfpb@cfgov-refresh__b4beec37",
+        "affected": false,
+        "old": "writer",
+        "new": "writer"
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "path-ancestor",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "path-ancestor",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "path-ancestor",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "path-ancestor",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-mask",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-address",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-address",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-address",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "ip-network-address",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "ip-interface-host",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "ip-broadcast",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "ip-v6-compress",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-constructor",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-replace",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-replace",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-replace",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-replace",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-factory",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-factory",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-factory",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-factory",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "csv-writer-text",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "csv-dictreader-text",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "csv-sniffer-text",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "path-unaffected-name",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "ip-unaffected-version",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "data-class-unaffected-title",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "csv-unaffected-rows",
+      "method": "live-dependency",
+      "repeat": 1
+    }
+  ]
+}

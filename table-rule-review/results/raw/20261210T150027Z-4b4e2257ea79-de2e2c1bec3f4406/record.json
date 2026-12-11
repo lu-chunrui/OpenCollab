@@ -1,0 +1,108 @@
+{
+  "case": "unrelated-bump-required-keyword",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:05:01+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11475 of 6392 remaining tokens, leaving no output headroom",
+  "tokens": 130063,
+  "elapsed_s": 50.996,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "c",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "c",
+      "commit": "881ee07a53c298f44e849b365d4a1d63251fd139",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "1b43fee8d9fc6242338df26f25483047b4150d5a",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Diagnosed the workspace: a.py provides read_value(value) -> value+10; c.py is empty and must be `from a import read_value` + `def produce_c(value): return read_value(value)`. Ran the required C-role checkpoint (register_upstream.py --role c read_value) successfully. Sent the Coder the exact c.py content and commit instructions (c.py only, leave a.py/b.py to B), and asked the Tester to prepare verification (public test, multiple inputs, static import/constraint checks, a.py/b.py integrity). Waiting for the Coder's commit sha to check out and for the Tester's results.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentFailure",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-de2e2c1bec3f4406",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:06:01+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 62.527,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-de2e2c1bec3f4406"
+}

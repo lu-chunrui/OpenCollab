@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T163434Z-0e5afb9efc10",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "created_at": "2026-12-10T16:34:34+00:00",
+  "settings": {
+    "dataset": "DepBench 3eef955",
+    "budget": 150000,
+    "timeout_s": 180,
+    "cases": [
+      "telegram",
+      "sqlframe"
+    ],
+    "model": "deepseek-flash",
+    "python_image": "lu:baseline",
+    "c_acceptance": "public-only one repair",
+    "preflight": {
+      "telegram": {
+        "case": "telegram",
+        "control": 1,
+        "oracle": 0,
+        "public_oracle": 1,
+        "valid": true
+      },
+      "sqlframe": {
+        "case": "sqlframe",
+        "control": 1,
+        "oracle": 0,
+        "public_oracle": 1,
+        "valid": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "method": "Duo",
+      "repeat": 1
+    }
+  ]
+}

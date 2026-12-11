@@ -1,0 +1,23 @@
+{
+  "case": "branch-equivalent-negative",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unavailable",
+      "basis": "no verified pair of draft and final source in this record"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture"
+    }
+  },
+  "record": {
+    "case": "branch-equivalent-negative",
+    "arm": "Team",
+    "repeat": 1,
+    "passed": true,
+    "status": "正常结束",
+    "tokens": 109766
+  }
+}

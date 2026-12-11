@@ -1,0 +1,99 @@
+{
+  "case": "edge-behavior-outliers",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:55:19+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "1245d634fc11d269aa02d4b44ffc5c2d822f6fa2b6860d066cf094b1b202a138",
+  "final_head_tree": "dc6f27f3f40db342cb3a0585854ad6e9f381a77d",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 42949,
+  "elapsed_s": 17.682,
+  "metrics": {
+    "run_id": "agent-9328300d0d634633aecfac52f50be674",
+    "steps": 10,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "I revised `c.py` to stay compatible with the updated `a.py`.\n\n**What changed and why:** The upstream `read_value` now returns `value + 4` when `value < -2 or value > 15`, and `value + 10` otherwise. The old draft simply returned `read_value(value)`, so it produced `value + 4` for out-of-range inputs instead of the required `value + 10`.\n\n**Final `c.py`:**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    extra = 6 if value < -2 or value > 15 else 0\n    return read_value(value) + extra\n```\n\nIt still imports the shared helper directly with `from a import read_value` (no alias), defines only `produce_c`, and uses only assignments, a conditional expression, simple integer arithmetic, and a return — no annotations, docstrings, or loops. `a.py` and `b.py` are untouched.\n\n**Verification:**\n- `python3 test_public.py` passes (`produce_c(0) == 10`).\n- Checked values `-1000, -100, -10, -3, -2, -1, 0, 1, 7, 14, 15, 16, 17, 100, 1000`: all return an `int` equal to `value + 10`, including the boundary cases `-2` and `15`.\n- `git status --short` shows only `c.py` modified; the `__pycache__` artifact was removed.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    extra = 6 if value < -2 or value > 15 else 0\n    return read_value(value) + extra\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-33c851238f2749d7",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:55:49+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 30.273,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-33c851238f2749d7"
+}

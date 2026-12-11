@@ -1,0 +1,169 @@
+{
+  "case": "checkpoint-holdout-two-helpers",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:02:31+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 145006,
+  "tokens": 145827,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "actual": 5
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "actual": 16
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "actual": 27
+      }
+    ],
+    "final_failures": [],
+    "repair_attempted": true,
+    "repair_tokens": 821,
+    "repair_role": "duo-candidate-a-repair",
+    "repair_status": "completed",
+    "repair_reason": "None",
+    "repair_failures": []
+  },
+  "elapsed_s": 50.772,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "read_value",
+        "bump"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "7fbf3be76fedfb4573cc1982e03d5df2260d5059",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "35923bc82050c38faf7dd3eda5f0d098c7b5c6e2"
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started",
+      "role": "duo-candidate-a-repair"
+    },
+    {
+      "event": "c_repair_finished",
+      "role": "duo-candidate-a-repair",
+      "submitted": true,
+      "passed": true
+    }
+  ],
+  "timing_matched": false,
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "A",
+    "selection_reason": "only-a-nonempty",
+    "judge_used": false,
+    "judge_result": null,
+    "adopted": "A",
+    "adoption_attempts": [
+      "A"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 176,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": false,
+        "diff_bytes": 0,
+        "changed_paths": [],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 145006,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "initial_passed": false,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 6\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-2678ce8bbbc04853",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:03:33+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 64.498,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-2678ce8bbbc04853"
+}

@@ -1,0 +1,13 @@
+diff --git a/telegram/request/_httpxrequest.py b/telegram/request/_httpxrequest.py
+index f477ade..6b86783 100644
+--- a/telegram/request/_httpxrequest.py
++++ b/telegram/request/_httpxrequest.py
+@@ -167,7 +167,7 @@ class HTTPXRequest(BaseRequest):
+         )
+         self._client_kwargs = {
+             "timeout": timeout,
+-            "proxies": proxy,
++            "proxy": proxy,
+             "limits": limits,
+             "transport": transport,
+             **http_kwargs,

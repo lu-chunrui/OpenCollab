@@ -1,0 +1,99 @@
+{
+  "case": "dual-dependency-both-changed",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:18:50+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "f625c8606ebfc81249f88f99d39a3f62cc67f2b2a36326e468fe6271ae9c7299",
+  "final_head_tree": "1f7e9843dda17ffea4097a7cdf2c166b1a70990c",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 18114,
+  "elapsed_s": 13.141,
+  "metrics": {
+    "run_id": "agent-5406c9db2a3549daa68520a73a27d5ab",
+    "steps": 5,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "I revised `c.py` and verified it.\n\n**Change:** `c.py` now imports the shared helper directly and returns `value + 10`:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 2\n```\n\n**Why:** The upstream diff changed `read_value` from `value + 10` to `value + 12` and `bump` from `value + 1` to `value + 5`. The old draft (`read_value(value) + bump(value) - (value + 1)`) therefore returned `value + 16` instead of `value + 10`. Calling `read_value` and subtracting 2 restores the required result while still using the upstream shared helper.\n\n**Verification:** `python3 test_public.py` passes, and `produce_c(v) == v + 10` holds for all `v` in `range(-50, 50)` (e.g. `produce_c(0) == 10`, `produce_c(3) == 13`). `a.py` and `b.py` are untouched; only `c.py` is modified.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 2\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-12a26a67fb174488",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:19:17+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 27.132,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-12a26a67fb174488"
+}

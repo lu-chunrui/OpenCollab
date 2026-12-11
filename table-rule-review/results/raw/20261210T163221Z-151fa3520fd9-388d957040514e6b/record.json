@@ -1,0 +1,59 @@
+{
+  "case": "eakmanrq__sqlframe__200",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:33:07+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11418 of 5679 remaining tokens, leaving no output headroom",
+  "initial_tokens": 44321,
+  "repair_tokens": 0,
+  "tokens": 44321,
+  "initial_passed": false,
+  "passed": false,
+  "verification": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": false,
+  "events": [
+    {
+      "event": "manifest_committed",
+      "commit": "c17e43f2fd18d93bf9a143d5a32799f36ceb605e",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "c17e43f2fd18d93bf9a143d5a32799f36ceb605e"
+    }
+  ],
+  "repair": null,
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261210T163221Z-151fa3520fd9",
+  "run_id": "20261210T163221Z-151fa3520fd9-388d957040514e6b",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-10T16:33:38+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 32.193,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "setup.py"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-388d957040514e6b"
+}

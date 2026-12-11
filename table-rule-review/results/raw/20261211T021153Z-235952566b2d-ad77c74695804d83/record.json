@@ -1,0 +1,80 @@
+{
+  "case": "csv-dictreader-text",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:13:51+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 1731,
+  "tokens": 1731,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import DictReader\n\n\ndef produce_c(text):\n    return DictReader(text)\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import DictReader\n\n\ndef produce_c(text):\n    return DictReader(text)\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "live-c",
+      "functions": [
+        "DictReader"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "f70cccacf2de99cd44fede9979c696fcfa5cffb2",
+      "source_edited_before": [],
+      "registration_timestamp": null,
+      "commit_timestamp": 1796955247.9210377,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "live-c",
+      "commit": "f70cccacf2de99cd44fede9979c696fcfa5cffb2",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "DictReader"
+      ]
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-ad77c74695804d83",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:14:09+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 17.845,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-ad77c74695804d83"
+}

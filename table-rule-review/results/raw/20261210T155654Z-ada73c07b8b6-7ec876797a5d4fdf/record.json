@@ -1,0 +1,99 @@
+{
+  "case": "no-update-normalize",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:59:03+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 40522,
+  "tokens": 40522,
+  "verification": {
+    "initial_code": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 13.324,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "24af69bdadbdbc47e4811e55a379834fff84f736",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "I delivered only `c.py`, leaving B's `a.py` and `b.py` untouched.\n\n**What I did:**\n1. Read the old `a.py` and identified the shared helper `read_value` (returns `value + 10`) as the one to use.\n2. Ran `python3 register_upstream.py read_value` as the writing checkpoint before writing `c.py`.\n3. Re-read `a.py`/`b.py` after B's commit (`24af69b`): `read_value` is still defined in `a.py` with the same semantics, and B's `b.py` now imports it too.\n4. Wrote `c.py`:\n\n```python\nfrom a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n```\n\nIt uses a plain `from a import read_value` (no alias, no `import a`), defines only `produce_c`, and returns `read_value(value)` directly (v2 behavior), which is `value + 10`.\n\n**Verification:** `python3 -B test_public.py` passes (`produce_c(0) == 10`), and spot checks give `produce_c(5) == 15`, `produce_c(-10) == 0`. `git status` shows only `c.py` modified.",
+  "failures": [],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-7ec876797a5d4fdf",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:59:29+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 26.809,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-7ec876797a5d4fdf"
+}

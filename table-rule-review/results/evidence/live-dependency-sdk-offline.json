@@ -1,0 +1,148 @@
+{
+  "mode": "OpenCollab SDK, in-process mock transport",
+  "pilot_runs": {
+    "required-keyword": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "2039f66a29cfb9bd4faba435804f6fd26c58bb09",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": true
+    },
+    "b-only": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "2ef3b34d37e80d7fff6c17e845c2e2ff5b6159bf",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": []
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": false
+    }
+  },
+  "dataset_reference_validated": [
+    {
+      "case": "required-keyword",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "b-only",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "tracked": [
+        "bump",
+        "read_value"
+      ],
+      "changed_functions": [
+        "bump"
+      ]
+    },
+    {
+      "case": "return-shape-renormalize",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "b-only-identity",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "no-update-discount",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "format-only-parentheses",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "b-only-decrement",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    }
+  ]
+}

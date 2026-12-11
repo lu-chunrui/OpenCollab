@@ -30,6 +30,7 @@ class Case:
     breaks_draft: bool = False
     c_draft: str = C_DRAFT
     c_draft_task: str = "在 v2 中直接用 read_value(value) 的结果。"
+    rename_pairs: tuple[tuple[str, str], ...] = ()
 
 
 def upstream(body: str, *, signature="value", name="read_value", bump=1) -> str:
@@ -50,6 +51,7 @@ def rename(increment: int) -> Case:
         consumer("b", "read_current", "read_current(value)"),
         consumer("c", "read_current", f"read_current(value) + ({10 - increment})"),
         breaks_draft=True,
+        rename_pairs=(("read_value", "read_current"),),
     )
 
 
@@ -206,3 +208,40 @@ for name, task, v3 in (
     ("trailing-comma", "给 read_value 的参数列表加尾随逗号", A_V2.replace("read_value(value)", "read_value(value,)")),
 ):
     CASES[f"format-only-{name}"] = use_bump("format-only", f"{task}，保持两个函数行为不变。", 1, v3)
+
+
+# These inputs are used by the fixed-checkpoint runner after the workflow returns.
+CHECKPOINT_HOLDOUT_SAMPLES = (-113, -38, -20, -10, -3, 2, 8, 19, 21, 29, 41, 49, 103)
+CHECKPOINT_HOLDOUT_CASES = {
+    "checkpoint-holdout-keyword": required_keyword("reserve", -9),
+    "checkpoint-holdout-record": record_result(31, -12, "reserved", "base"),
+    "checkpoint-holdout-two-helpers": use_bump(
+        "dual-dependency", "让 bump 返回 value + 6，并让 read_value 返回 value + 16。",
+        6, upstream("return value + 16", bump=6),
+        c=consumer("c", "read_value, bump", "read_value(value) + bump(value) - (value + 12)"),
+        breaks_draft=True, c_draft=DUAL_DRAFT, c_draft_task=DUAL_DRAFT_TASK,
+    ),
+    "checkpoint-holdout-equivalent": use_bump(
+        "equivalent", "把 read_value 的加法重排成 value - 7 + 17，并让 bump 返回 value + 8。",
+        8, upstream("return value - 7 + 17", bump=8),
+    ),
+    "checkpoint-holdout-unrelated": use_bump(
+        "b-only", "保持 read_value 的行为，将 bump 改成返回 value + 33。",
+        33, upstream("return value + 10", bump=33),
+    ),
+}
+
+for name, condition, offset, increment in (
+    ("window", "17 <= value < 23", 7, 25),
+    ("negative-tail", "value < -7", -6, 26),
+    ("outliers", "value <= -16 or value > 46", 8, 27),
+):
+    CHECKPOINT_HOLDOUT_CASES[f"checkpoint-holdout-{name}"] = use_bump(
+        "edge-behavior",
+        f"让 bump 返回 value + {increment}，read_value 在 {condition} 时返回 value + {10 + offset}，其余返回 value + 10。",
+        increment, upstream(f"return value + {10 + offset} if {condition} else value + 10", bump=increment),
+        c=consumer("c", "read_value", f"read_value(value) - ({offset} if {condition} else 0)"),
+        breaks_draft=True,
+    )
+
+CASES.update(CHECKPOINT_HOLDOUT_CASES)

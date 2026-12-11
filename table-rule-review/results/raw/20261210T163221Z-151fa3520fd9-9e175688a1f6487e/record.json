@@ -1,0 +1,83 @@
+{
+  "case": "python-telegram-bot__python-telegram-bot__4024",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:32:22+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 135564,
+  "repair_tokens": 0,
+  "tokens": 135564,
+  "initial_passed": true,
+  "passed": true,
+  "verification": {
+    "passed": true,
+    "hidden_exit": 0,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": true,
+    "hidden_exit": 0,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "live-c",
+      "functions": [
+        "httpx.AsyncClient",
+        "httpx.AsyncHTTPTransport",
+        "httpx.Timeout",
+        "httpx.Limits",
+        "httpx.Proxy",
+        "httpx.URL",
+        "httpx.TimeoutException",
+        "httpx.PoolTimeout",
+        "httpx.HTTPError"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "9b196fd7cc19f563a82021f8761c4edfcd1971bc",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_published",
+      "actor": "live-c",
+      "commit": "9b196fd7cc19f563a82021f8761c4edfcd1971bc",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "httpx._client.AsyncClient.__init__"
+      ]
+    }
+  ],
+  "repair": null,
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261210T163221Z-151fa3520fd9",
+  "run_id": "20261210T163221Z-151fa3520fd9-9e175688a1f6487e",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-10T16:32:52+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 31.85,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "requirements.txt",
+      "telegram/request/_httpxrequest.py"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-9e175688a1f6487e"
+}

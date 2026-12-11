@@ -1,0 +1,95 @@
+{
+  "case": "return-shape-renormalize",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:00:28+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11918 of 7590 remaining tokens, leaving no output headroom",
+  "tokens": 126041,
+  "elapsed_s": 58.103,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "c",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "c",
+      "commit": "11cc5b764e3b8ca83a12a5c531091889e4a7750f",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": false,
+  "output": "B's v2 changed `read_value` to return a dict: `{\"base\": value + 5, \"reserved\": value + 19}`. So `read_value(value)[\"base\"]` = value + 5, not value + 10. The Coder's c.py is wrong. Let me check the base commit's a.py to understand the intended semantics.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      -15,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      17,
+      105
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"]\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-48983bc0833f48df",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:01:42+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 74.299,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-48983bc0833f48df"
+}

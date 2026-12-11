@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-7e2d70a1139e4ef1",
+  "entry": "main_experiment/run_live_dependency.py",
+  "case": "checkpoint-holdout-two-helpers",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:02:27+00:00",
+  "finished_at": "2026-12-10T16:03:07+00:00",
+  "status": "stopped",
+  "reason": "loop block limit reached: 3 unproductive tool batches",
+  "tokens": 96743,
+  "api_tokens": null,
+  "elapsed_s": 28.865,
+  "wall_elapsed_s": 42.234,
+  "passed": true,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-7e2d70a1139e4ef1",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

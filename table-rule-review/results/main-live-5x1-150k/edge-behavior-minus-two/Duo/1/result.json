@@ -1,0 +1,86 @@
+{
+  "case": "edge-behavior-minus-two",
+  "method": "Duo",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "changed",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "edge-behavior-minus-two",
+    "arm": "Duo",
+    "sdk_token_budget": 150000,
+    "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": false,
+    "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+    "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+    "status": "completed",
+    "reason": "None",
+    "tokens": 42628,
+    "elapsed_s": 26.09,
+    "failures": [],
+    "passed": true,
+    "c_check": {
+      "passed": true,
+      "actual": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 4\n",
+    "assistant_messages": 12,
+    "tool_calls": {
+      "bash": 8,
+      "file_write": 2
+    },
+    "sessions": [
+      {
+        "role": "workflow_agent",
+        "terminal_reason": "completed",
+        "tokens": 21721,
+        "responses": 6
+      },
+      {
+        "role": "workflow_agent",
+        "terminal_reason": "completed",
+        "tokens": 20907,
+        "responses": 6
+      }
+    ],
+    "normal_delivery_passed": true,
+    "budget_stopped": false,
+    "duo_decision": {
+      "status": "done",
+      "winner": "B",
+      "adopted": "B",
+      "selection_reason": "identical-diff"
+    }
+  }
+}

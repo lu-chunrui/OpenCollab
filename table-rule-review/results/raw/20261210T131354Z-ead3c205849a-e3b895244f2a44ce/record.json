@@ -1,0 +1,105 @@
+{
+  "case": "rename-uplift",
+  "method": "draft-impact-verified",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:14:42+00:00",
+  "arm": "draft-impact-verified",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "2d3f7d761e95df965386c0edc9cc073c54da8d5e2f6adb3a5c9b13751d2bc47c",
+  "final_head_tree": "f2e5902b3779067d17e5565943fccf4a79adfabe",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": null,
+  "tokens": 782,
+  "elapsed_s": 0.688,
+  "notified": true,
+  "decision": "tracked_entry_changed",
+  "failures": [],
+  "checkpoint_status": "complete",
+  "c_revisions": 1,
+  "public_checks": {
+    "inputs": [
+      -11,
+      0,
+      11
+    ],
+    "draft_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "error": "a.py 缺少：read_value"
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "error": "a.py 缺少：read_value"
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "error": "a.py 缺少：read_value"
+      }
+    ],
+    "first_failures": [],
+    "final_failures": []
+  },
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    return read_current(value) - 8",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-e3b895244f2a44ce",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:14:43+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 0.812,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-e3b895244f2a44ce"
+}

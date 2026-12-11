@@ -1,0 +1,96 @@
+{
+  "case": "edge-behavior-zero",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:17:45+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "398ecac316387087a532aefa804fcd00524bf10a9c207ad22c56f38b36e93382",
+  "final_head_tree": "de32e89aa5d47968aa874bbc0687a8b8a08296cb",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12173 of 3983 remaining tokens, leaving no output headroom",
+  "tokens": 121173,
+  "elapsed_s": 40.239,
+  "metrics": {
+    "run_id": "team-89a3245878bd4c3e99b8803560c5720d",
+    "steps": 9,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Checked out the Coder's commit f91f5e2 into /run/task (c.py now `from a import bump` / `return bump(value) - 2`), confirmed test_public.py passes and produce_c(v)==v+10 for -100,-1,0,1,5,1000, a.py/b.py unchanged, then committed it as 6a05f9e in the delivered workspace. Asked the Tester to run its independent verification against /run/task; awaiting its report.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 2\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-d1bf043f8d494913",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:18:38+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 53.259,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-d1bf043f8d494913"
+}

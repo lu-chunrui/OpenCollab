@@ -1,0 +1,85 @@
+{
+  "case": "no-update-discount",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:01:03+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 1655,
+  "elapsed_s": 2.191,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "b4594041dc0a536023f5b5831dbcf61b3380ef56",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": []
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    }
+  ],
+  "timing_matched": true,
+  "notified": false,
+  "changed_functions": [],
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    return result",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-dce598bf02694936",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:01:05+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 2.295,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-dce598bf02694936"
+}

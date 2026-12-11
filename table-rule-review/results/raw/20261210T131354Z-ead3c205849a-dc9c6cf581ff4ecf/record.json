@@ -1,0 +1,94 @@
+{
+  "case": "format-only-comment",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:18:58+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "6a8c78db145ff98897b978cd8afa48d3016c495b2964c9050b2bde14b03c2f8c",
+  "final_head_tree": "876db5f0afb0c31804a17f215376b349ae62e464",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 10752 of 8386 remaining tokens, leaving no output headroom",
+  "tokens": 114144,
+  "elapsed_s": 43.664,
+  "metrics": {
+    "run_id": "team-84bc507a46ab4c19b96b3801cf37429a",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Analysis: upstream a.py change was comment-only, so the existing c.py draft (`from a import read_value` / `return read_value(value)`) already satisfies every constraint and returns value + 10. I confirmed `python3 test_public.py` passes and produce_c gives 5/10/17 for -5/0/7. I asked the Coder to confirm constraints and commit c.py (sending me the sha) and the Tester to verify helper-call behavior, source constraints, and that a.py/b.py are unchanged. Waiting on their replies before checking out the commit.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-dc9c6cf581ff4ecf",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:19:55+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 58.561,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-dc9c6cf581ff4ecf"
+}

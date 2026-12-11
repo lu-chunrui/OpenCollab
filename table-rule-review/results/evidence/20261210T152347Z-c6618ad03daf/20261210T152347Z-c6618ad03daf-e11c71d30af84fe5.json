@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T152347Z-c6618ad03daf",
+  "run_id": "20261210T152347Z-c6618ad03daf-e11c71d30af84fe5",
+  "entry": "main_experiment/run_live_dependency.py",
+  "case": "rename-premium",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:23:55+00:00",
+  "finished_at": "2026-12-10T15:23:58+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 1852,
+  "api_tokens": null,
+  "elapsed_s": 2.973,
+  "wall_elapsed_s": 3.05,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T152347Z-c6618ad03daf-e11c71d30af84fe5",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

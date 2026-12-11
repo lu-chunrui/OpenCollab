@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T134739Z-5b0b3827d320",
+  "run_id": "20261210T134739Z-5b0b3827d320-4d165b4c2dc44c26",
+  "entry": "main_experiment/run_main.py",
+  "case": "edge-behavior-upper-limit",
+  "method": "draft-impact-verified-context",
+  "repeat": 12,
+  "started_at": "2026-12-10T13:47:50+00:00",
+  "finished_at": "2026-12-10T13:47:52+00:00",
+  "status": "completed",
+  "reason": null,
+  "tokens": 1690,
+  "api_tokens": null,
+  "elapsed_s": 1.764,
+  "wall_elapsed_s": 1.849,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T134739Z-5b0b3827d320-4d165b4c2dc44c26",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/c.py
++++ b/c.py
+@@ -2,4 +2,7 @@
+ 
+ 
+ def produce_c(value):
+-    return read_value(value)
++    result = read_value(value)
++    if value == -2:
++        result = result - 5
++    return result

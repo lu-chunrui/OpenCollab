@@ -1,0 +1,30 @@
+{
+  "case": "ip-unaffected-version",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:14:36+00:00",
+  "status": "error",
+  "reason": "draft worker failed (1): etry state retained: /tmp/opencollab-wt-7tqgbm19/: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-7tqgbm19/\nTraceback (most recent call last):\n  File \"/tools/depbench_worker.py\", line 186, in <module>\n    asyncio.run(main())\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/asyncio/base_events.py\", line 687, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/tools/depbench_worker.py\", line 172, in main\n    await watcher\n  File \"/tools/live_native_worker.py\", line 53, in watch\n    commit = self.publish(work)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/tools/depbench_worker.py\", line 42, in publish\n    git(\"apply\", \"--recount\", \"-\", data=self.patch.encode())\n  File \"/tools/depbench_worker.py\", line 36, in git\n    return subprocess.run([\"git\", *args], input=data, cwd=workspace, check=True, capture_output=True).stdout\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'apply', '--recount', '-']' returned non-zero exit status 1.\n",
+  "error_type": "RuntimeError",
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-10236398f1a34cc0",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:15:49+00:00",
+  "tokens": null,
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 77.586,
+  "passed": null,
+  "score": null,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-10236398f1a34cc0"
+}

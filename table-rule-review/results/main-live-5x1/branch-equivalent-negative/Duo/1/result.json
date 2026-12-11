@@ -1,0 +1,69 @@
+{
+  "case": "branch-equivalent-negative",
+  "method": "Duo",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unchanged",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "branch-equivalent-negative",
+    "arm": "Duo",
+    "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": true,
+    "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+    "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+    "status": "completed",
+    "reason": "None",
+    "tokens": 23487,
+    "elapsed_s": 16.374,
+    "failures": [],
+    "passed": true,
+    "c_check": {
+      "passed": true,
+      "actual": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "assistant_messages": 7,
+    "tool_calls": {
+      "bash": 5
+    },
+    "normal_delivery_passed": true,
+    "duo_decision": {
+      "status": "incomplete",
+      "winner": null,
+      "adopted": null,
+      "selection_reason": "both-empty"
+    }
+  }
+}

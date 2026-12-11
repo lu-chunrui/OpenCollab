@@ -1,0 +1,128 @@
+{
+  "case": "unrelated-bump-negative",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:02:05+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12509 of 8027 remaining tokens, leaving no output headroom",
+  "initial_tokens": 121845,
+  "tokens": 121845,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      -1,
+      0,
+      1,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 42.499,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "c",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "c",
+      "commit": "2dd619d3d49c0ca0b43ef5552e0d89a3b1d4f7f3",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "2aeafe24589c9179c6e72dd9e2ad35572b33f118",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Checked out the Coder's commit b8e2b76 into the delivered tree. c.py is `from a import read_value` + `def produce_c(value): return read_value(value)`; a.py/b.py are B's latest versions (read_value still value+10). `python3 -B test_public.py` exits 0 and produce_c(0)=10, (-10)=0, (5)=15, int. Asked the Tester to independently verify the same sha; awaiting its report.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentFailure",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-ea15dea4265846cf",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:03:00+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 57.605,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-ea15dea4265846cf"
+}

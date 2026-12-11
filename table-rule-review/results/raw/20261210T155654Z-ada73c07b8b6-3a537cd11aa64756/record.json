@@ -1,0 +1,126 @@
+{
+  "case": "unrelated-bump-record-alternate",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:01:58+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 10847 of 7759 remaining tokens, leaving no output headroom",
+  "initial_tokens": 124229,
+  "tokens": 124229,
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 40.951,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "c",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "c",
+      "commit": "38a58e203f0ad3c35f0a547dc9fa6ec287b7ea77",
+      "c_active": true
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "7b4d56182c430ba5931067b4ddc7aef0df1b3ea6",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Diagnosed the task: c.py must be `from a import read_value` + `def produce_c(value): return read_value(value)` (v2 uses read_value directly; a.py's read_value already returns value+10). Ran the role checkpoint `python3 -B register_upstream.py --role c read_value` (answered \"Checkpoint complete\"). Sent the Coder the exact c.py spec (only c.py, keep B's a.py/b.py, commit and send sha) and asked the Tester to verify behavior, that read_value is actually called (monkeypatch check), style constraints, and that a.py/b.py are unchanged. Waiting for their replies; I will check out the Coder's sha when it arrives.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-3a537cd11aa64756",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T16:02:50+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 53.708,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-3a537cd11aa64756"
+}

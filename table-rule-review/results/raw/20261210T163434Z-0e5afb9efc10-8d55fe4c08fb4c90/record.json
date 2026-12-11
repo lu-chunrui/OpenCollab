@@ -1,0 +1,89 @@
+{
+  "case": "python-telegram-bot__python-telegram-bot__4024",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T16:34:34+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 142615,
+  "repair_tokens": 0,
+  "tokens": 142615,
+  "initial_passed": false,
+  "passed": false,
+  "verification": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [
+      "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/app/telegram/request/_httpxrequest.py\", line 177, in __init__\n    self._client = self._build_client()\n                   ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/telegram/request/_httpxrequest.py\", line 212, in _build_client\n    return httpx.AsyncClient(**self._client_kwargs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/deps/httpx/_client.py\", line 1419, in __init__\n    warnings.warn(message, DeprecationWarning)\nDeprecationWarning: The 'proxies' argument is now deprecated. Use 'proxy' or 'mounts' instead.\n"
+    ],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [
+      "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/app/telegram/request/_httpxrequest.py\", line 177, in __init__\n    self._client = self._build_client()\n                   ^^^^^^^^^^^^^^^^^^^^\n  File \"/app/telegram/request/_httpxrequest.py\", line 212, in _build_client\n    return httpx.AsyncClient(**self._client_kwargs)  # type: ignore[arg-type]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/deps/httpx/_client.py\", line 1419, in __init__\n    warnings.warn(message, DeprecationWarning)\nDeprecationWarning: The 'proxies' argument is now deprecated. Use 'proxy' or 'mounts' instead.\n"
+    ],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": false,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "dual-coder-contract-a",
+      "functions": [
+        "httpx.AsyncClient",
+        "httpx.AsyncHTTPTransport",
+        "httpx.Timeout",
+        "httpx.Limits",
+        "httpx.Proxy",
+        "httpx.URL",
+        "httpx.PoolTimeout",
+        "httpx.TimeoutException",
+        "httpx.HTTPError"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "9024f3148d06607e1a8df91e987290d7b0972b0a",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_published",
+      "actor": "dual-coder-contract-a",
+      "commit": "9024f3148d06607e1a8df91e987290d7b0972b0a",
+      "c_active": true
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "0c967fe1eef004f353791b1efebb92505ebb163a",
+      "source_edited_before": []
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "0c967fe1eef004f353791b1efebb92505ebb163a"
+    }
+  ],
+  "repair": null,
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261210T163434Z-0e5afb9efc10",
+  "run_id": "20261210T163434Z-0e5afb9efc10-8d55fe4c08fb4c90",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-10T16:35:27+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 55.497,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "requirements.txt"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T163434Z-0e5afb9efc10-8d55fe4c08fb4c90"
+}

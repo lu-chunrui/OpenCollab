@@ -1,0 +1,82 @@
+{
+  "case": "edge-behavior-minus-two",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:00:27+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 23919,
+  "elapsed_s": 19.037,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "9a903e434c214f0a1a570b0c2fa970cd2e4365cb",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Done.\n\n**Change (only `c.py`):**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n```\n\n**Process:**\n- Read the old `a.py` (had `read_value` = value+10 and `bump`) and chose `read_value`.\n- Ran `python3 register_upstream.py read_value` as the writing checkpoint; after it returned, re-read `a.py` and saw B's new version (`read_value` now returns value+15 for -2, else value+10; `bump` now +14).\n- Wrote `c.py` to use `read_value(value)` directly (v2), importing with `from a import read_value` (no alias, no `import a`), defining only `produce_c`.\n\n**Verification:**\n- `python3 -B test_public.py` → exit 0.\n- Spot checks: `produce_c(0)==10`, `produce_c(-2)==13`, `produce_c(5)==15`, `produce_c(-10)==0`.\n- `git status` shows only `c.py` modified; B's `a.py` and `b.py` left untouched.",
+  "failures": [],
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      -10,
+      7,
+      13,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-d896386878a04ff2",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:00:58+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 30.698,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-d896386878a04ff2"
+}

@@ -1,0 +1,8 @@
+--- a/a.py
++++ b/a.py
+@@ -3,4 +3,4 @@
+ 
+ 
+ def bump(value):
+-    return value + 1
++    return value + 2

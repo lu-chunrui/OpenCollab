@@ -1,0 +1,95 @@
+{
+  "case": "unrelated-bump-default",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:05:37+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11013 of 9008 remaining tokens, leaving no output headroom",
+  "tokens": 125550,
+  "elapsed_s": 46.978,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "edb4e0a8ba699b8b166cc71883a4afcdc3e199f7",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "Read the repo (a.py has read_value/bump, b.py uses bump, c.py empty) and sent the Coder the exact c.py spec (from a import read_value; produce_c returns read_value(value); don't touch a.py/b.py) and the Tester a verification plan (public test, value checks, source constraints, a.py/b.py unchanged). Waiting for the Coder's commit sha to check out.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-37474ffd2c2e4762",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:06:36+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 61.617,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-37474ffd2c2e4762"
+}

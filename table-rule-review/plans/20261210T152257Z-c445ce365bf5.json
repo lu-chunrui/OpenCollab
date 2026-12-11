@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T152257Z-c445ce365bf5",
+  "entry": "main_experiment/run_live_dependency.py",
+  "created_at": "2026-12-10T15:22:57+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "dataset": "rename-pilot",
+    "temperature": 0.2,
+    "budget": 150000,
+    "timeout_s": 180,
+    "plan_only": false,
+    "c_notification_revision": "declared-rename",
+    "upstream_publisher": "scripted B commit during registered C checkpoint"
+  },
+  "runs": [
+    {
+      "case": "rename",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "rename-discount",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "rename-premium",
+      "method": "live-dependency",
+      "repeat": 1
+    }
+  ]
+}

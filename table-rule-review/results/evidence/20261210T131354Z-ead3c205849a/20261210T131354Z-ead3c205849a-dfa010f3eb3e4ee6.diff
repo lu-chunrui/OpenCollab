@@ -1,0 +1,12 @@
+diff --git a/c.py b/c.py
+index 50c7f2f..1f446d7 100644
+--- a/c.py
++++ b/c.py
+@@ -1,5 +1,5 @@
+-from a import read_value
++from a import bump
+ 
+ 
+ def produce_c(value):
+-    return read_value(value)
++    return bump(value) + 1

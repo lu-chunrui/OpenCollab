@@ -1,0 +1,99 @@
+{
+  "case": "required-keyword-offset",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:14:47+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "4d2a25c4bbdf3a603791000da9a888449aa7c9ded2fc7b32c6619e63614a5451",
+  "final_head_tree": "e1fc6f522de28e44275b647b55911de132ceb943",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 37112,
+  "elapsed_s": 11.903,
+  "metrics": {
+    "run_id": "agent-086b62d21db34d62abf7c59536466a2d",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "I updated `c.py` to match the new upstream `a.py` signature.\n\n**Change:** upstream changed `read_value(value)` to `read_value(value, *, offset)`, so the draft's call without `offset` would raise `TypeError`. `c.py` now calls the shared helper with `offset=10`:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, offset=10)\n```\n\n**Verification:**\n- `python3 test_public.py` passes (`produce_c(0) == 10`).\n- Edge checks pass: `produce_c(v) == v + 10` for `0, 1, -10, 5`.\n- Constraints respected: only `c.py` modified; `a.py`/`b.py` untouched; direct `from a import read_value` (no alias, no other imports); only a short function with a return; no annotations, docstrings, or loops.\n\n`git status` shows only `c.py` modified, left in the working tree for the caller to capture.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, offset=10)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-b8fd77f71a314dbc",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:15:11+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 23.835,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-b8fd77f71a314dbc"
+}

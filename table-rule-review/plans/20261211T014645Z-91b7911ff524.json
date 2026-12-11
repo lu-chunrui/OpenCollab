@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T014645Z-91b7911ff524",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "created_at": "2026-12-11T01:46:45+00:00",
+  "settings": {
+    "dataset": "DepBench 3eef955",
+    "budget": 150000,
+    "timeout_s": 180,
+    "cases": [
+      "telegram",
+      "sqlframe",
+      "iceberg"
+    ],
+    "model": "deepseek-flash",
+    "python_image": "lu:baseline",
+    "c_acceptance": "public-only one repair",
+    "team_seat_budget": "shared",
+    "preflight": {
+      "telegram": {
+        "case": "telegram",
+        "control": 1,
+        "oracle": 0,
+        "public_oracle": 1,
+        "valid": true
+      },
+      "sqlframe": {
+        "case": "sqlframe",
+        "control": 1,
+        "oracle": 0,
+        "public_oracle": 1,
+        "valid": true
+      },
+      "iceberg": {
+        "case": "iceberg",
+        "control": 1,
+        "oracle": 0,
+        "public_oracle": 0,
+        "valid": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Team",
+      "repeat": 1
+    }
+  ]
+}

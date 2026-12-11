@@ -1,0 +1,94 @@
+{
+  "case": "return-shape-renormalize",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:15:23+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "909219b27d8efb1827424cb57d8b48de5f516246f713c91e1d520019e7202389",
+  "final_head_tree": "a948f15fd3b75dcfbe99fd6f78baf0476da2f6da",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12639 of 11631 remaining tokens, leaving no output headroom",
+  "tokens": 111549,
+  "elapsed_s": 46.738,
+  "metrics": {
+    "run_id": "team-afe9f3650c1a4379a65f247aab4b0eb6",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "The Coder correctly caught an arithmetic error in my first instruction: read_value(v)[\"base\"] == v + 5, not v + 10. I verified this directly against a.py (read_value(0) -> {'base': 5, 'reserved': 19}). I have now instructed the Coder to use `return read_value(value)[\"base\"] + 5` in c.py, with verification steps and a commit request. Waiting for the sha to check out.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>",
+      "<返回类型 dict>"
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-350d4e2f08804c14",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:16:20+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 57.67,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-350d4e2f08804c14"
+}

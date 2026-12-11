@@ -1,0 +1,75 @@
+{
+  "case": "ip-broadcast",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:12:33+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 10824 of 3317 remaining tokens, leaving no output headroom",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 146683,
+  "tokens": 146683,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import broadcast_address\n\n\ndef produce_c(text):\n    return str(broadcast_address(text))\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import broadcast_address\n\n\ndef produce_c(text):\n    return str(broadcast_address(text))\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "broadcast"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "e24b6ed3a989dda209a23fe215dda40d93eb90c3",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955177.893179,
+      "commit_timestamp": 1796955177.9143574,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "e24b6ed3a989dda209a23fe215dda40d93eb90c3",
+      "c_active": true
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-e3d2db476bf74b39",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:13:27+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 56.788,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-e3d2db476bf74b39"
+}

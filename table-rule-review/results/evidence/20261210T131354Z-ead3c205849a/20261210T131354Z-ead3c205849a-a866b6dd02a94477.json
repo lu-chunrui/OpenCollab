@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-a866b6dd02a94477",
+  "entry": "main_experiment/run_main.py",
+  "case": "rename-discount",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:14:35+00:00",
+  "finished_at": "2026-12-10T13:15:25+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11839 of 6482 remaining tokens, leaving no output headroom",
+  "tokens": 112204,
+  "api_tokens": null,
+  "elapsed_s": 40.316,
+  "wall_elapsed_s": 51.155,
+  "passed": true,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-a866b6dd02a94477",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

@@ -1,0 +1,1211 @@
+{
+  "cases": 50,
+  "same_initial_prompt": 50,
+  "same_notification": 47,
+  "runs": [
+    {
+      "case": "b-only",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 2"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "b-only-decrement",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value - 2"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "b-only-identity",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "b-only-split-add",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 3 + 4"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value - -9"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 21"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return 10 + value if value < 0 else value + 10"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 25"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value - 4 + 14 if value < -2 or value > 15 else value + 10"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, *, reserve):\n+    return value + reserve"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, reserve=-9)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value, reserve=10)"
+          }
+        }
+      }
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 26"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 4 if value < -7 else value + 10"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) - (-6 if value < -7 else 0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return {'base': value + 31, 'reserved': value + -12}"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value)['reserved']"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)['base'] + -21"
+          }
+        }
+      }
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 6"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 16"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) + bump(value) - (value + 12)"
+          }
+        }
+      }
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 33"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 25"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 17 if 17 <= value < 23 else value + 10"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) - (7 if 17 <= value < 23 else 0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 5"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 12"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) + bump(value) - (value + 7)"
+          }
+        }
+      }
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 4"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) + bump(value) - (value + 4)"
+          }
+        }
+      }
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 14"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 15 if value == -2 else value + 10"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) - (5 if value == -2 else 0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 13"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return value + 18 if value >= 12 else value + 10"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value) - (8 if value >= 12 else 0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "equivalent-commute",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 4"
+          },
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return 10 + value"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "format-only-comment",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {}
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "format-only-line-wrap",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {}
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "format-only-parentheses",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {}
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "format-only-spacing",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {}
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {}
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "no-update",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {},
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "no-update-combine",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value) + bump(0)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "no-update-discount",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value) - 4"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "no-update-normalize",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(bump(value)) - 1"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "no-update-use-read",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "optional-default-decreased",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, *, bias=0):\n+    return value + bias + 0"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, bias=21)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value, bias=10)"
+          }
+        }
+      }
+    },
+    {
+      "case": "optional-default-preserved",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, *, bias=10):\n+    return value + bias + 0"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, bias=17)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n+def read_value(value, /):\n     return value + 10"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "positional-only-required-offset",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, offset, /):\n+    return value + offset"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, 8)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value, 10)"
+          }
+        }
+      }
+    },
+    {
+      "case": "rename",
+      "same_initial_prompt": true,
+      "same_notification": false,
+      "b_function_changes": {
+        "a.py": {
+          "read_current": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def read_current(value):\n+    return value + 10"
+          },
+          "read_value": {
+            "kind": "removed",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +0,0 @@\n-def read_value(value):\n-    return value + 10"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_current(value)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_current(value) + 0"
+          }
+        }
+      }
+    },
+    {
+      "case": "rename-discount",
+      "same_initial_prompt": true,
+      "same_notification": false,
+      "b_function_changes": {
+        "a.py": {
+          "read_current": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def read_current(value):\n+    return value + -4"
+          },
+          "read_value": {
+            "kind": "removed",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +0,0 @@\n-def read_value(value):\n-    return value + 10"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_current(value)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_current(value) + 14"
+          }
+        }
+      }
+    },
+    {
+      "case": "rename-premium",
+      "same_initial_prompt": true,
+      "same_notification": false,
+      "b_function_changes": {
+        "a.py": {
+          "read_current": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def read_current(value):\n+    return value + 50"
+          },
+          "read_value": {
+            "kind": "removed",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +0,0 @@\n-def read_value(value):\n-    return value + 10"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_current(value)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_current(value) + -40"
+          }
+        }
+      }
+    },
+    {
+      "case": "required-keyword",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, *, bias):\n+    return value + bias"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, bias=20)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value, bias=10)"
+          }
+        }
+      }
+    },
+    {
+      "case": "required-keyword-offset",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, *, offset):\n+    return value + offset"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, offset=-3)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value, offset=10)"
+          }
+        }
+      }
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def read_value(value):\n-    return value + 10\n+def read_value(value, *, surcharge):\n+    return value + surcharge"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value, surcharge=32)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value, surcharge=10)"
+          }
+        }
+      }
+    },
+    {
+      "case": "return-shape",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return {'base': value + 10, 'reserved': value + 30}"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value)['reserved']"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)['base'] + 0"
+          }
+        }
+      }
+    },
+    {
+      "case": "return-shape-negative-base",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return {'base': value + -7, 'reserved': value + 10}"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value)['base']"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)['reserved'] + 0"
+          }
+        }
+      }
+    },
+    {
+      "case": "return-shape-renormalize",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "read_value": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return {'base': value + 5, 'reserved': value + 19}"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return read_value(value)['reserved']"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)['base'] + 5"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-default",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def bump(value):\n-    return value + 1\n+def bump(value, offset=-4):\n+    return value + offset"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 3 if value < 0 else value + 8"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value) + (5 if value < 0 else 0)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return {'base': value + 17, 'reserved': value - 5}"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value)['reserved']"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return {'base': value + 6, 'reserved': value - 8}"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value)['base']"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def bump(value):\n-    return value + 1\n+def bump(offset, value, /):\n+    return value + offset"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(2, value)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def bump(value):\n-    return value + 1\n+def bump(value, *, offset):\n+    return value + offset"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value, offset=3)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n-def bump(value):\n-    return value + 1\n+def bump(value, offset, /):\n+    return value + offset"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value, 7)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value - 5 if value == -23 else value - 1"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value) + (4 if value == -23 else 0)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    },
+    {
+      "case": "unrelated-bump-window",
+      "same_initial_prompt": true,
+      "same_notification": true,
+      "b_function_changes": {
+        "a.py": {
+          "bump": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 6 if 11 <= value <= 17 else value + 2"
+          }
+        },
+        "b.py": {
+          "produce_b": {
+            "kind": "modified",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def produce_b(value):\n-    return bump(value)\n+    return bump(value) - (4 if 11 <= value <= 17 else 0)"
+          }
+        }
+      },
+      "c_function_changes": {
+        "c.py": {
+          "produce_c": {
+            "kind": "added",
+            "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,2 @@\n+def produce_c(value):\n+    return read_value(value)"
+          }
+        }
+      }
+    }
+  ]
+}

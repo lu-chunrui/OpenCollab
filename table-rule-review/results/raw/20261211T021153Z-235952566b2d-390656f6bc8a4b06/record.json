@@ -1,0 +1,75 @@
+{
+  "case": "ip-v6-compress",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:12:38+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_passed": true,
+  "passed": true,
+  "initial_tokens": 40263,
+  "tokens": 40263,
+  "repair_tokens": 0,
+  "verification": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import IPv6Address\n\n\ndef produce_c(text):\n    return IPv6Address(text).compressed\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import IPv6Address\n\n\ndef produce_c(text):\n    return IPv6Address(text).compressed\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "IPAddress"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "010137b7dbb3749ab041e5f2f5b5e1a5c4cc3292",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955177.8835955,
+      "commit_timestamp": 1796955177.935815,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "010137b7dbb3749ab041e5f2f5b5e1a5c4cc3292",
+      "c_active": true
+    }
+  ],
+  "repair": null,
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-390656f6bc8a4b06",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:13:06+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 28.98,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-390656f6bc8a4b06"
+}

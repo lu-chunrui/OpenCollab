@@ -1,0 +1,203 @@
+{
+  "batch_shared": "20261211T014645Z-91b7911ff524",
+  "equal_reference": "results/evidence/20261210T163714Z-8305cbad2258/depbench-live-comparison.json",
+  "equal": {
+    "initial_passed": 0,
+    "final_passed": 0,
+    "mean_initial_tokens": 43203.67,
+    "mean_repair_tokens": 59413.67,
+    "mean_tokens": 102617.33,
+    "coder_triggered": 0,
+    "coder_triggered_before_delivery": 0
+  },
+  "shared": {
+    "initial_passed": 0,
+    "final_passed": 0,
+    "mean_initial_tokens": 132969.67,
+    "mean_repair_tokens": 10375.67,
+    "mean_tokens": 143345.33,
+    "coder_triggered": 0,
+    "coder_triggered_before_delivery": 0
+  },
+  "mean_delta_tokens": 40728,
+  "cases": [
+    {
+      "case": "apache__iceberg-python__159",
+      "equal": {
+        "case": "apache__iceberg-python__159",
+        "initial_passed": false,
+        "passed": false,
+        "initial_tokens": 45300,
+        "repair_tokens": 86880,
+        "tokens": 132180,
+        "status": "stopped",
+        "reason": "budget exhausted before model call: conservative input reservation requires 10675 of 4700 remaining tokens, leaving no output headroom",
+        "timing_matched": true,
+        "raw_dir": "results/raw/20261210T163714Z-8305cbad2258-be832efec8e3472d",
+        "checkpoint": {
+          "role_tokens": {
+            "analyst": 45300,
+            "coder": 0,
+            "tester": 0
+          },
+          "acknowledgements": [
+            {
+              "role": "analyst",
+              "aid": 0,
+              "command": "cd /run/task; python3 register_upstream.py --role coder 2>&1 | head -40",
+              "called_at": 1796920653.714861,
+              "returned_at": 1796920653.8070471,
+              "call_step": 33,
+              "result_step": 34
+            }
+          ],
+          "confirmed_triggers": [
+            {
+              "commit": "45c58c0147cede899d88a163936dabb6e3add0c1",
+              "legacy_unique_ack": true,
+              "role": "analyst",
+              "aid": 0,
+              "command": "cd /run/task; python3 register_upstream.py --role coder 2>&1 | head -40",
+              "called_at": 1796920653.714861,
+              "returned_at": 1796920653.8070471,
+              "call_step": 33,
+              "result_step": 34
+            }
+          ],
+          "coder_triggered": false,
+          "coder_delivery": null,
+          "coder_triggered_before_delivery": false
+        }
+      },
+      "shared": {
+        "case": "apache__iceberg-python__159",
+        "initial_passed": false,
+        "passed": false,
+        "initial_tokens": 115639,
+        "repair_tokens": 28922,
+        "tokens": 144561,
+        "status": "failed",
+        "reason": "GenerationTimeoutError: LLM generation exceeded the 45.0s per-call timeout",
+        "timing_matched": false,
+        "raw_dir": "results/raw/20261211T014645Z-91b7911ff524-3be72a92d0954354",
+        "checkpoint": {
+          "role_tokens": {
+            "analyst": 115639,
+            "coder": 0,
+            "tester": 0
+          },
+          "acknowledgements": [],
+          "confirmed_triggers": [],
+          "coder_triggered": false,
+          "coder_delivery": null,
+          "coder_triggered_before_delivery": false
+        }
+      },
+      "delta_tokens": 12381
+    },
+    {
+      "case": "eakmanrq__sqlframe__200",
+      "equal": {
+        "case": "eakmanrq__sqlframe__200",
+        "initial_passed": false,
+        "passed": false,
+        "initial_tokens": 44321,
+        "repair_tokens": 0,
+        "tokens": 44321,
+        "status": "stopped",
+        "reason": "budget exhausted before model call: conservative input reservation requires 11418 of 5679 remaining tokens, leaving no output headroom",
+        "timing_matched": false,
+        "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-388d957040514e6b",
+        "checkpoint": {
+          "role_tokens": {
+            "analyst": 44321,
+            "coder": 0,
+            "tester": 0
+          },
+          "acknowledgements": [],
+          "confirmed_triggers": [],
+          "coder_triggered": false,
+          "coder_delivery": null,
+          "coder_triggered_before_delivery": false
+        }
+      },
+      "shared": {
+        "case": "eakmanrq__sqlframe__200",
+        "initial_passed": false,
+        "passed": false,
+        "initial_tokens": 138641,
+        "repair_tokens": 0,
+        "tokens": 138641,
+        "status": "stopped",
+        "reason": "budget exhausted before model call: conservative input reservation requires 21693 of 11359 remaining tokens, leaving no output headroom",
+        "timing_matched": false,
+        "raw_dir": "results/raw/20261211T014645Z-91b7911ff524-9206e388f20341aa",
+        "checkpoint": {
+          "role_tokens": {
+            "analyst": 138641,
+            "coder": 0,
+            "tester": 0
+          },
+          "acknowledgements": [],
+          "confirmed_triggers": [],
+          "coder_triggered": false,
+          "coder_delivery": null,
+          "coder_triggered_before_delivery": false
+        }
+      },
+      "delta_tokens": 94320
+    },
+    {
+      "case": "python-telegram-bot__python-telegram-bot__4024",
+      "equal": {
+        "case": "python-telegram-bot__python-telegram-bot__4024",
+        "initial_passed": false,
+        "passed": false,
+        "initial_tokens": 39990,
+        "repair_tokens": 91361,
+        "tokens": 131351,
+        "status": "stopped",
+        "reason": "budget exhausted before model call: conservative input reservation requires 14406 of 10010 remaining tokens, leaving no output headroom",
+        "timing_matched": false,
+        "raw_dir": "results/raw/20261210T163221Z-151fa3520fd9-fe613cd2cf094f4e",
+        "checkpoint": {
+          "role_tokens": {
+            "analyst": 39990,
+            "coder": 0,
+            "tester": 0
+          },
+          "acknowledgements": [],
+          "confirmed_triggers": [],
+          "coder_triggered": false,
+          "coder_delivery": null,
+          "coder_triggered_before_delivery": false
+        }
+      },
+      "shared": {
+        "case": "python-telegram-bot__python-telegram-bot__4024",
+        "initial_passed": false,
+        "passed": false,
+        "initial_tokens": 144629,
+        "repair_tokens": 2205,
+        "tokens": 146834,
+        "status": "stopped",
+        "reason": "budget exhausted before model call: conservative input reservation requires 26222 of 19383 remaining tokens, leaving no output headroom",
+        "timing_matched": false,
+        "raw_dir": "results/raw/20261211T014645Z-91b7911ff524-e5e5c72517104c43",
+        "checkpoint": {
+          "role_tokens": {
+            "analyst": 130617,
+            "coder": 14012,
+            "tester": 0
+          },
+          "acknowledgements": [],
+          "confirmed_triggers": [],
+          "coder_triggered": false,
+          "coder_delivery": null,
+          "coder_triggered_before_delivery": false
+        }
+      },
+      "delta_tokens": 15483
+    }
+  ]
+}

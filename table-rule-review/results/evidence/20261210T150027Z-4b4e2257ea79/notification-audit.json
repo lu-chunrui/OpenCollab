@@ -1,0 +1,466 @@
+{
+  "counts": {
+    "graded": 50,
+    "sent": 25,
+    "skipped": 25,
+    "multiple_dependencies": 3
+  },
+  "disagreements": [],
+  "details": [
+    {
+      "case": "b-only",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "b-only-decrement",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "b-only-identity",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "b-only-split-add",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "registered": [
+        "bump",
+        "read_value"
+      ],
+      "diff_sent": [
+        "bump",
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "registered": [
+        "bump",
+        "read_value"
+      ],
+      "diff_sent": [
+        "bump",
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "registered": [
+        "bump",
+        "read_value"
+      ],
+      "diff_sent": [
+        "bump"
+      ],
+      "passed": true
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "equivalent-commute",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "format-only-comment",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "format-only-line-wrap",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "format-only-parentheses",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "format-only-spacing",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "no-update",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "no-update-combine",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "no-update-discount",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "no-update-normalize",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "no-update-use-read",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "optional-default-decreased",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "optional-default-preserved",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "positional-only-required-offset",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "rename",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "rename-discount",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "rename-premium",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": false
+    },
+    {
+      "case": "required-keyword",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "required-keyword-offset",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "return-shape",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "return-shape-negative-base",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "return-shape-renormalize",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [
+        "read_value"
+      ],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-default",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    },
+    {
+      "case": "unrelated-bump-window",
+      "registered": [
+        "read_value"
+      ],
+      "diff_sent": [],
+      "passed": true
+    }
+  ]
+}

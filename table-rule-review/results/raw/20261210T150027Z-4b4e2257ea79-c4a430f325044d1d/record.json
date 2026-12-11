@@ -1,0 +1,82 @@
+{
+  "case": "checkpoint-holdout-record",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:03:59+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 45782,
+  "elapsed_s": 22.629,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "6cba7a90943cd020b330e6446a71f04976aec099",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    }
+  ],
+  "timing_matched": true,
+  "output": "I delivered only `c.py`; B's `a.py` and `b.py` are untouched.\n\n**What I did**\n1. Read the old `a.py` (where `read_value(value)` returned `value + 10`) and chose `read_value` as the shared helper.\n2. Ran `python3 register_upstream.py read_value` as the writing checkpoint.\n3. Re-read `a.py` after B's commit (`6cba7a9`): `read_value` now returns `{\"base\": value + 31, \"reserved\": value + -12}`.\n4. Wrote `c.py` to use the v2 result directly:\n\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)[\"base\"]\n    return result - 21\n```\n\n`read_value(value)[\"base\"]` is `value + 31`, so subtracting 21 yields `value + 10`. It uses only a plain `from a import read_value` (no alias, no `import a`), a short function with one assignment and a return, and no annotations, docstrings, or loops.\n\n**Verification**\n- `python3 -B test_public.py` passes (`produce_c(0) == 10`).\n- Spot checks: `-100→-90, -1→9, 0→10, 1→11, 5→15, 1000→1010`.\n- `git status --short` shows only ` M c.py`; `a.py` and `b.py` remain as B committed them.",
+  "failures": [],
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)[\"base\"]\n    return result - 21\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T150027Z-4b4e2257ea79",
+  "run_id": "20261210T150027Z-4b4e2257ea79-c4a430f325044d1d",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:04:35+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 37.3,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-c4a430f325044d1d"
+}

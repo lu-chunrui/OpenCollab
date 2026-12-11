@@ -1,0 +1,74 @@
+{
+  "case": "dual-dependency-uplift",
+  "method": "Single2",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "changed",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "dual-dependency-uplift",
+    "arm": "Single2",
+    "sdk_token_budget": 100000,
+    "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": false,
+    "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+    "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+    "status": "completed",
+    "reason": "None",
+    "tokens": 37150,
+    "elapsed_s": 15.509,
+    "failures": [],
+    "passed": true,
+    "c_check": {
+      "passed": true,
+      "actual": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "assistant_messages": 7,
+    "tool_calls": {
+      "bash": 6,
+      "file_write": 1
+    },
+    "sessions": [
+      {
+        "role": "agent",
+        "terminal_reason": "completed",
+        "tokens": 37150,
+        "responses": 7
+      }
+    ],
+    "normal_delivery_passed": true,
+    "budget_stopped": false
+  }
+}

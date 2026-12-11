@@ -1,0 +1,86 @@
+{
+  "case": "required-keyword",
+  "method": "Team-original-default-parallel",
+  "repeat": 1,
+  "started_at": "2026-12-10T12:03:00+00:00",
+  "framework_version": "0.9.6",
+  "serialize_turns": false,
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 17760 of 11438 remaining tokens, leaving no output headroom",
+  "tokens": 221931,
+  "elapsed_s": 54.629,
+  "metrics": {
+    "run_id": "team-403ecbbdd4c840b38636eb4094a3a60c",
+    "steps": 11,
+    "sessions": 3,
+    "session_quiesced": false,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": false,
+    "execution_quiesced": false
+  },
+  "output": "Checked out the Coder's commit 339d102 into the delivered tree (/run/task). c.py now reads `return read_value(value, bias=10)`; diff vs afda853 touches only c.py (1 line), a.py/b.py/test_public.py byte-identical. Independently verified: test_public.py exits 0; produce_c gives 10/15/0/110 for 0/5/-10/100 and returns int; produce_b still 20/25; c.py imports only `from a import read_value` (no alias) and defines only produce_c, with no annotations/docstrings/loops; routing through a.py's helper confirmed via `c.read_value is a.read_value` and a patched-call check. Tree is clean (__pycache__ removed). Waiting on the Tester's independent PASS/FAIL before declaring verified.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentFailure",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+  "sdk_token_budget": 300000,
+  "framework_image": "lu:baseline",
+  "schema_version": 1,
+  "batch_id": "20261210T120300Z-652e8f4ba5cb",
+  "run_id": "20261210T120300Z-652e8f4ba5cb-a032939d64c04015",
+  "entry": "run-original-parallel.py",
+  "finished_at": "2026-12-10T12:03:57+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 58.108,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T120300Z-652e8f4ba5cb-a032939d64c04015"
+}

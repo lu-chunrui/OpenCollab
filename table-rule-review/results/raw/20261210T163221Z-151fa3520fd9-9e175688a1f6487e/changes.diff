@@ -1,0 +1,23 @@
+diff --git a/requirements.txt b/requirements.txt
+index 2b8938a..5151309 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -6,4 +6,4 @@
+ # versions and only increase the lower bound if necessary
+ 
+ # httpx has no stable release yet, so let's be cautious for now
+-httpx ~= 0.25.2
++httpx ~= 0.26.0
+diff --git a/telegram/request/_httpxrequest.py b/telegram/request/_httpxrequest.py
+index f477ade..6b86783 100644
+--- a/telegram/request/_httpxrequest.py
++++ b/telegram/request/_httpxrequest.py
+@@ -167,7 +167,7 @@ class HTTPXRequest(BaseRequest):
+         )
+         self._client_kwargs = {
+             "timeout": timeout,
+-            "proxies": proxy,
++            "proxy": proxy,
+             "limits": limits,
+             "transport": transport,
+             **http_kwargs,

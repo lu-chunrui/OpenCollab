@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-2de804e27e4e41f1",
+  "entry": "main_experiment/run_main.py",
+  "case": "equivalent-split-add",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:16:03+00:00",
+  "finished_at": "2026-12-10T13:16:48+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 10998 of 8832 remaining tokens, leaving no output headroom",
+  "tokens": 95168,
+  "api_tokens": null,
+  "elapsed_s": 33.997,
+  "wall_elapsed_s": 46.176,
+  "passed": true,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-2de804e27e4e41f1",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

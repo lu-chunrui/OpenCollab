@@ -1,0 +1,99 @@
+{
+  "case": "required-keyword-delta",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:52:27+00:00",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "495a8ad4ac04844014eb0e1bd94471fc9b5dcd2f4f68f190d4fdbb6b37e91daa",
+  "final_head_tree": "5fafeb2d622cddf01d9c1958e28ae91a68549061",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 37304,
+  "elapsed_s": 13.665,
+  "metrics": {
+    "run_id": "agent-747336f3ff3c408b99d45c0b64346d32",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "Fixed `c.py` only. The upstream change made `read_value` require a keyword-only `delta` argument, so the draft's `read_value(value)` call would raise `TypeError`. I updated it to `read_value(value, delta=10)`, which keeps `produce_c(value)` returning `value + 10` via the shared helper.\n\nVerification: `python3 test_public.py` passes, and spot checks (`produce_c(0)==10`, `produce_c(5)==15`, `produce_c(-10)==0`) pass. `a.py` and `b.py` are untouched; only `c.py` is modified.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, delta=10)\n",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-88fb048da80c43cb",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:52:51+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 24.771,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-88fb048da80c43cb"
+}

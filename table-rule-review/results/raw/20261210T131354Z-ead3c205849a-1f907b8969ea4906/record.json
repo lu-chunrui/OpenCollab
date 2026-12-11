@@ -1,0 +1,96 @@
+{
+  "case": "return-shape-both-shifted",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:15:36+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "c53b00350511af639112fd20debf3c025da6a599f48975a8f2c0010d8a23abb1",
+  "final_head_tree": "2f234f8776014c371d09fceaaf34ce59aefc67cd",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11161 of 9671 remaining tokens, leaving no output headroom",
+  "tokens": 125825,
+  "elapsed_s": 40.403,
+  "metrics": {
+    "run_id": "team-73df81d6d738452d92849f8b698f85e6",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Diagnosed the stale c.py: upstream a.py's read_value now returns a dict, so c.py must use read_value(value)[\"base\"] + 13 to yield value + 10. Sent the Coder the exact fix (c.py only, commit + sha) and the Tester the verification checklist. Waiting on their replies before checking out the commit and reporting.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"] + 13\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-1f907b8969ea4906",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:16:27+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 52.562,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-1f907b8969ea4906"
+}

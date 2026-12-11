@@ -1,0 +1,122 @@
+{
+  "case": "branch-equivalent-minus-three",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:18:19+00:00",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "6451cc5eeea14baf18f37eb1e16c0d8eefbecea14b0566850fc65e5d9ba8510b",
+  "final_head_tree": "3e804ef97f840493229a8d5317c3c6374d0ccc8e",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 35353,
+  "elapsed_s": 23.612,
+  "metrics": {
+    "run_id": "workflow-dc3e1dde66ae4ef8a3f107785ae25c6c",
+    "steps": 10,
+    "sessions": 2,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "A",
+    "selection_reason": "only-a-nonempty",
+    "judge_used": false,
+    "judge_result": null,
+    "adopted": "A",
+    "adoption_attempts": [
+      "A"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 276,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": false,
+        "diff_bytes": 0,
+        "changed_paths": [],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 35353,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    if value == -3:\n        result = value + 10\n    return result\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-b0e4ac74b7674a7b",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:18:55+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 36.631,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-b0e4ac74b7674a7b"
+}

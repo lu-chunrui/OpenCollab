@@ -1,0 +1,35 @@
+# main-live-5x1-150k
+# task method repeat
+# source = three-file-results/main-live-5x1-150k.json [runs]
+# arms = ["Single2","Duo","Team","draft-impact"]
+# repeats = 1
+# framework = "OpenCollab 0.9.6"
+# model = "deepseek-flash"
+# temperature = 0.2
+# sdk_token_budget = 150000
+# sdk_timeout_seconds = 180
+# max_concurrent_runs = 5
+# grade_inputs = [-20,-3,-2,-1,0,1,5,12,100]
+# stage = "fixed checkpoint after upstream update; no upstream generation cost"
+# scoring = "unchanged upstream and B, correct C; runtime completion recorded separately"
+# team_seat_budget = "equal"
+b-only Single2 1
+b-only Duo 1
+b-only Team 1
+b-only draft-impact 1
+required-keyword Single2 1
+required-keyword Duo 1
+required-keyword Team 1
+required-keyword draft-impact 1
+edge-behavior-minus-two Single2 1
+edge-behavior-minus-two Duo 1
+edge-behavior-minus-two Team 1
+edge-behavior-minus-two draft-impact 1
+branch-equivalent-negative Single2 1
+branch-equivalent-negative Duo 1
+branch-equivalent-negative Team 1
+branch-equivalent-negative draft-impact 1
+dual-dependency-uplift Single2 1
+dual-dependency-uplift Duo 1
+dual-dependency-uplift Team 1
+dual-dependency-uplift draft-impact 1

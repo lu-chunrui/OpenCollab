@@ -1,0 +1,23 @@
+diff --git a/a.py b/a.py
+index 59cc1d9..9440a4e 100644
+--- a/a.py
++++ b/a.py
+@@ -1,5 +1,9 @@
+-def evolve(name, score, updated):
+-    return {'name': name, 'score': updated}
++from dataclasses import make_dataclass, replace as clone, asdict
++
++
++def replace(name, original_score, *, score):
++    Entry = make_dataclass('Entry', ['name', 'score'], frozen=True)
++    return asdict(clone(Entry(name, original_score), score=score))
+ 
+ 
+ def clean_title(text):
+diff --git a/b.py b/b.py
+index b9b4d25..0c7cde8 100644
+--- a/b.py
++++ b/b.py
+@@ -1 +1 @@
+-from a import evolve
++from a import replace

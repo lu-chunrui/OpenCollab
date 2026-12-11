@@ -1,0 +1,60 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_dependency_upgrade_fix __________________________
+/tests/test_state.py:115: in test_dependency_upgrade_fix
+    assert result.returncode == 0, (
+E   AssertionError: Test command failed with exit code 1
+E     STDOUT:
+E     __________________ test_invoke_anonymous[median-median] _____________________
+E     
+E     name = 'median', func = Median()
+E     
+E         @pytest.mark.parametrize("name,func", inspect.getmembers(SF, inspect.isfunction))
+E         def test_invoke_anonymous(name, func):
+E             # array_size - converts to `size` but `array_size` and `size` behave differently
+E             # exists - the spark exists takes a lambda function and the exists in SQLGlot seems more basic
+E             # make_interval - SQLGlot doesn't support week
+E             # to_char - convert to a cast that ignores the format provided
+E             # ltrim/rtrim - don't seem to convert correctly on some engines
+E             ignore_funcs = {"array_size", "contains", "exists", "make_interval", "regexp_extract_all", "to_char", "ltrim", "rtrim"}
+E             if "invoke_anonymous_function" in inspect.getsource(func) and name not in ignore_funcs:
+E                 func = parse_one(f"{name}()", read="spark", error_level=ErrorLevel.IGNORE)
+E     >           assert isinstance(func, exp.Anonymous)
+E     E           AssertionError: assert False
+E     E            +  where False = isinstance(Median(), <class 'sqlglot.expressions.Anonymous'>)
+E     E            +    where <class 'sqlglot.expressions.Anonymous'> = exp.Anonymous
+E     
+E     tests/unit/standalone/test_functions.py:23: AssertionError
+E     =============================== warnings summary ===============================
+E     ../deps/_pytest/nodes.py:329
+E       /deps/_pytest/nodes.py:329: PytestUnknownMarkWarning: Unknown pytest.mark.fast - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+E         marker_ = getattr(MARK_GEN, marker)
+E     
+E     -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+E     =========================== short test summary info ============================
+E     FAILED tests/unit/standalone/test_functions.py::test_invoke_anonymous[median-median]
+E     !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+E     1 failed, 230 passed, 1 warning in 1.66s
+E     
+E     STDERR:
+E     WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args='/usr/local/bin/python -m pip install pytest-xdist databricks-sql-connector && /usr/local/bin/py.../warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n").returncode
+=============================== warnings summary ===============================
+../deps/_pytest/cacheprovider.py:475
+  /deps/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/pytest-cache-files-73gowqhz'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../deps/_pytest/cacheprovider.py:429
+  /deps/_pytest/cacheprovider.py:429: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/tests/pytest-cache-files-l41v857c'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+../deps/_pytest/stepwise.py:51
+  /deps/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/pytest-cache-files-s0ca2_q4'
+    session.config.cache.set(STEPWISE_CACHE_DIR, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/test_state.py::test_dependency_upgrade_fix - AssertionError: ...
+1 failed, 3 warnings in 3.90s

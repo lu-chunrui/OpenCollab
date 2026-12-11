@@ -1,0 +1,17 @@
+partial worktree diff failed for aid 1: worktree diff extraction failed: ignored untracked files cannot be included in patch evidence; worktree retained at /tmp/opencollab-wt-o7ctu75t/
+environment cleanup failed for /tmp/opencollab-wt-o7ctu75t/
+Traceback (most recent call last):
+  File "/framework/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/framework/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/framework/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/framework/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/framework/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-o7ctu75t/
+worktree pool release failed: environment pool cleanup failed; retry state retained: /tmp/opencollab-wt-o7ctu75t/: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-o7ctu75t/

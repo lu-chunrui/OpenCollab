@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T014645Z-91b7911ff524",
+  "run_id": "20261211T014645Z-91b7911ff524-9206e388f20341aa",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "case": "eakmanrq__sqlframe__200",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T01:46:45+00:00",
+  "finished_at": "2026-12-11T01:47:30+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 21693 of 11359 remaining tokens, leaving no output headroom",
+  "tokens": 138641,
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 45.307,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "setup.py"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T014645Z-91b7911ff524-9206e388f20341aa",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "draft-application.diff",
+    "draft-hidden.log",
+    "draft-runtime.log",
+    "public-draft.log",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

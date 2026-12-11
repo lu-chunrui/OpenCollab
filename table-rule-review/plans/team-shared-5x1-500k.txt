@@ -1,0 +1,13 @@
+# team-shared-5x1-500k
+# task method repeat
+# source = README.md shared-budget table [table]
+# model = "deepseek-flash"
+# temperature = 0.2
+# team_seat_budget = "shared"
+# sdk_token_budget = 500000
+# timeout_s = 180
+b-only Team 1
+required-keyword Team 1
+edge-behavior-minus-two Team 1
+branch-equivalent-negative Team 1
+dual-dependency-uplift Team 1

@@ -1,0 +1,100 @@
+{
+  "case": "optional-default-increased",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:16:54+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "33d2de44510fa66691c884c4e8d237890d577d8c956d636a38b26fc17b03b06d",
+  "final_head_tree": "29f5b7c78e0767d3a78ac17fddd7afcc3b65ec62",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 13035 of 4568 remaining tokens, leaving no output headroom",
+  "tokens": 134541,
+  "elapsed_s": 44.321,
+  "metrics": {
+    "run_id": "team-ae1df884e77e44258cd056d8a21fe907",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "The Coder correctly rejected my first instruction: bias=0 yields value+0, not value+10. I verified the arithmetic myself (read_value(0,bias=0)==0 vs read_value(0,bias=10)==10) and confirmed the correct fix is `read_value(value, bias=10)` in c.py. Sent the Coder the corrected exact c.py content with instructions to verify and commit, and sent the Tester the corrected expectation. Waiting on the Coder's commit sha to check out into the delivered tree.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      -4,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      28,
+      116
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-b9b07bc4010a4698",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:17:49+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 55.911,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-b9b07bc4010a4698"
+}

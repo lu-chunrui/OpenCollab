@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T111749Z-fc381d8222be",
+  "entry": "team-expand-live.py",
+  "created_at": "2026-12-10T11:17:49+00:00",
+  "settings": {
+    "dataset_cases": {
+      "phone2numeric__rename": "django-derived",
+      "slugify__signature": "django-derived",
+      "leap": "exercism-python",
+      "collatz-conjecture": "exercism-python"
+    },
+    "budget": 150000,
+    "model": "deepseek-flash",
+    "temperature": 0.2,
+    "timeout_s": 180,
+    "repeats": 2,
+    "parallel": 4,
+    "team_delivery": "analyst"
+  },
+  "runs": [
+    {
+      "case": "phone2numeric__rename",
+      "method": "equal",
+      "repeat": 1
+    },
+    {
+      "case": "phone2numeric__rename",
+      "method": "shared",
+      "repeat": 1
+    },
+    {
+      "case": "slugify__signature",
+      "method": "equal",
+      "repeat": 1
+    },
+    {
+      "case": "slugify__signature",
+      "method": "shared",
+      "repeat": 1
+    },
+    {
+      "case": "leap",
+      "method": "equal",
+      "repeat": 1
+    },
+    {
+      "case": "leap",
+      "method": "shared",
+      "repeat": 1
+    },
+    {
+      "case": "collatz-conjecture",
+      "method": "equal",
+      "repeat": 1
+    },
+    {
+      "case": "collatz-conjecture",
+      "method": "shared",
+      "repeat": 1
+    },
+    {
+      "case": "phone2numeric__rename",
+      "method": "shared",
+      "repeat": 2
+    },
+    {
+      "case": "phone2numeric__rename",
+      "method": "equal",
+      "repeat": 2
+    },
+    {
+      "case": "slugify__signature",
+      "method": "shared",
+      "repeat": 2
+    },
+    {
+      "case": "slugify__signature",
+      "method": "equal",
+      "repeat": 2
+    },
+    {
+      "case": "leap",
+      "method": "shared",
+      "repeat": 2
+    },
+    {
+      "case": "leap",
+      "method": "equal",
+      "repeat": 2
+    },
+    {
+      "case": "collatz-conjecture",
+      "method": "shared",
+      "repeat": 2
+    },
+    {
+      "case": "collatz-conjecture",
+      "method": "equal",
+      "repeat": 2
+    }
+  ]
+}

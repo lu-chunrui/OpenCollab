@@ -1,0 +1,24 @@
+{
+  "case": "dual-dependency-uplift",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unavailable",
+      "basis": "no verified pair of draft and final source in this record"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture"
+    }
+  },
+  "record": {
+    "case": "dual-dependency-uplift",
+    "arm": "Team",
+    "repeat": 1,
+    "passed": true,
+    "status": "预算中止",
+    "tokens": 481318,
+    "elapsed_s": 113.6
+  }
+}

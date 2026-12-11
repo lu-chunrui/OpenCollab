@@ -1,0 +1,96 @@
+{
+  "case": "dual-dependency-identity",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:18:42+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "fc110b3196c742de9bbb54b7f4eb8d438e3bcfacd40d7a0fa207c56fd49a9f4b",
+  "final_head_tree": "4bb3f39ab0d7b389afadd484517aa5e73f876168",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 13150 of 3887 remaining tokens, leaving no output headroom",
+  "tokens": 131948,
+  "elapsed_s": 43.361,
+  "metrics": {
+    "run_id": "team-95e2b6f78a48488694fc00d3617e7319",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Diagnosed the break: upstream changed a.py's bump from value+1 to value+0, so the old c.py draft (read_value + bump - (value+1)) now returns value+9 and test_public.py fails. Sent the Coder the exact required c.py (from a import read_value; produce_c returns read_value(value)) with constraints and local verification steps, and asked the Tester to verify the fix (public test, value+10 across inputs, import/shape rules, a.py/b.py untouched). Waiting for the Coder's commit sha to check out and for the Tester's evidence.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-da628eb3a22a47ff",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:19:36+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 55.383,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-da628eb3a22a47ff"
+}

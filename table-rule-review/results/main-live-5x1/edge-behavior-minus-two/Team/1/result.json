@@ -1,0 +1,64 @@
+{
+  "case": "edge-behavior-minus-two",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unchanged",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "edge-behavior-minus-two",
+    "arm": "Team",
+    "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": false,
+    "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+    "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+    "status": "stopped",
+    "reason": "budget exhausted before model call: conservative input reservation requires 6376 of 3019 remaining tokens, leaving no output headroom",
+    "tokens": 7647,
+    "elapsed_s": 9.252,
+    "failures": [],
+    "passed": false,
+    "c_check": {
+      "passed": false,
+      "actual": [
+        -10,
+        7,
+        13,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "assistant_messages": 2,
+    "tool_calls": {
+      "team_status": 1,
+      "bash": 2
+    },
+    "normal_delivery_passed": false
+  }
+}

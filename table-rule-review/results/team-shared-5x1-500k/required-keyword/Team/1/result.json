@@ -1,0 +1,24 @@
+{
+  "case": "required-keyword",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unavailable",
+      "basis": "no verified pair of draft and final source in this record"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture"
+    }
+  },
+  "record": {
+    "case": "required-keyword",
+    "arm": "Team",
+    "repeat": 1,
+    "passed": true,
+    "status": "正常结束",
+    "tokens": 225217,
+    "elapsed_s": 72.34
+  }
+}

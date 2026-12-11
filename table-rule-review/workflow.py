@@ -119,6 +119,10 @@ async def review_impact(ctx, case: ChangeCase, draft: CallPlan, diff: str) -> di
         f"当前调用方草稿：\n{case.helper.caller(draft)}\n原版依赖模块：\n{case.before}\n"
         f"依赖代码差异：\n{diff or '（无文本变更）'}"
     )
+    return await request_impact_review(ctx, prompt)
+
+
+async def request_impact_review(ctx, prompt: str) -> dict:
     try:
         decision = await ctx.agent(prompt, schema=IMPACT, label="impact_review",
                                    budget=REVIEWER_BUDGET, timeout=REVIEWER_TIMEOUT)

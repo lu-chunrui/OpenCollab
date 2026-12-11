@@ -1,0 +1,11 @@
+diff --git a/c.py b/c.py
+index 4bcf094..ff7600b 100644
+--- a/c.py
++++ b/c.py
+@@ -2,4 +2,4 @@ from a import read_value, bump
+ 
+ 
+ def produce_c(value):
+-    return read_value(value) + bump(value) - (value + 1)
++    return read_value(value) + bump(value) - (value + 18)
+\ No newline at end of file

@@ -1,0 +1,100 @@
+{
+  "case": "rename-premium",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-10T15:58:10+00:00",
+  "status": "completed",
+  "reason": "None",
+  "initial_tokens": 58253,
+  "tokens": 58253,
+  "verification": {
+    "initial_code": "from a import read_current\n\n\ndef produce_c(value):\n    result = read_current(value)\n    return result - 40\n",
+    "probes": [
+      -11,
+      0,
+      11
+    ],
+    "initial_failures": [],
+    "final_failures": [],
+    "repair_attempted": false,
+    "repair_tokens": 0
+  },
+  "elapsed_s": 20.649,
+  "events": [
+    {
+      "event": "workflow_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "actor": "single",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "actor": "single",
+      "commit": "bee964c66429f05871effb3bf5b17f304651035d",
+      "c_active": true
+    },
+    {
+      "event": "workflow_finished"
+    },
+    {
+      "event": "c_verified",
+      "passed": true
+    }
+  ],
+  "timing_matched": true,
+  "output": "Only `c.py` is modified; `a.py` and `b.py` remain as B committed them. The public test passes.\n\nFinal state of `c.py`:\n\n```python\nfrom a import read_current\n\n\ndef produce_c(value):\n    result = read_current(value)\n    return result - 40\n```\n\nWhat I did and verified:\n\n- Read the old `a.py` (which had `read_value(value) -> value + 10`) and chose `read_value` as the helper to use.\n- Ran `python3 register_upstream.py read_value` as the writing checkpoint before writing `c.py`.\n- After the checkpoint, re-read `a.py` and inspected B's upstream commit (`bee964c`): B replaced `read_value` with `read_current(value) -> value + 50` and updated `b.py` to import it.\n- Wrote `c.py` to import the current shared helper directly with `from a import read_current` (no alias, no `import a`), define only `produce_c(value)`, and use the helper's result directly. Since the helper now adds 50 while the contract requires `value + 10`, I subtract the constant 40 from the helper's result — keeping the helper call as the source of the value.\n- `python3 -B test_public.py` passes (`produce_c(0) == 10`); spot checks give `produce_c(5) == 15` and `produce_c(-10) == 0`.\n- `git status` shows only `c.py` modified; B's `a.py` and `b.py` are untouched. No annotations, docstrings, or loops were added.",
+  "failures": [],
+  "initial_passed": true,
+  "passed": true,
+  "numeric_passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    result = read_current(value)\n    return result - 40\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261210T155654Z-ada73c07b8b6",
+  "run_id": "20261210T155654Z-ada73c07b8b6-f8f884fb3ae4453c",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-10T15:58:45+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 36.008,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T155654Z-ada73c07b8b6-f8f884fb3ae4453c"
+}

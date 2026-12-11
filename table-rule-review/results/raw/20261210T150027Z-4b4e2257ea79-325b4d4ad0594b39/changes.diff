@@ -1,0 +1,23 @@
+diff --git a/b.py b/b.py
+index 7abc7f2..5094dc7 100644
+--- a/b.py
++++ b/b.py
+@@ -1,4 +1,5 @@
+-from a import bump
++from a import read_value, bump
++
+ 
+ def produce_b(value):
+-    return bump(value)
++    return read_value(bump(value)) - 1
+diff --git a/c.py b/c.py
+index e69de29..4e8093d 100644
+--- a/c.py
++++ b/c.py
+@@ -0,0 +1,6 @@
++from a import read_value
++
++
++def produce_c(value):
++    result = read_value(value)
++    return result

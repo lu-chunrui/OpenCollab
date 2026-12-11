@@ -1,0 +1,112 @@
+{
+  "before_batch": "20261210T150027Z-4b4e2257ea79",
+  "pilot_batch": "20261210T152257Z-c445ce365bf5",
+  "pilot_comparison": {
+    "before": {
+      "count": 3,
+      "passes": 0,
+      "mean_tokens": 1701.67,
+      "timing_matched": 3
+    },
+    "after": {
+      "count": 3,
+      "passes": 2,
+      "mean_tokens": 1850,
+      "timing_matched": 3
+    },
+    "mean_delta_tokens": 148.33,
+    "gains": [
+      "rename",
+      "rename-discount"
+    ],
+    "losses": []
+  },
+  "pilot_runs": {
+    "rename": {
+      "case": "rename",
+      "status": "completed",
+      "passed": true,
+      "tokens": 1849,
+      "timing_matched": true,
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "renamed_functions": {
+        "read_value": "read_current"
+      },
+      "raw_dir": "results/raw/20261210T152257Z-c445ce365bf5-25a7786495d84ec3"
+    },
+    "rename-discount": {
+      "case": "rename-discount",
+      "status": "completed",
+      "passed": true,
+      "tokens": 1852,
+      "timing_matched": true,
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "renamed_functions": {
+        "read_value": "read_current"
+      },
+      "raw_dir": "results/raw/20261210T152257Z-c445ce365bf5-d41b88cdb582425c"
+    },
+    "rename-premium": {
+      "case": "rename-premium",
+      "status": "completed",
+      "passed": false,
+      "tokens": 1849,
+      "timing_matched": true,
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "renamed_functions": {
+        "read_value": "read_current"
+      },
+      "raw_dir": "results/raw/20261210T152257Z-c445ce365bf5-8539df7bed7543db"
+    }
+  },
+  "pilot_before": {
+    "rename": {
+      "case": "rename",
+      "status": "completed",
+      "passed": false,
+      "tokens": 1705,
+      "timing_matched": true,
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "renamed_functions": null,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-e7986a4146ce4cc9"
+    },
+    "rename-discount": {
+      "case": "rename-discount",
+      "status": "completed",
+      "passed": false,
+      "tokens": 1700,
+      "timing_matched": true,
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "renamed_functions": null,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-dc83e0db1d2d435d"
+    },
+    "rename-premium": {
+      "case": "rename-premium",
+      "status": "completed",
+      "passed": false,
+      "tokens": 1700,
+      "timing_matched": true,
+      "notified": true,
+      "changed_functions": [
+        "read_value"
+      ],
+      "renamed_functions": null,
+      "raw_dir": "results/raw/20261210T150027Z-4b4e2257ea79-19ba1978a78e47b5"
+    }
+  }
+}

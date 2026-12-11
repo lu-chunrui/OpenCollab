@@ -1,0 +1,566 @@
+{
+  "cases": 50,
+  "reused_from_10": 10,
+  "new_to_comparison": 40,
+  "authored_bump_cases": 9,
+  "expected_notify": 25,
+  "expected_skip": 25,
+  "jobs": 200,
+  "fixture_precheck": [
+    {
+      "case": "required-keyword",
+      "family": "required-keyword",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "b-only",
+      "family": "b-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "family": "edge-behavior",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "family": "dual-dependency",
+      "reference_c_calls": [
+        "bump",
+        "read_value"
+      ],
+      "expected_notification": [
+        "bump"
+      ],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "return-shape-renormalize",
+      "family": "return-shape",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "family": "branch-equivalent",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "b-only-identity",
+      "family": "b-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "no-update-discount",
+      "family": "no-update",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "format-only-parentheses",
+      "family": "format-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "b-only-decrement",
+      "family": "b-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": true,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "rename",
+      "family": "rename",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "b-only-split-add",
+      "family": "b-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "rename-discount",
+      "family": "rename",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "family": "b-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "rename-premium",
+      "family": "rename",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "no-update",
+      "family": "no-update",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "required-keyword-offset",
+      "family": "required-keyword",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "no-update-use-read",
+      "family": "no-update",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "family": "required-keyword",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "no-update-combine",
+      "family": "no-update",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "checkpoint-holdout-keyword",
+      "family": "required-keyword",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "no-update-normalize",
+      "family": "no-update",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "return-shape",
+      "family": "return-shape",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "format-only-comment",
+      "family": "format-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "return-shape-negative-base",
+      "family": "return-shape",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "format-only-spacing",
+      "family": "format-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "checkpoint-holdout-record",
+      "family": "return-shape",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "format-only-line-wrap",
+      "family": "format-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "optional-default-preserved",
+      "family": "optional-default",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "family": "format-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "optional-default-decreased",
+      "family": "optional-default",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "checkpoint-holdout-unrelated",
+      "family": "b-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "family": "positional-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-required-keyword",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "positional-only-required-offset",
+      "family": "positional-only",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-required-positional",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "family": "edge-behavior",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-default",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "checkpoint-holdout-window",
+      "family": "edge-behavior",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-reordered",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "checkpoint-holdout-negative-tail",
+      "family": "edge-behavior",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-record-primary",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "equivalent-commute",
+      "family": "equivalent",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-record-alternate",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "family": "branch-equivalent",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-negative",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "family": "dual-dependency",
+      "reference_c_calls": [
+        "bump",
+        "read_value"
+      ],
+      "expected_notification": [
+        "bump",
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-window",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "checkpoint-holdout-two-helpers",
+      "family": "dual-dependency",
+      "reference_c_calls": [
+        "bump",
+        "read_value"
+      ],
+      "expected_notification": [
+        "bump",
+        "read_value"
+      ],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    },
+    {
+      "case": "unrelated-bump-single-value",
+      "family": "unrelated-bump-api",
+      "reference_c_calls": [
+        "read_value"
+      ],
+      "expected_notification": [],
+      "inherited_from_10": false,
+      "b_and_c_reference_checks_passed": true
+    }
+  ]
+}

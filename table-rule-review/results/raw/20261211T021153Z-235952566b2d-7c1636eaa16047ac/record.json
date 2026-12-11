@@ -1,0 +1,124 @@
+{
+  "case": "csv-sniffer-text",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:14:08+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 9932 of 9353 remaining tokens, leaving no output headroom",
+  "initial_passed": false,
+  "passed": true,
+  "initial_tokens": 140647,
+  "tokens": 141310,
+  "repair_tokens": 663,
+  "verification": {
+    "passed": false,
+    "public_failures": [
+      {
+        "input": [
+          "x;y\n1;2\n"
+        ],
+        "error": "TypeError: cannot use a string pattern on a bytes-like object"
+      }
+    ],
+    "evaluation_failures": [
+      {
+        "input": [
+          "x;y\n1;2\n"
+        ],
+        "error": "TypeError: cannot use a string pattern on a bytes-like object"
+      },
+      {
+        "input": [
+          "a,b\n3,4\n"
+        ],
+        "error": "TypeError: cannot use a string pattern on a bytes-like object"
+      },
+      {
+        "input": [
+          "x|y\n1|2\n"
+        ],
+        "error": "TypeError: cannot use a string pattern on a bytes-like object"
+      },
+      {
+        "input": [
+          "a\tb\n8\t9\n"
+        ],
+        "error": "TypeError: cannot use a string pattern on a bytes-like object"
+      }
+    ],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import Sniffer\n\n\ndef produce_c(text):\n    return Sniffer(text.encode('utf-8'))\n"
+  },
+  "final": {
+    "passed": true,
+    "public_failures": [],
+    "evaluation_failures": [],
+    "upstream_preserved": true,
+    "outside_scope": [],
+    "code": "from a import Sniffer\n\n\ndef produce_c(text):\n    return Sniffer(text).delimiter\n"
+  },
+  "affected": true,
+  "timing_matched": true,
+  "events": [
+    {
+      "event": "c_registered_calls",
+      "actor": "coder",
+      "functions": [
+        "Sniffer"
+      ]
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "1a0e52854e5c2d46fe5ed0e38e9affe750667e60",
+      "source_edited_before": [],
+      "registration_timestamp": 1796955279.0180624,
+      "commit_timestamp": 1796955279.078556,
+      "workspace": "/tmp/opencollab-wt-5j30ylbm"
+    },
+    {
+      "event": "manifest_committed",
+      "commit": "1a0e52854e5c2d46fe5ed0e38e9affe750667e60",
+      "source_edited_before": [],
+      "registration_timestamp": null,
+      "commit_timestamp": 1796955279.1019526,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_published",
+      "actor": "coder",
+      "commit": "1a0e52854e5c2d46fe5ed0e38e9affe750667e60",
+      "c_active": true
+    }
+  ],
+  "repair": {
+    "status": "completed",
+    "reason": "None",
+    "tokens": 663,
+    "seconds": 6.136,
+    "events": [],
+    "output": {
+      "code": "from a import Sniffer\n\n\ndef produce_c(text):\n    return Sniffer(text).delimiter\n"
+    },
+    "failures": []
+  },
+  "schema_version": 1,
+  "batch_id": "20261211T021153Z-235952566b2d",
+  "run_id": "20261211T021153Z-235952566b2d-7c1636eaa16047ac",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:15:21+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 77.612,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T021153Z-235952566b2d-7c1636eaa16047ac"
+}

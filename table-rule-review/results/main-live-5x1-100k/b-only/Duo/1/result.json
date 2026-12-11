@@ -1,0 +1,85 @@
+{
+  "case": "b-only",
+  "method": "Duo",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unchanged",
+      "basis": "recorded draft or hash-verified fixture to final c.py"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture; latest hash verified"
+    }
+  },
+  "record": {
+    "case": "b-only",
+    "arm": "Duo",
+    "sdk_token_budget": 100000,
+    "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "draft_passes_old": true,
+    "draft_passes_new": true,
+    "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+    "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+    "status": "completed",
+    "reason": "None",
+    "tokens": 41068,
+    "elapsed_s": 28.793,
+    "failures": [],
+    "passed": true,
+    "c_check": {
+      "passed": true,
+      "actual": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ],
+      "expected": [
+        -10,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        22,
+        110
+      ]
+    },
+    "upstream_preserved": true,
+    "b_preserved": true,
+    "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+    "assistant_messages": 11,
+    "tool_calls": {
+      "bash": 10
+    },
+    "sessions": [
+      {
+        "role": "workflow_agent",
+        "terminal_reason": "completed",
+        "tokens": 13272,
+        "responses": 4
+      },
+      {
+        "role": "workflow_agent",
+        "terminal_reason": "completed",
+        "tokens": 27796,
+        "responses": 7
+      }
+    ],
+    "normal_delivery_passed": true,
+    "budget_stopped": false,
+    "duo_decision": {
+      "status": "incomplete",
+      "winner": null,
+      "adopted": null,
+      "selection_reason": "both-empty"
+    }
+  }
+}

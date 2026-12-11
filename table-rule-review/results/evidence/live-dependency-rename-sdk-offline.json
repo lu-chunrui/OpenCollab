@@ -1,0 +1,270 @@
+{
+  "mode": "OpenCollab SDK, in-process mock transport",
+  "pilot_runs": {
+    "required-keyword": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "1ea957713b8722c269434ba7f33700d13d2a75b0",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": true,
+      "renamed_functions": {}
+    },
+    "b-only": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "0aaa449a2cf86c34ab4fef4a9651417319dacd33",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": []
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": false,
+      "renamed_functions": {}
+    },
+    "rename": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "383aa6666f5ff2cd2570e5113831eab120a032a9",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "rename_notified",
+          "functions": {
+            "read_value": "read_current"
+          }
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": true,
+      "renamed_functions": {
+        "read_value": "read_current"
+      }
+    },
+    "rename-discount": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "1d19bc3575088d77a41dff70972d475e83ca1554",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "rename_notified",
+          "functions": {
+            "read_value": "read_current"
+          }
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": true,
+      "renamed_functions": {
+        "read_value": "read_current"
+      }
+    },
+    "rename-premium": {
+      "sessions": 1,
+      "model_requests": 2,
+      "events": [
+        {
+          "event": "c_started"
+        },
+        {
+          "event": "c_registered_calls",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "b_published",
+          "commit": "be64ed5b560b703ffc9848241fc374e19db314de",
+          "c_active": true
+        },
+        {
+          "event": "notice_decided",
+          "functions": [
+            "read_value"
+          ]
+        },
+        {
+          "event": "rename_notified",
+          "functions": {
+            "read_value": "read_current"
+          }
+        },
+        {
+          "event": "c_finished",
+          "submitted": true
+        }
+      ],
+      "notified": true,
+      "renamed_functions": {
+        "read_value": "read_current"
+      }
+    }
+  },
+  "dataset_reference_validated": [
+    {
+      "case": "required-keyword",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "b-only",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "tracked": [
+        "bump",
+        "read_value"
+      ],
+      "changed_functions": [
+        "bump"
+      ]
+    },
+    {
+      "case": "return-shape-renormalize",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": [
+        "read_value"
+      ]
+    },
+    {
+      "case": "b-only-identity",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "no-update-discount",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "format-only-parentheses",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    },
+    {
+      "case": "b-only-decrement",
+      "tracked": [
+        "read_value"
+      ],
+      "changed_functions": []
+    }
+  ]
+}

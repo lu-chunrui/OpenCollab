@@ -1,0 +1,96 @@
+{
+  "case": "return-shape-negative-base",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:52:55+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "a11a6259bf083043d6a865f791f715c084ede5958eaf82f771e7d357e437118c",
+  "final_head_tree": "8301a1f0ad3b87ce1a0bef5885eefb8b4d69021a",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 13059 of 5245 remaining tokens, leaving no output headroom",
+  "tokens": 114901,
+  "elapsed_s": 41.069,
+  "metrics": {
+    "run_id": "team-78ab811c79b941c8b0d1ee13f84f9e3d",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Checked out the Coder's commit ee8c592 into the delivered workspace (detached HEAD, clean tree). c.py now reads `from a import read_value` and returns `read_value(value)[\"reserved\"]`, i.e. value + 10; a.py and b.py are unchanged from upstream 294e4c7. My own run: test_public.py exit 0, produce_c -> [10, 15, 0, 110] (all int), produce_b -> [-7, -2, -17, 93]. Asked the Tester for independent confirmation, especially that a.py/b.py were not altered; awaiting its report.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"reserved\"]\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-a64fa337ec844fce",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:53:49+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 54.235,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-a64fa337ec844fce"
+}

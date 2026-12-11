@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T135115Z-bd1a4cba800b",
+  "run_id": "20261210T135115Z-bd1a4cba800b-f865f99ee1334318",
+  "entry": "main_experiment/run_main.py",
+  "case": "rename-uplift",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:52:03+00:00",
+  "finished_at": "2026-12-10T13:52:59+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 13958 of 5408 remaining tokens, leaving no output headroom",
+  "tokens": 137282,
+  "api_tokens": null,
+  "elapsed_s": 45.307,
+  "wall_elapsed_s": 57.517,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T135115Z-bd1a4cba800b-f865f99ee1334318",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

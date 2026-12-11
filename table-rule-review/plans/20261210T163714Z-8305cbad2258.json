@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T163714Z-8305cbad2258",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "created_at": "2026-12-10T16:37:14+00:00",
+  "settings": {
+    "dataset": "DepBench 3eef955",
+    "budget": 150000,
+    "timeout_s": 180,
+    "cases": [
+      "iceberg"
+    ],
+    "model": "deepseek-flash",
+    "python_image": "lu:baseline",
+    "c_acceptance": "public-only one repair",
+    "preflight": {
+      "iceberg": {
+        "case": "iceberg",
+        "control": 1,
+        "oracle": 0,
+        "public_oracle": 0,
+        "valid": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Single2",
+      "repeat": 1
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Duo",
+      "repeat": 1
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "apache__iceberg-python__159",
+      "method": "live-dependency",
+      "repeat": 1
+    }
+  ]
+}

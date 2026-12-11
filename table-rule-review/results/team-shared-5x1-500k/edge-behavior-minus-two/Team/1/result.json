@@ -1,0 +1,24 @@
+{
+  "case": "edge-behavior-minus-two",
+  "method": "Team",
+  "repeat": 1,
+  "diffs": {
+    "changes.diff": {
+      "status": "unavailable",
+      "basis": "no verified pair of draft and final source in this record"
+    },
+    "upstream.diff": {
+      "status": "changed",
+      "basis": "task fixture"
+    }
+  },
+  "record": {
+    "case": "edge-behavior-minus-two",
+    "arm": "Team",
+    "repeat": 1,
+    "passed": true,
+    "status": "预算中止",
+    "tokens": 490730,
+    "elapsed_s": 118.13
+  }
+}

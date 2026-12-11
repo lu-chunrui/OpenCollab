@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261210T132842Z-76b09ac72008",
+  "entry": "main_experiment/run_main.py",
+  "created_at": "2026-12-10T13:28:42+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "budget": 150000,
+    "parallel": 18,
+    "timeout_s": 180,
+    "team_seat_budget": "equal",
+    "team_delivery": "analyst",
+    "framework": "/mnt/d/OpenCollab-main/OpenCollab-main"
+  },
+  "runs": [
+    {
+      "case": "rename",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "equivalent",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "no-update",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-decrement",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-identity",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-split-add",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "b-only-subtract-negative",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "rename-identity",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "rename-discount",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "rename-uplift",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "rename-premium",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword-offset",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword-adjustment",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword-delta",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword-surcharge",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-swapped",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-renormalize",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-negative-base",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "return-shape-both-shifted",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "equivalent-commute",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "equivalent-cancel",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "equivalent-subtract-negative",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "equivalent-split-add",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-use-read",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-discount",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-combine",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "no-update-normalize",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-preserved",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-offset-compensated",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-decreased",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-increased",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "optional-default-negative",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-compatible",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-keyword-caller",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-required-offset",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-changed-default",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "positional-only-reordered",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-negative",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-zero",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-upper-limit",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-outliers",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-zero",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-inclusive",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-minus-three",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-outliers",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-discount",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-identity",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-large-offset",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-both-changed",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-comment",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-spacing",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-parentheses",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-line-wrap",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    },
+    {
+      "case": "format-only-trailing-comma",
+      "method": "draft-impact-verified-context",
+      "repeat": 1
+    }
+  ]
+}

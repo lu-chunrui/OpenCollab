@@ -1,0 +1,63 @@
+{
+  "case": "eakmanrq__sqlframe__200",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T01:46:45+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 21693 of 11359 remaining tokens, leaving no output headroom",
+  "initial_tokens": 138641,
+  "team_seat_budget": "shared",
+  "repair_tokens": 0,
+  "tokens": 138641,
+  "initial_passed": false,
+  "passed": false,
+  "verification": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "final": {
+    "passed": false,
+    "hidden_exit": 1,
+    "feedback": [],
+    "upstream_preserved": true,
+    "outside_scope": []
+  },
+  "timing_matched": false,
+  "events": [
+    {
+      "event": "manifest_committed",
+      "commit": "96e19eca4f1c7f540379514b0ad8746a17c5084a",
+      "source_edited_before": [],
+      "registration_timestamp": null,
+      "commit_timestamp": 1796953641.6136656,
+      "workspace": "/run/task"
+    },
+    {
+      "event": "b_materialized_in_delivery",
+      "commit": "96e19eca4f1c7f540379514b0ad8746a17c5084a"
+    }
+  ],
+  "repair": null,
+  "source_edits_at_publish": 0,
+  "schema_version": 1,
+  "batch_id": "20261211T014645Z-91b7911ff524",
+  "run_id": "20261211T014645Z-91b7911ff524-9206e388f20341aa",
+  "entry": "main_experiment/depbench_live/run_depbench_live.py",
+  "finished_at": "2026-12-11T01:47:30+00:00",
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 45.307,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "setup.py"
+    ],
+    "outside_allowed_paths": null,
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T014645Z-91b7911ff524-9206e388f20341aa"
+}

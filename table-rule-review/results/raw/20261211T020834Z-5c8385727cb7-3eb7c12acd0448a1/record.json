@@ -1,0 +1,27 @@
+{
+  "case": "ip-network-mask",
+  "method": "Single2",
+  "repeat": 1,
+  "started_at": "2026-12-11T02:08:34+00:00",
+  "status": "interrupted",
+  "reason": "CancelledError",
+  "error_type": "CancelledError",
+  "schema_version": 1,
+  "batch_id": "20261211T020834Z-5c8385727cb7",
+  "run_id": "20261211T020834Z-5c8385727cb7-3eb7c12acd0448a1",
+  "entry": "main_experiment/pymigbench_live/run_pymigbench_live.py",
+  "finished_at": "2026-12-11T02:09:50+00:00",
+  "tokens": null,
+  "api_tokens": null,
+  "elapsed_s": null,
+  "wall_elapsed_s": 78.586,
+  "passed": null,
+  "score": null,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T020834Z-5c8385727cb7-3eb7c12acd0448a1"
+}

@@ -1,0 +1,57 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_dependency_upgrade_fix __________________________
+/tests/test_state.py:48: in test_dependency_upgrade_fix
+    assert result.returncode == 0, (
+E   AssertionError: Test command failed with exit code 1
+E     STDOUT:
+E     ion error for TableMetadataV1\nproperties\n  Instance is frozen [type=frozen_instance, input_value=None, \ninput_type=NoneType]\n    For further information visit \nhttps://errors.pydantic.dev/2.5/v/frozen_instance\n' = <Result SystemExit(1)>.output
+E     
+E     tests/cli/test_console.py:486: AssertionError
+E     ______________________ test_json_properties_remove_table _______________________
+E     
+E     catalog = test.in.memory.catalog (<class 'tests.catalog.test_base.InMemoryCatalog'>)
+E     
+E         def test_json_properties_remove_table(catalog: InMemoryCatalog) -> None:
+E             catalog.create_table(
+E                 identifier=TEST_TABLE_IDENTIFIER,
+E                 schema=TEST_TABLE_SCHEMA,
+E                 location=TEST_TABLE_LOCATION,
+E                 partition_spec=TEST_TABLE_PARTITION_SPEC,
+E                 properties=TEST_TABLE_PROPERTIES,
+E             )
+E         
+E             runner = CliRunner()
+E             result = runner.invoke(run, ["--output=json", "properties", "remove", "table", "default.my_table", "read.split.target.size"])
+E             assert result.exit_code == 1
+E     >       assert "Writing is WIP" in result.output
+E     E       assert 'Writing is WIP' in '{"type": "ValidationError", "message": "1 validation error for TableMetadataV1\\nproperties\\n  Instance is frozen [t...e=None, input_type=NoneType]\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance"}\n'
+E     E        +  where '{"type": "ValidationError", "message": "1 validation error for TableMetadataV1\\nproperties\\n  Instance is frozen [t...e=None, input_type=NoneType]\\n    For further information visit https://errors.pydantic.dev/2.5/v/frozen_instance"}\n' = <Result SystemExit(1)>.output
+E     
+E     tests/cli/test_console.py:903: AssertionError
+E     =========================== short test summary info ============================
+E     FAILED tests/cli/test_console.py::test_properties_remove_table - AssertionErr...
+E     FAILED tests/cli/test_console.py::test_json_properties_remove_table - assert ...
+E     ========================= 2 failed, 71 passed in 0.96s =========================
+E     
+E     STDERR:
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args='python -m pytest tests/cli/test_console.py', returncode=1, stdout='============================...ove_table - assert ...\n========================= 2 failed, 71 passed in 0.96s =========================\n', stderr='').returncode
+=============================== warnings summary ===============================
+../deps/_pytest/cacheprovider.py:451
+  /deps/_pytest/cacheprovider.py:451: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/nodeids: [Errno 30] Read-only file system: '/tests/.pytest_cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../deps/_pytest/cacheprovider.py:405
+  /deps/_pytest/cacheprovider.py:405: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/lastfailed: [Errno 30] Read-only file system: '/tests/.pytest_cache'
+    config.cache.set("cache/lastfailed", self.lastfailed)
+
+../deps/_pytest/stepwise.py:56
+  /deps/_pytest/stepwise.py:56: PytestCacheWarning: could not create cache path /tests/.pytest_cache/v/cache/stepwise: [Errno 30] Read-only file system: '/tests/.pytest_cache'
+    session.config.cache.set(STEPWISE_CACHE_DIR, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/test_state.py::test_dependency_upgrade_fix - AssertionError: ...
+1 failed, 3 warnings in 3.32s

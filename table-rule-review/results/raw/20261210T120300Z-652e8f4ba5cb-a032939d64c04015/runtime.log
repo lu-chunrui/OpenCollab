@@ -1,0 +1,17 @@
+worktree diff failed for aid 1: worktree diff extraction failed: ignored untracked files cannot be included in patch evidence; worktree retained at /tmp/opencollab-wt-5exf046u/
+environment cleanup failed for /tmp/opencollab-wt-5exf046u/
+Traceback (most recent call last):
+  File "/opt/opencollab/.venv/lib/python3.12/site-packages/opencollab/adapters/worktree_pool.py", line 324, in _cleanup_owned
+    await _finish_cleanup(env.cleanup())
+  File "/opt/opencollab/.venv/lib/python3.12/site-packages/opencollab/adapters/worktree_pool.py", line 41, in _finish_cleanup
+    return await await_owned_operation(operation, propagate_cancellation=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opencollab/.venv/lib/python3.12/site-packages/opencollab/application/async_timeout.py", line 23, in await_owned_operation
+    result = await asyncio.shield(owner)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opencollab/.venv/lib/python3.12/site-packages/opencollab/adapters/_env_worktree.py", line 836, in cleanup
+    await self._cleanup()
+  File "/opt/opencollab/.venv/lib/python3.12/site-packages/opencollab/adapters/_env_worktree.py", line 853, in _cleanup
+    raise RuntimeError(
+RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-5exf046u/
+worktree pool release failed: environment pool cleanup failed; retry state retained: /tmp/opencollab-wt-5exf046u/: RuntimeError: refusing to clean undelivered Git worktree changes; worktree retained at /tmp/opencollab-wt-5exf046u/

@@ -1,0 +1,102 @@
+{
+  "case": "rename-premium",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:14:46+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "8bc13caba548edfb0822a7ead5e46f903e8300282ca012793623a05463a0a6a8",
+  "final_head_tree": "ca3bca55717032b692f5b31fed6d3fa1200c2688",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12781 of 4271 remaining tokens, leaving no output headroom",
+  "tokens": 134845,
+  "elapsed_s": 37.801,
+  "metrics": {
+    "run_id": "team-4daadc5e76e54727b9f01d79b09d572d",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "The Tester independently confirmed all five checks at e3caff5. Let me do a final confirmation that the delivered tree is still at that commit and clean.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_current\n\n\ndef produce_c(value):\n    return read_current(value) - 40\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-97674a3bfa3b49bd",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:15:36+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 50.633,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-97674a3bfa3b49bd"
+}

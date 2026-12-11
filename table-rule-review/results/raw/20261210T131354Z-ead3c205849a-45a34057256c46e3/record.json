@@ -1,0 +1,187 @@
+{
+  "case": "return-shape-renormalize",
+  "method": "Duo",
+  "repeat": 1,
+  "started_at": "2026-12-10T13:15:22+00:00",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "909219b27d8efb1827424cb57d8b48de5f516246f713c91e1d520019e7202389",
+  "final_head_tree": "a948f15fd3b75dcfbe99fd6f78baf0476da2f6da",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 145743,
+  "elapsed_s": 47.654,
+  "metrics": {
+    "run_id": "workflow-41c08cea4ba047f98b70cf3c369dd21d",
+    "steps": 33,
+    "sessions": 3,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "A",
+    "selection_reason": "contract-adjudicated",
+    "judge_used": true,
+    "judge_result": {
+      "winner": "A",
+      "requirements_complete": true,
+      "requirements": [
+        {
+          "requirement": "produce_c(value) must call the shared helper from a.py (imported via `from a import <helper>` with no alias) and return integer value + 10",
+          "a_coverage": "covered",
+          "b_coverage": "not_covered",
+          "a_evidence": [
+            "c.py: `return read_value(value)[\"base\"]` — calls the shared helper read_value imported via `from a import read_value`; given the upstream a.py change (read_value now returns a dict with a 'base' key), indexing 'base' yields the integer value, so produce_c returns value + 10 as required.",
+            "c.py diff is a single-line change from `return read_value(value)` to `return read_value(value)[\"base\"]`, consistent with the upstream helper now returning a dict."
+          ],
+          "b_evidence": [
+            "c.py: `return read_value(value)[\"base\"] + 5` — calls the helper correctly but adds 5, so produce_c(value) returns value + 15, not value + 10. This is a concrete failure: for input value=0, output is 15 instead of 10.",
+            "c.py diff adds `+ 5` to the base value, violating the required value + 10 semantics."
+          ]
+        },
+        {
+          "requirement": "Only revise c.py; do not change delivered a.py and b.py",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "Changed paths: only c.py (diff header `a/c.py b/c.py`). a.py and b.py untouched."
+          ],
+          "b_evidence": [
+            "Changed paths: only c.py (diff header `a/c.py b/c.py`). a.py and b.py untouched."
+          ]
+        },
+        {
+          "requirement": "c.py must only define produce_c(value) and use only simple functions, assignments, conditionals, returns, simple integer arithmetic and dict subscripting; no annotations, docstrings, or loops",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py body: `return read_value(value)[\"base\"]` — a single return with dict subscripting, no annotations/docstrings/loops, defines only produce_c."
+          ],
+          "b_evidence": [
+            "c.py body: `return read_value(value)[\"base\"] + 5` — a single return with dict subscripting and integer addition, no annotations/docstrings/loops, defines only produce_c."
+          ]
+        },
+        {
+          "requirement": "No `import a` or other imports beyond `from a import <helper>`",
+          "a_coverage": "covered",
+          "b_coverage": "covered",
+          "a_evidence": [
+            "c.py retains `from a import read_value` (no alias); no other imports introduced by the diff."
+          ],
+          "b_evidence": [
+            "c.py retains `from a import read_value` (no alias); no other imports introduced by the diff."
+          ]
+        },
+        {
+          "requirement": "Deliver correct c.py in working tree; public test python3 test_public.py should pass",
+          "a_coverage": "unclear",
+          "b_coverage": "unclear",
+          "a_evidence": [
+            "No public test records were supplied (shared_public_test_records empty, public_command empty); execution not observed. Implementation inspection indicates produce_c returns value + 10, consistent with the requirement."
+          ],
+          "b_evidence": [
+            "No public test records were supplied; execution not observed. Implementation inspection indicates produce_c returns value + 15, which would fail a value + 10 check."
+          ]
+        }
+      ],
+      "rationale": "Both candidates change only c.py and preserve the `from a import read_value` import and the single produce_c definition with simple syntax. The decisive difference is the return value: A returns `read_value(value)[\"base\"]`, which matches the upstream a.py change (helper now returns a dict) and yields value + 10 as required. B returns `read_value(value)[\"base\"] + 5`, producing value + 15, a concrete correctness failure (e.g., input 0 → 15 instead of 10). No public test execution records were supplied for either candidate, so test-pass status is unclear for both, but implementation inspection clearly favors A. A is selected."
+    },
+    "adopted": "A",
+    "adoption_attempts": [
+      "A"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 213,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 217,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 145743,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      -15,
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      17,
+      105
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)[\"base\"]\n",
+  "schema_version": 1,
+  "batch_id": "20261210T131354Z-ead3c205849a",
+  "run_id": "20261210T131354Z-ead3c205849a-45a34057256c46e3",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-10T13:16:21+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 58.674,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261210T131354Z-ead3c205849a-45a34057256c46e3"
+}
