@@ -1,0 +1,71 @@
+{
+  "case": "edge-behavior-minus-two",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+  "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11774 of 6142 remaining tokens, leaving no output headroom",
+  "tokens": 128265,
+  "elapsed_s": 40.446,
+  "metrics": {
+    "run_id": "team-d14748e969a7404193ee5e709bb74a7e",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "The Tester's snapshot is stale — I already checked the commit out. Let me confirm the delivered tree's current state.",
+  "failures": [
+    {
+      "label": "coder",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    },
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value) - 5 if value == -2 else read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst"
+}

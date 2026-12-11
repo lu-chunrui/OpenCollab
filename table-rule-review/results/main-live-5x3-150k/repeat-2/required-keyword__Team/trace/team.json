@@ -1,0 +1,29 @@
+{
+  "run_id": "team-38ff563cec514fe38c1553fb79333a4d",
+  "started_at": "2026-12-11T07:32:40.757852+00:00",
+  "updated_at": "2026-12-11T07:33:16.855853+00:00",
+  "team_file": "/config/team.collab.yaml",
+  "agents": [
+    {
+      "aid": 0,
+      "role": "analyst",
+      "parent_aid": null,
+      "phase": "stopped",
+      "busy": false
+    },
+    {
+      "aid": 1,
+      "role": "coder",
+      "parent_aid": 0,
+      "phase": "done",
+      "busy": false
+    },
+    {
+      "aid": 2,
+      "role": "tester",
+      "parent_aid": 0,
+      "phase": "stopped",
+      "busy": false
+    }
+  ]
+}

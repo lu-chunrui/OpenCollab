@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T074507Z-8ccc057b3216",
+  "run_id": "20261211T074507Z-8ccc057b3216-f3bae0f010154e0a",
+  "entry": "main_experiment/run_live_dependency.py",
+  "case": "branch-equivalent-negative",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-11T07:45:08+00:00",
+  "finished_at": "2026-12-11T07:45:11+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 2671,
+  "api_tokens": null,
+  "elapsed_s": 2.718,
+  "wall_elapsed_s": 2.79,
+  "passed": false,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T074507Z-8ccc057b3216-f3bae0f010154e0a",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

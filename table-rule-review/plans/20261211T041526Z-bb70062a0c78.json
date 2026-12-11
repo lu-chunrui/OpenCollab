@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T041526Z-bb70062a0c78",
+  "entry": "main_experiment/run_main.py",
+  "created_at": "2026-12-11T04:15:26+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "budget": 150000,
+    "parallel": 2,
+    "timeout_s": 180,
+    "team_seat_budget": "shared",
+    "team_delivery": "analyst",
+    "framework": "/mnt/d/OpenCollab-main/OpenCollab-main",
+    "repeats": 3
+  },
+  "runs": [
+    {
+      "case": "required-keyword",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Team",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword",
+      "method": "Team",
+      "repeat": 2
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Team",
+      "repeat": 2
+    },
+    {
+      "case": "required-keyword",
+      "method": "Team",
+      "repeat": 3
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "Team",
+      "repeat": 3
+    }
+  ]
+}

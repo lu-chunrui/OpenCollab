@@ -1,0 +1,171 @@
+{
+  "case": "branch-equivalent-negative",
+  "method": "live-dependency",
+  "repeat": 1,
+  "started_at": "2026-12-11T07:45:08+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 2671,
+  "elapsed_s": 2.718,
+  "events": [
+    {
+      "event": "c_started"
+    },
+    {
+      "event": "c_registered_calls",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "b_published",
+      "commit": "8e711a7a5c7107001dcd6a63f0fb1b3bc80f30f1",
+      "c_active": true
+    },
+    {
+      "event": "notice_decided",
+      "functions": [
+        "read_value"
+      ]
+    },
+    {
+      "event": "c_finished",
+      "submitted": true
+    },
+    {
+      "event": "c_verified",
+      "passed": false
+    },
+    {
+      "event": "c_repair_started"
+    },
+    {
+      "event": "c_repair_finished",
+      "submitted": true,
+      "passed": false
+    }
+  ],
+  "timing_matched": true,
+  "notified": true,
+  "changed_functions": [
+    "read_value"
+  ],
+  "renamed_functions": {},
+  "b_function_changes": {
+    "a.py": {
+      "bump": {
+        "kind": "modified",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def bump(value):\n-    return value + 1\n+    return value + 21"
+      },
+      "read_value": {
+        "kind": "modified",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -1,2 +1,2 @@\n def read_value(value):\n-    return value + 10\n+    return 10 + value if value < 0 else value + 10"
+      }
+    },
+    "b.py": {}
+  },
+  "c_function_changes": {
+    "c.py": {
+      "produce_c": {
+        "kind": "added",
+        "diff": "--- dependency/v1\n+++ dependency/v2\n@@ -0,0 +1,5 @@\n+def produce_c(value):\n+    result = read_value(value)\n+    if result < 0:\n+        return result + 10\n+    return result"
+      }
+    }
+  },
+  "verification": {
+    "initial_code": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    if result < 0:\n        return result + 10\n    return result + 10",
+    "probes": [
+      -11,
+      -1,
+      0,
+      1,
+      11
+    ],
+    "initial_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "actual": 9
+      },
+      {
+        "input": -1,
+        "expected": 9,
+        "actual": 19
+      },
+      {
+        "input": 0,
+        "expected": 10,
+        "actual": 20
+      },
+      {
+        "input": 1,
+        "expected": 11,
+        "actual": 21
+      },
+      {
+        "input": 11,
+        "expected": 21,
+        "actual": 31
+      }
+    ],
+    "final_failures": [
+      {
+        "input": -11,
+        "expected": -1,
+        "actual": 9
+      }
+    ],
+    "repair_attempted": true,
+    "repair_tokens": 932
+  },
+  "failures": [],
+  "initial_passed": false,
+  "passed": false,
+  "numeric_passed": false,
+  "c_check": {
+    "passed": false,
+    "actual": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    if result < 0:\n        return result + 10\n    return result\n",
+  "upstream_preserved": true,
+  "schema_version": 1,
+  "batch_id": "20261211T074507Z-8ccc057b3216",
+  "run_id": "20261211T074507Z-8ccc057b3216-f3bae0f010154e0a",
+  "entry": "main_experiment/run_live_dependency.py",
+  "finished_at": "2026-12-11T07:45:11+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 2.79,
+  "score": 0,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "a.py",
+      "b.py",
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T074507Z-8ccc057b3216-f3bae0f010154e0a"
+}

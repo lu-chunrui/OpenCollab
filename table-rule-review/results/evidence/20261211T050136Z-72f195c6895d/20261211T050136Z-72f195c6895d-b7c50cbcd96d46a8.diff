@@ -1,0 +1,8 @@
+diff --git a/solution.py b/solution.py
+index d29f6e3..c009abf 100644
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,2 @@
+ def merge_sorted_list(num1, num2, num3):
+-    raise NotImplementedError
++    return sorted(list(num1) + list(num2) + list(num3))

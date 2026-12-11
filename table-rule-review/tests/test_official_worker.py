@@ -1,7 +1,7 @@
 import asyncio
 import subprocess
 
-import official_worker
+from main_experiment import official_worker
 
 
 def test_verified_delivery_rejects_missing_boundary_fix_and_stale_pass(tmp_path, monkeypatch):

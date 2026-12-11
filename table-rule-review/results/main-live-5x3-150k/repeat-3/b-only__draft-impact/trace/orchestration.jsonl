@@ -1,0 +1,1 @@
+{"step":1,"timestamp": 1796974459.0774832, "run_id": "workflow-823c411b86c14aba9485ce91ef2ec2cb", "aid": null, "role": null, "type": "workflow_phase", "payload": {"message": "c-checkpoint"}, "metrics": {"tokens": 0, "latency_s": 0.0}}

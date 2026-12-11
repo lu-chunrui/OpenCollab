@@ -1,0 +1,68 @@
+{
+  "case": "branch-equivalent-negative",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+  "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 37458,
+  "elapsed_s": 12.136,
+  "metrics": {
+    "run_id": "agent-f7771ee5b2dd41ef8ead61f5d0150733",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The draft `c.py` is already correct and compatible with the latest `a.py`, so no revision was needed.\n\n**Analysis:**\n- Upstream `a.py` changed `read_value` to `return 10 + value if value < 0 else value + 10`. Both branches still compute `value + 10`, so the helper's contract is unchanged.\n- The draft `c.py` uses `from a import read_value` (no alias), defines only `produce_c(value)`, and calls the shared helper — satisfying all constraints (no `import a`, no other imports, no annotations/docstrings/loops, only simple statements).\n- `b.py` and `a.py` were left untouched.\n\n**Verification:**\n- `python3 test_public.py` passes.\n- Spot-checked `produce_c` across negative, zero, and positive inputs (`-100, -1, 0, 1, 5, 100`): all return `value + 10` as `int`.\n\nWorking tree is clean; `c.py` remains as the delivered source.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+}

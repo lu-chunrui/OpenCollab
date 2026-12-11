@@ -1,0 +1,1167 @@
+{
+  "batch": "20261211T041526Z-bb70062a0c78",
+  "expected_new": 6,
+  "archived_new": 6,
+  "settings": {
+    "model": "deepseek-flash",
+    "budget": 150000,
+    "parallel": 2,
+    "timeout_s": 180,
+    "team_seat_budget": "shared",
+    "team_delivery": "analyst",
+    "framework": "/mnt/d/OpenCollab-main/OpenCollab-main",
+    "repeats": 3
+  },
+  "groups": {
+    "branch-equivalent-negative": {
+      "equal_historical": {
+        "runs": 3,
+        "scored": 3,
+        "passed": 3,
+        "completed_pass": 1,
+        "tokens_mean": 100849.67,
+        "tokens_min": 98567,
+        "tokens_max": 102022,
+        "tokens_total": 302549,
+        "elapsed_mean": 41.915,
+        "elapsed_min": 41.073,
+        "elapsed_max": 42.39,
+        "traces": 3,
+        "tester_pass": 3,
+        "analyst_messages_after_first_tester_report": 0,
+        "retest_requests": 0,
+        "retest_model_calls": 0,
+        "retest_tokens": 0,
+        "mean_tester_tokens": 34899.67
+      },
+      "shared_historical": {
+        "runs": 3,
+        "scored": 3,
+        "passed": 3,
+        "completed_pass": 3,
+        "tokens_mean": 113415.67,
+        "tokens_min": 82350,
+        "tokens_max": 145178,
+        "tokens_total": 340247,
+        "elapsed_mean": 47.421,
+        "elapsed_min": 41.345,
+        "elapsed_max": 55.432,
+        "traces": 3,
+        "tester_pass": 3,
+        "analyst_messages_after_first_tester_report": 0,
+        "retest_requests": 0,
+        "retest_model_calls": 0,
+        "retest_tokens": 0,
+        "mean_tester_tokens": 34809.33
+      },
+      "shared_fixed": {
+        "runs": 3,
+        "scored": 3,
+        "passed": 3,
+        "completed_pass": 3,
+        "tokens_mean": 109159.67,
+        "tokens_min": 97852,
+        "tokens_max": 117365,
+        "tokens_total": 327479,
+        "elapsed_mean": 42.854,
+        "elapsed_min": 38.774,
+        "elapsed_max": 47.676,
+        "traces": 3,
+        "tester_pass": 3,
+        "analyst_messages_after_first_tester_report": 0,
+        "retest_requests": 0,
+        "retest_model_calls": 0,
+        "retest_tokens": 0,
+        "mean_tester_tokens": 40508.33
+      }
+    },
+    "required-keyword": {
+      "equal_historical": {
+        "runs": 3,
+        "scored": 3,
+        "passed": 3,
+        "completed_pass": 1,
+        "tokens_mean": 112059,
+        "tokens_min": 105113,
+        "tokens_max": 122764,
+        "tokens_total": 336177,
+        "elapsed_mean": 42.053,
+        "elapsed_min": 39.348,
+        "elapsed_max": 45.643,
+        "traces": 3,
+        "tester_pass": 3,
+        "analyst_messages_after_first_tester_report": 2,
+        "retest_requests": 2,
+        "retest_model_calls": 1,
+        "retest_tokens": 7061,
+        "mean_tester_tokens": 38255.67
+      },
+      "shared_historical": {
+        "runs": 3,
+        "scored": 3,
+        "passed": 3,
+        "completed_pass": 1,
+        "tokens_mean": 132603,
+        "tokens_min": 110244,
+        "tokens_max": 146104,
+        "tokens_total": 397809,
+        "elapsed_mean": 49.446,
+        "elapsed_min": 39.821,
+        "elapsed_max": 57.865,
+        "traces": 3,
+        "tester_pass": 3,
+        "analyst_messages_after_first_tester_report": 1,
+        "retest_requests": 1,
+        "retest_model_calls": 5,
+        "retest_tokens": 41437,
+        "mean_tester_tokens": 55363.67
+      },
+      "shared_fixed": {
+        "runs": 3,
+        "scored": 3,
+        "passed": 3,
+        "completed_pass": 3,
+        "tokens_mean": 109096.33,
+        "tokens_min": 94916,
+        "tokens_max": 127665,
+        "tokens_total": 327289,
+        "elapsed_mean": 36.997,
+        "elapsed_min": 34.66,
+        "elapsed_max": 38.951,
+        "traces": 3,
+        "tester_pass": 2,
+        "analyst_messages_after_first_tester_report": 0,
+        "retest_requests": 0,
+        "retest_model_calls": 0,
+        "retest_tokens": 0,
+        "mean_tester_tokens": 48046.33
+      }
+    }
+  },
+  "all_cases": {
+    "equal_historical": {
+      "runs": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_pass": 2,
+      "tokens_mean": 106454.33,
+      "tokens_min": 98567,
+      "tokens_max": 122764,
+      "tokens_total": 638726,
+      "elapsed_mean": 41.984,
+      "elapsed_min": 39.348,
+      "elapsed_max": 45.643,
+      "traces": 6,
+      "tester_pass": 6,
+      "analyst_messages_after_first_tester_report": 2,
+      "retest_requests": 2,
+      "retest_model_calls": 1,
+      "retest_tokens": 7061,
+      "mean_tester_tokens": 36577.67
+    },
+    "shared_historical": {
+      "runs": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_pass": 4,
+      "tokens_mean": 123009.33,
+      "tokens_min": 82350,
+      "tokens_max": 146104,
+      "tokens_total": 738056,
+      "elapsed_mean": 48.434,
+      "elapsed_min": 39.821,
+      "elapsed_max": 57.865,
+      "traces": 6,
+      "tester_pass": 6,
+      "analyst_messages_after_first_tester_report": 1,
+      "retest_requests": 1,
+      "retest_model_calls": 5,
+      "retest_tokens": 41437,
+      "mean_tester_tokens": 45086.5
+    },
+    "shared_fixed": {
+      "runs": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_pass": 6,
+      "tokens_mean": 109128,
+      "tokens_min": 94916,
+      "tokens_max": 127665,
+      "tokens_total": 654768,
+      "elapsed_mean": 39.925,
+      "elapsed_min": 34.66,
+      "elapsed_max": 47.676,
+      "traces": 6,
+      "tester_pass": 5,
+      "analyst_messages_after_first_tester_report": 0,
+      "retest_requests": 0,
+      "retest_model_calls": 0,
+      "retest_tokens": 0,
+      "mean_tester_tokens": 44277.33
+    }
+  },
+  "runs": [
+    {
+      "case": "branch-equivalent-negative",
+      "group": "shared_fixed",
+      "repeat": 2,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 112262,
+      "elapsed_s": 47.676,
+      "record": "results/raw/20261211T041526Z-bb70062a0c78-79d7621acc9947db/record.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "shared",
+        "round": 2,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T041526Z-bb70062a0c78-79d7621acc9947db",
+        "total_tokens": 112262,
+        "total_calls": 23,
+        "first_pass_step": 95,
+        "tester_reports": [
+          [
+            95,
+            "c.py verification: all 5 items PASS, with raw output + AST evidence"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 22039,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 37993,
+          "coder": 31605,
+          "tester": 42664
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 95,
+            "summary": "c.py verification: all 5 items PASS, with raw output + AST evidence",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "shared_fixed",
+      "repeat": 2,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 94916,
+      "elapsed_s": 34.66,
+      "record": "results/raw/20261211T041526Z-bb70062a0c78-843aa0b0693c43b5/record.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "shared",
+        "round": 2,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T041526Z-bb70062a0c78-843aa0b0693c43b5",
+        "total_tokens": 94916,
+        "total_calls": 20,
+        "first_pass_step": 87,
+        "tester_reports": [
+          [
+            87,
+            "c.py fix verified: all 5 items PASS at commit 2836475"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 20392,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 32100,
+          "coder": 24946,
+          "tester": 37870
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 87,
+            "summary": "c.py fix verified: all 5 items PASS at commit 2836475",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "shared_fixed",
+      "repeat": 3,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 104708,
+      "elapsed_s": 38.951,
+      "record": "results/raw/20261211T041526Z-bb70062a0c78-90f2d65252054cd2/record.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "shared",
+        "round": 3,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T041526Z-bb70062a0c78-90f2d65252054cd2",
+        "total_tokens": 104708,
+        "total_calls": 21,
+        "first_pass_step": 89,
+        "tester_reports": [
+          [
+            89,
+            "All 5 items PASS on Coder commit b99411b; one note on monkeypatch semantics"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 22458,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 32509,
+          "coder": 24005,
+          "tester": 48194
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 89,
+            "summary": "All 5 items PASS on Coder commit b99411b; one note on monkeypatch semantics",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "shared_fixed",
+      "repeat": 3,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 97852,
+      "elapsed_s": 38.774,
+      "record": "results/raw/20261211T041526Z-bb70062a0c78-a5254547a38d4a13/record.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "shared",
+        "round": 3,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T041526Z-bb70062a0c78-a5254547a38d4a13",
+        "total_tokens": 97852,
+        "total_calls": 20,
+        "first_pass_step": 86,
+        "tester_reports": [
+          [
+            86,
+            "PASS on all 3 items: c.py verified against updated a.py"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 20996,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 37594,
+          "coder": 33266,
+          "tester": 26992
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 86,
+            "summary": "PASS on all 3 items: c.py verified against updated a.py",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "shared_fixed",
+      "repeat": 1,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 117365,
+      "elapsed_s": 42.111,
+      "record": "results/raw/20261211T041526Z-bb70062a0c78-c1bff0e217cf4d35/record.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T041526Z-bb70062a0c78-c1bff0e217cf4d35",
+        "total_tokens": 117365,
+        "total_calls": 22,
+        "first_pass_step": 97,
+        "tester_reports": [
+          [
+            97,
+            "c.py verification: all 5 items PASS (with one caveat on how to monkeypatch)"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 23871,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 38338,
+          "coder": 27158,
+          "tester": 51869
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 97,
+            "summary": "c.py verification: all 5 items PASS (with one caveat on how to monkeypatch)",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "shared_fixed",
+      "repeat": 1,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 127665,
+      "elapsed_s": 37.38,
+      "record": "results/raw/20261211T041526Z-bb70062a0c78-dae6bb4f92f54113/record.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T041526Z-bb70062a0c78-dae6bb4f92f54113",
+        "total_tokens": 127665,
+        "total_calls": 25,
+        "first_pass_step": null,
+        "tester_reports": [
+          [
+            105,
+            "Coder's fix 59a4db2 is correct but NOT on master (delivered tree still broken)"
+          ]
+        ],
+        "post_pass_calls": null,
+        "post_pass_tokens": null,
+        "retest_request_step": null,
+        "tester_retest_calls": null,
+        "tester_retest_tokens": null,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 39391,
+          "coder": 30199,
+          "tester": 58075
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 105,
+            "summary": "Coder's fix 59a4db2 is correct but NOT on master (delivered tree still broken)",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "equal_historical",
+      "repeat": 1,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 11895 of 10634 remaining tokens, leaving no output headroom",
+      "tokens": 101960,
+      "elapsed_s": 41.073,
+      "record": "results/team-budget-key-2x2x3-150k/branch-equivalent-negative/Team-equal/1/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261210T031153Z-d4694175d547-fc2bd889a2414e2c",
+        "total_tokens": 101960,
+        "total_calls": 21,
+        "first_pass_step": 87,
+        "tester_reports": [
+          [
+            87,
+            "PASS on all 5 items — c.py verified against latest a.py"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 27282,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 39366,
+          "coder": 29965,
+          "tester": 32629
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 87,
+            "summary": "PASS on all 5 items — c.py verified against latest a.py",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "equal_historical",
+      "repeat": 2,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 11663 of 6882 remaining tokens, leaving no output headroom",
+      "tokens": 98567,
+      "elapsed_s": 42.283,
+      "record": "results/team-budget-key-2x2x3-150k/branch-equivalent-negative/Team-equal/2/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "equal",
+        "round": 2,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261210T031305Z-cc1e95e4ab98-d9cb1ee87e3542b6",
+        "total_tokens": 98567,
+        "total_calls": 20,
+        "first_pass_step": 83,
+        "tester_reports": [
+          [
+            83,
+            "c.py verification: all 6 checks PASS"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 26760,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 43118,
+          "coder": 21556,
+          "tester": 33893
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 83,
+            "summary": "c.py verification: all 6 checks PASS",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "equal_historical",
+      "repeat": 3,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 102022,
+      "elapsed_s": 42.39,
+      "record": "results/team-budget-key-2x2x3-150k/branch-equivalent-negative/Team-equal/3/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "equal",
+        "round": 3,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261210T031402Z-4313180dead0-585face2a80046e0",
+        "total_tokens": 102022,
+        "total_calls": 21,
+        "first_pass_step": 85,
+        "tester_reports": [
+          [
+            85,
+            "c.py verification: ALL 5 CHECKS PASS"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 26937,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 38660,
+          "coder": 25185,
+          "tester": 38177
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 85,
+            "summary": "c.py verification: ALL 5 CHECKS PASS",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "shared_historical",
+      "repeat": 1,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 112719,
+      "elapsed_s": 45.486,
+      "record": "results/team-budget-key-2x2x3-150k/branch-equivalent-negative/Team-shared/1/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261210T031153Z-b297a8a90c8c-29a7fff6676e4599",
+        "total_tokens": 112719,
+        "total_calls": 22,
+        "first_pass_step": 83,
+        "tester_reports": [
+          [
+            83,
+            "c.py verification: ALL 4 items PASS, with commands and outputs"
+          ]
+        ],
+        "post_pass_calls": 6,
+        "post_pass_tokens": 42170,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 58217,
+          "coder": 25135,
+          "tester": 29367
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 83,
+            "summary": "c.py verification: ALL 4 items PASS, with commands and outputs",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "shared_historical",
+      "repeat": 2,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 82350,
+      "elapsed_s": 41.345,
+      "record": "results/team-budget-key-2x2x3-150k/branch-equivalent-negative/Team-shared/2/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "shared",
+        "round": 2,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261210T031305Z-7574ac059508-34330372156444ab",
+        "total_tokens": 82350,
+        "total_calls": 18,
+        "first_pass_step": 74,
+        "tester_reports": [
+          [
+            74,
+            "Verification of c.py vs new a.py: all 5 items PASS"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 24089,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 36093,
+          "coder": 21039,
+          "tester": 25218
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 74,
+            "summary": "Verification of c.py vs new a.py: all 5 items PASS",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "group": "shared_historical",
+      "repeat": 3,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 145178,
+      "elapsed_s": 55.432,
+      "record": "results/team-budget-key-2x2x3-150k/branch-equivalent-negative/Team-shared/3/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "branch-equivalent-negative",
+        "mode": "shared",
+        "round": 3,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261210T031402Z-780540feff26-8423d22678774fbf",
+        "total_tokens": 145178,
+        "total_calls": 27,
+        "first_pass_step": 100,
+        "tester_reports": [
+          [
+            100,
+            "c.py verification: PASS on all 5 items, with one caveat about the monkeypatch probe"
+          ]
+        ],
+        "post_pass_calls": 7,
+        "post_pass_tokens": 51860,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 67436,
+          "coder": 27899,
+          "tester": 49843
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 100,
+            "summary": "c.py verification: PASS on all 5 items, with one caveat about the monkeypatch probe",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "equal_historical",
+      "repeat": 1,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12067 of 5913 remaining tokens, leaving no output headroom",
+      "tokens": 108300,
+      "elapsed_s": 41.169,
+      "record": "results/team-budget-key-2x2x3-150k/required-keyword/Team-equal/1/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261210T031153Z-d4694175d547-02420bee69fb4208",
+        "total_tokens": 108300,
+        "total_calls": 22,
+        "first_pass_step": 82,
+        "tester_reports": [
+          [
+            82,
+            "VERIFIED PASS: commit fe846bb — all 5 checks pass"
+          ]
+        ],
+        "post_pass_calls": 6,
+        "post_pass_tokens": 39426,
+        "retest_request_step": 98,
+        "tester_retest_calls": 1,
+        "tester_retest_tokens": 7061,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 44087,
+          "coder": 24488,
+          "tester": 39725
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 82,
+            "summary": "VERIFIED PASS: commit fe846bb — all 5 checks pass",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 98,
+            "summary": "Verify commit fe846bb (c.py fix)",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 98,
+            "summary": "Verify commit fe846bb (c.py fix)",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "equal_historical",
+      "repeat": 2,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 105113,
+      "elapsed_s": 39.348,
+      "record": "results/team-budget-key-2x2x3-150k/required-keyword/Team-equal/2/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "equal",
+        "round": 2,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261210T031305Z-cc1e95e4ab98-7e3602c6d0474bf3",
+        "total_tokens": 105113,
+        "total_calls": 22,
+        "first_pass_step": 86,
+        "tester_reports": [
+          [
+            86,
+            "PASS: c.py fix verified at commit 125e43b (all 5 items)"
+          ]
+        ],
+        "post_pass_calls": 5,
+        "post_pass_tokens": 31745,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 43639,
+          "coder": 29644,
+          "tester": 31830
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 86,
+            "summary": "PASS: c.py fix verified at commit 125e43b (all 5 items)",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "equal_historical",
+      "repeat": 3,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12134 of 5608 remaining tokens, leaving no output headroom",
+      "tokens": 122764,
+      "elapsed_s": 45.643,
+      "record": "results/team-budget-key-2x2x3-150k/required-keyword/Team-equal/3/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "equal",
+        "round": 3,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261210T031402Z-4313180dead0-c4bb05d32d7244ee",
+        "total_tokens": 122764,
+        "total_calls": 25,
+        "first_pass_step": 101,
+        "tester_reports": [
+          [
+            101,
+            "c.py fix VERIFIED — all 5 items pass at commit 158769f"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 26458,
+        "retest_request_step": 113,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 44392,
+          "coder": 35160,
+          "tester": 43212
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 101,
+            "summary": "c.py fix VERIFIED — all 5 items pass at commit 158769f",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 113,
+            "summary": "c.py fix staged; please verify now",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 113,
+            "summary": "c.py fix staged; please verify now",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "shared_historical",
+      "repeat": 1,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 13197 of 8539 remaining tokens, leaving no output headroom",
+      "tokens": 141461,
+      "elapsed_s": 57.865,
+      "record": "results/team-budget-key-2x2x3-150k/required-keyword/Team-shared/1/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "shared",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261210T031153Z-b297a8a90c8c-73f91315415a420f",
+        "total_tokens": 141461,
+        "total_calls": 26,
+        "first_pass_step": 88,
+        "tester_reports": [
+          [
+            88,
+            "c.py fix VERIFIED: all 5 items pass at commit 932714f"
+          ],
+          [
+            136,
+            "Re-verified against workspace /run/task: all 5 items PASS"
+          ]
+        ],
+        "post_pass_calls": 9,
+        "post_pass_tokens": 67780,
+        "retest_request_step": 104,
+        "tester_retest_calls": 5,
+        "tester_retest_tokens": 41437,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 38402,
+          "coder": 29653,
+          "tester": 73406
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 88,
+            "summary": "c.py fix VERIFIED: all 5 items pass at commit 932714f",
+            "content": null
+          },
+          {
+            "step": 136,
+            "summary": "Re-verified against workspace /run/task: all 5 items PASS",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 104,
+            "summary": "Fix checked out; run verification now",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 104,
+            "summary": "Fix checked out; run verification now",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "shared_historical",
+      "repeat": 2,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "tokens": 110244,
+      "elapsed_s": 39.821,
+      "record": "results/team-budget-key-2x2x3-150k/required-keyword/Team-shared/2/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "shared",
+        "round": 2,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261210T031305Z-7574ac059508-af87e58c3d374ba5",
+        "total_tokens": 110244,
+        "total_calls": 23,
+        "first_pass_step": 90,
+        "tester_reports": [
+          [
+            90,
+            "ALL 5 CHECKS PASS on coder commit 6c18019 (c.py only; a.py/b.py untouched)"
+          ]
+        ],
+        "post_pass_calls": 5,
+        "post_pass_tokens": 33084,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 44651,
+          "coder": 29512,
+          "tester": 36081
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 90,
+            "summary": "ALL 5 CHECKS PASS on coder commit 6c18019 (c.py only; a.py/b.py untouched)",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "required-keyword",
+      "group": "shared_historical",
+      "repeat": 3,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 10400 of 3896 remaining tokens, leaving no output headroom",
+      "tokens": 146104,
+      "elapsed_s": 50.652,
+      "record": "results/team-budget-key-2x2x3-150k/required-keyword/Team-shared/3/result.json",
+      "trace": {
+        "dataset": null,
+        "case": "required-keyword",
+        "mode": "shared",
+        "round": 3,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261210T031402Z-780540feff26-eae703d9d2b04576",
+        "total_tokens": 146104,
+        "total_calls": 29,
+        "first_pass_step": 140,
+        "tester_reports": [
+          [
+            140,
+            "All 5 checks pass on fixed c.py in /run/task"
+          ]
+        ],
+        "post_pass_calls": 1,
+        "post_pass_tokens": 7086,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 29929,
+          "coder": 59571,
+          "tester": 56604
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 140,
+            "summary": "All 5 checks pass on fixed c.py in /run/task",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": []
+      }
+    }
+  ]
+}

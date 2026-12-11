@@ -1,0 +1,93 @@
+{
+  "case": "dual-dependency-uplift",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+  "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 57188,
+  "elapsed_s": 28.45,
+  "metrics": {
+    "run_id": "workflow-da442ba45d09463f916d438ba274a235",
+    "steps": 15,
+    "sessions": 2,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "identical-diff",
+    "judge_used": false,
+    "judge_result": null,
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": true,
+        "diff_bytes": 266,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 266,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 57188,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+}

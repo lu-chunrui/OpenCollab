@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/12",
+  "method": "Shared-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:01:36+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 126093,
+  "elapsed_s": 42.231,
+  "metrics": {
+    "run_id": "team-cd310cbd89c64530aae9bcfeb35506a2",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "No further action needed. The Tester's message re-confirms the same commit b0128ce3cc2c4bee225fe0131bd93678bba6af64 I already verified and checked out: HEAD matches, working tree clean, `python3 -B test_public.py` prints PASS, and only solution.py differs from base. solution.py in the delivery workspace contains `def sort_matrix(M): return sorted(M, key=sum)`, which sorts rows by sum and is stable for ties. test_public.py and other files are unchanged. Work is complete.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 109,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-7bd8b86acabe4a9e",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:02:23+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 50.269,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-7bd8b86acabe4a9e"
+}

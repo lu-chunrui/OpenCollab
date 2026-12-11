@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/17",
+  "method": "Equal-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:22+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 82405,
+  "elapsed_s": 32.001,
+  "metrics": {
+    "run_id": "team-65aba6d00709422b80bb8e75f70c8e67",
+    "steps": 6,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution.py. The Coder implemented `def square_perimeter(a): return 4 * a` in commit 5c47dd434afc3157b3fcaf3fa394d1d5fe3d85a9 (solution.py only, 1 line changed). The Tester verified that commit: `python3 -B test_public.py` printed PASS (exit 0), the commit touched only solution.py, test_public.py was unchanged, and int/float inputs behave correctly (10→40, 2.5→10.0, 0→0, 1.25→5.0). I checked the commit out into my delivery workspace with `git checkout 5c47dd4 -- solution.py` and independently re-ran `python3 -B test_public.py` → PASS, exit 0, with `git status --short` showing only solution.py modified and test_public.py untouched. No other files were changed.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 104,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-ec691a3880244726",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:01+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 41.043,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-ec691a3880244726"
+}

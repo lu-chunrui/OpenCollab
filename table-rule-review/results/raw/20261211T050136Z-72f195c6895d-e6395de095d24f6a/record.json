@@ -1,0 +1,55 @@
+{
+  "case": "Mbpp/69",
+  "method": "Equal-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:23+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12201 of 9869 remaining tokens, leaving no output headroom",
+  "tokens": 102283,
+  "elapsed_s": 41.389,
+  "metrics": {
+    "run_id": "team-91f3e529e41e41beb50779808b2e5b3d",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Tester reports PASS on the same sha I checked out. Let me do a final confirmation that my delivery workspace matches the verified commit exactly.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "scoring": {
+    "checked": 105,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-e6395de095d24f6a",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:12+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 51.438,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-e6395de095d24f6a"
+}

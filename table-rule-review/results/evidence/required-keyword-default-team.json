@@ -1,0 +1,28 @@
+{
+  "task": "required-keyword",
+  "commit": "78ca8e37",
+  "version": "0.9.6",
+  "model": "deepseek-flash",
+  "budget_tokens": 150000,
+  "team_config": "built-in Self-Collaboration",
+  "prebuild_team": false,
+  "local_worktree_attempt": {
+    "tokens": 73366,
+    "status": "failed",
+    "tester_started": false,
+    "observation": "Dynamic child Bash was denied and Analyst could not adopt Coder changes."
+  },
+  "docker_session_attempt": {
+    "tokens": 72516,
+    "status": "failed",
+    "reason": "team cleanup or trajectory persistence failed: RuntimeError: technical scheduler cleanup failed: worktree pool release failed or timed out",
+    "host_delivery_passed": false,
+    "tester_spawn_steps": [
+      70
+    ],
+    "first_tester_pass_step": 94,
+    "first_analyst_model_call_after_pass_step": 99,
+    "analyst_tool_result_contains_pass": true,
+    "tester_respawns_after_pass": 0
+  }
+}

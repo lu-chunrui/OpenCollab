@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/69",
+  "method": "Shared-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:22+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 97252,
+  "elapsed_s": 39.236,
+  "metrics": {
+    "run_id": "team-debf79baee7947b1992659e302990fb8",
+    "steps": 6,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution.py. The Coder implemented `is_sublist` as a contiguous sliding-window slice comparison (empty sublist returns True) and committed it as c155d4b9285b2a1a711b79c827cd3e5fa196514d; the Tester checked that sha out and reported PASS (public test plus 20/20 edge cases, non-mutation, and repo integrity). I then checked the sha out into the delivery workspace myself and re-verified independently: `python3 -B test_public.py` prints PASS (exit 0), `git diff --stat HEAD` shows only `solution.py` (7 insertions, 1 deletion), and my own edge probes (empty sublist, empty list, non-contiguous, repeats, reversed, overlapping) had 0 failures with inputs unmutated. test_public.py and all other files are unchanged.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 105,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-eabb1e3692d249e4",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:09+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 48.216,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-eabb1e3692d249e4"
+}

@@ -1,0 +1,89 @@
+{
+  "case": "required-keyword",
+  "method": "Team",
+  "repeat": 1,
+  "started_at": "2026-12-11T04:15:26+00:00",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "550dbc7ac07a2f1def6cb1bbe2faa6fd803f7f9a0398ee95cb45d070259c2ef5",
+  "final_head_tree": "843526c88f9db90de388b66a2ae56502e925da52",
+  "grading_inputs": [
+    -20,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    5,
+    12,
+    100
+  ],
+  "status": "completed",
+  "reason": "None",
+  "tokens": 127665,
+  "elapsed_s": 37.38,
+  "metrics": {
+    "run_id": "team-2a2b5f977a3e437fb4c24ccffc8aa9e1",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the fix. Upstream changed a.py's helper to `read_value(value, *, bias)`, which broke the old c.py draft (`read_value(value)` → TypeError). The Coder committed the one-line fix in c.py (`return read_value(value, bias=10)`, keeping `from a import read_value`), sha 59a4db2. The Tester verified it against that commit (public test, produce_c values 10/15/0 as ints, b.py still 20, import/style constraints, only c.py changed) and flagged that master still pointed at the broken tree. I fast-forwarded master to 59a4db2 in the delivered workspace and re-ran the checks there: `python3 test_public.py` exits 0, produce_c(0/5/-10) → 10 15 0, produce_b(0) → 20, working tree clean, and the commit touches only c.py (a.py and b.py unchanged).",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value, bias=10)\n",
+  "team_seat_budget": "shared",
+  "team_delivery": "analyst",
+  "schema_version": 1,
+  "batch_id": "20261211T041526Z-bb70062a0c78",
+  "run_id": "20261211T041526Z-bb70062a0c78-dae6bb4f92f54113",
+  "entry": "main_experiment/run_main.py",
+  "finished_at": "2026-12-11T04:16:11+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 43.709,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "c.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T041526Z-bb70062a0c78-dae6bb4f92f54113"
+}

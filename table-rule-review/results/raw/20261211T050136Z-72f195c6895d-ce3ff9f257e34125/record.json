@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/108",
+  "method": "Equal-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:03:09+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 97246,
+  "elapsed_s": 33.403,
+  "metrics": {
+    "run_id": "team-7aa08de8a5af4d7caa17a2ec8ced3f22",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution.py. Coder implemented `merge_sorted_list` as `return sorted(num1 + num2 + num3)` and committed it as 09272260f7e2c2e62bb86eb36b94b25a4587eaec; Tester checked that commit out and reported PASS (public test PASS, plus empty/all-duplicate/unsorted/negative cases and no input mutation, only solution.py changed). I checked the sha out into the delivery workspace (`git checkout 0927226 -- solution.py`) and re-ran `python3 -B test_public.py` myself: PASS, exit 0. Staged diff is solution.py only (1 insertion, 1 deletion); test_public.py is unchanged. Duplicates are preserved and caller lists are not mutated.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 121,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-ce3ff9f257e34125",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:50+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 43.181,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-ce3ff9f257e34125"
+}

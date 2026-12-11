@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/95",
+  "method": "Shared-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:03:02+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 131472,
+  "elapsed_s": 44.747,
+  "metrics": {
+    "run_id": "team-b15d1e48e7ae424fb824fcc5a28fc0e2",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "No change needed. The Tester re-confirmed PASS on the already-delivered commit 63a4165d3fd00d67c961d96033df51a0cbfefa41 (public test PASS, 10 edge cases OK, only solution.py modified, clean tree). The delivery workspace remains checked out at that commit with solution.py implementing Find_Min_Length as min(len(inner) for inner in lst). Work is complete and verified.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 108,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-5e2f98b590934654",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:53+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 54.229,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-5e2f98b590934654"
+}

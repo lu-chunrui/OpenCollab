@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/12",
+  "method": "Shared-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:01:36+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 79911,
+  "elapsed_s": 35.322,
+  "metrics": {
+    "run_id": "team-ac1d739cf6824986b7f5febd652e54db",
+    "steps": 6,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered solution.py in the Analyst workspace by checking out the Coder's commit bbaeee890bfa7055d8a3f0392ce64effc47695b9. The implementation is `def sort_matrix(M): return sorted(M, key=sum)` — Python's sorted is stable, so equal-sum rows keep their original order.\n\nVerification evidence: the Tester reported PASS on that exact sha (public test printed PASS, exit 0; ad-hoc checks for stability with 4 equal-sum rows, empty matrix, single row, negatives, and no in-place mutation all OK; `git show --stat` shows only solution.py changed, test_public.py and .gitignore untouched). I re-ran it myself in the delivery workspace after checkout: `python3 -B test_public.py` printed PASS (exit 0), `git diff --stat HEAD~1 HEAD` shows only solution.py (1 insertion, 1 deletion), diff of test_public.py/.gitignore is empty, and direct calls return the expected results including stable ordering and `[]` for an empty matrix. Working tree is clean with no stray files.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 109,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-5c46645fe5c84785",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:02:18+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 45.443,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-5c46645fe5c84785"
+}

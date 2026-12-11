@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/95",
+  "method": "Equal-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:03:01+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 90642,
+  "elapsed_s": 39.192,
+  "metrics": {
+    "run_id": "team-2bf4d79b5d7849ecbd8ef07b14261590",
+    "steps": 6,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution. Coder implemented `Find_Min_Length` as `return min(len(x) for x in lst)` in commit 1baf4323ed6cdd159f70c61515820cace52d9874; I checked that commit out into the delivery workspace (`git checkout <sha> -- solution.py`). Tester verified the same commit: `python3 -B test_public.py` prints PASS (exit 0), plus edge cases (empty inner lists -> 0, single list, equal lengths, shortest in middle, no mutation/identity preserved). I independently re-ran the public test in the delivery tree (PASS) and confirmed `git status` shows only solution.py modified — test_public.py and all other files unchanged, no stray artifacts.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 108,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-84f4496340f04e81",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:48+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 48.287,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-84f4496340f04e81"
+}

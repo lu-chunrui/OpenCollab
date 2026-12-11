@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/108",
+  "method": "Shared-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:03:19+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 80923,
+  "elapsed_s": 33.651,
+  "metrics": {
+    "run_id": "team-7acaf416c5534e2c87a4f3041d38bfa1",
+    "steps": 5,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution. The Coder implemented `merge_sorted_list` in solution.py as `return sorted(list(num1) + list(num2) + list(num3))` — concatenate and sort, which keeps duplicates and does not assume sorted inputs — and committed it as 264196278f90158e93d9afb241b6f0d44ca81d25. The Tester verified that commit: `python3 -B test_public.py` printed PASS (exit 0), the reference case matched exactly (two 24s and two 25s preserved), edge cases (empty lists, all-duplicates, negatives, tuples) were correct, and only solution.py differs from the base commit. I then checked the sha out into the delivery workspace and independently re-ran `python3 -B test_public.py` → PASS, exit 0, with a clean working tree and test_public.py/.gitignore unchanged.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 121,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-48c2e38bcca64f46",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:58+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 41.605,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-48c2e38bcca64f46"
+}

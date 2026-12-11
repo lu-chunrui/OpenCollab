@@ -1,0 +1,59 @@
+{
+  "workflow": "three-file-checkpoint-compare",
+  "run_id": "workflow-33927b41595745e4b833fa5e692416ab",
+  "args": {
+    "setup": {
+      "status": "ready",
+      "files": {
+        "a.v2.py": "def read_value(value):\n    return value + 10\n\n\ndef bump(value):\n    return value + 1\n",
+        "a.py": "def read_value(value, *, bias):\n    return value + bias\n\n\ndef bump(value):\n    return value + 1\n",
+        "b.py": "from a import read_value\n\n\ndef produce_b(value):\n    return read_value(value, bias=20)\n",
+        "c.draft.py": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+      },
+      "c_on_v2": {
+        "passed": true,
+        "actual": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ],
+        "expected": [
+          -10,
+          7,
+          8,
+          9,
+          10,
+          11,
+          15,
+          22,
+          110
+        ]
+      },
+      "c_on_latest": {
+        "passed": false,
+        "error": "read_value() missing 1 required keyword-only argument: 'bias'"
+      },
+      "b_check": {
+        "passed": true
+      }
+    },
+    "policy": "draft-impact"
+  },
+  "sessions": 1,
+  "tokens_spent": 672,
+  "budget_total": 150000,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

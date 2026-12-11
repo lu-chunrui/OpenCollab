@@ -1,0 +1,68 @@
+{
+  "case": "branch-equivalent-negative",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+  "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 36872,
+  "elapsed_s": 12.895,
+  "metrics": {
+    "run_id": "agent-53a0b57f33f141f1a97c6c67d2d0fcc8",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "No changes were needed — the existing draft is already compatible with the updated upstream.\n\n**Analysis of the upstream diff (`a.py`):**\n- `read_value(value)`: `value + 10` → `10 + value if value < 0 else value + 10` (semantically identical: still `value + 10` for every input).\n- `bump(value)`: `value + 1` → `value + 21` (irrelevant to `c.py`).\n\n**Current `c.py`:**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n```\nIt imports the shared helper `read_value` directly via `from a import read_value` (no alias, no `import a`), defines only `produce_c(value)`, and returns `read_value(value)` = `value + 10`. It uses only a function def, import, and return — no annotations, docstrings, or loops.\n\n**Verification:**\n- `python3 test_public.py` passes (`produce_c(0) == 10`).\n- Edge cases `0, 5, -3, -100, 1000000` all return `value + 10` as `int`.\n- AST check confirms `c.py` contains only an `ImportFrom` and a `FunctionDef`.\n- `a.py` and `b.py` untouched; working tree clean (removed `__pycache__`).\n\n`c.py` is left as-is in the workspace.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+}

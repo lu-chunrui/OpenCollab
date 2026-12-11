@@ -1,0 +1,91 @@
+{
+  "case": "edge-behavior-minus-two",
+  "arm": "Duo",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+  "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 34618,
+  "elapsed_s": 23.274,
+  "metrics": {
+    "run_id": "workflow-25287e939296482396ca251592174e2e",
+    "steps": 10,
+    "sessions": 2,
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": {
+    "status": "done",
+    "submission_mode": "working_tree",
+    "winner": "B",
+    "selection_reason": "only-b-nonempty",
+    "judge_used": false,
+    "judge_result": null,
+    "adopted": "B",
+    "adoption_attempts": [
+      "B"
+    ],
+    "shared_public_command": "",
+    "candidates": {
+      "A": {
+        "kind": "minimal-root-cause-coder",
+        "nonempty": false,
+        "diff_bytes": 0,
+        "changed_paths": [],
+        "public_command": "",
+        "public_test_records": []
+      },
+      "B": {
+        "kind": "cross-component-contract-coder",
+        "nonempty": true,
+        "diff_bytes": 224,
+        "changed_paths": [
+          "c.py"
+        ],
+        "public_command": "",
+        "public_test_records": []
+      }
+    },
+    "tokens_spent": 34618,
+    "prompt_revision": 8
+  },
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import bump\n\n\ndef produce_c(value):\n    return bump(value) - 4\n"
+}

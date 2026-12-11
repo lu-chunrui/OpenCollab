@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/69",
+  "method": "Equal-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:30+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 104952,
+  "elapsed_s": 42.448,
+  "metrics": {
+    "run_id": "team-132869af57ce4960823c3f0f920c0126",
+    "steps": 6,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution.py into the Analyst workspace by checking out the Coder's commit 2a3f0ef5df0dcd46907ab96a8c1d6bce946a3510 (`git checkout <sha> -- solution.py`).\n\nImplementation: `is_sublist(l, s)` returns True for an empty `s`, otherwise scans `range(len(l)-n+1)` comparing `l[i:i+n] == s` element-wise — a contiguous, order- and duplicate-sensitive match; longer sublists correctly return False.\n\nEvidence (my own runs, not just teammate reports):\n- `python3 -B test_public.py` -> PASS, exit=0.\n- `git diff --quiet <sha> -- solution.py` -> IDENTICAL (delivered file is exactly the verified commit's version).\n- `git diff --quiet HEAD -- test_public.py .gitignore` -> UNCHANGED (test and other files untouched; only solution.py is modified/staged).\n- 12 independent edge cases (empty sublist incl. ([],[]), non-contiguous [3,7], duplicates [1,1,2]/[1,2], whole-list match, backtracking [1,2,1,2,3]/[1,2,3], reversed order, nested lists) -> all ok.\n\nTester independently reported PASS on the same sha (public test PASS, 31/31 edge cases, only solution.py changed).",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 105,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-0f9550c90e024c87",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:19+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 52.752,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-0f9550c90e024c87"
+}

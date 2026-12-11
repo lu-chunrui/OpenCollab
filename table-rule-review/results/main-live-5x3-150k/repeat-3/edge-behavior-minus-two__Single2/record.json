@@ -1,0 +1,68 @@
+{
+  "case": "edge-behavior-minus-two",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+  "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 44143,
+  "elapsed_s": 14.419,
+  "metrics": {
+    "run_id": "agent-b6164be7c2d44f0abd0bb2be61b5fffc",
+    "steps": 8,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The fix is verified. Only `c.py` was modified; `a.py` and `b.py` are untouched.\n\n**What changed in `c.py`:** The upstream `read_value` now returns `value + 15` when `value == -2` (instead of `value + 10`). The old draft simply returned `read_value(value)`, which produced `13` for `-2` instead of the required `8`. The revised `produce_c` still calls the shared helper `read_value` (imported via `from a import read_value`, no alias), then subtracts `5` in the `-2` case to restore the required `value + 10` result.\n\n**Verification:**\n- `python3 test_public.py` passes.\n- `produce_c(v) == v + 10` holds for all integers `-50..50`, including the `-2` edge case (`produce_c(-2) == 8`).\n- AST check confirms a single `from a import read_value` import and only `produce_c` defined; no annotations, docstrings, or loops.\n- `git status` shows only `c.py` modified.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    result = read_value(value)\n    if value == -2:\n        result = result - 5\n    return result\n"
+}

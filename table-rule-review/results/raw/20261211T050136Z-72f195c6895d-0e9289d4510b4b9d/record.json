@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/11",
+  "method": "Shared-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:01:36+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 131146,
+  "elapsed_s": 48.987,
+  "metrics": {
+    "run_id": "team-fe8cb412542f4d5eb056d2225a87efc6",
+    "steps": 9,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution. The Coder implemented `remove_Occ(s, ch)` in commit a7481f0 (removes first and last occurrence; single occurrence removed once; absent char returns s unchanged) and I checked it out into the delivery workspace with `git checkout a7481f0 -- solution.py`. The Tester independently verified that commit (PASS, plus exhaustive small-alphabet and 20k random differential tests, and confirmed only solution.py changed). I re-verified in the delivery workspace myself: `python3 -B test_public.py` prints PASS with exit 0, and 17 hand edge cases (single occurrence, absent char, empty string, length-1, two/three occurrences) all pass. `git diff --name-status fbdd70e` shows only solution.py modified; test_public.py and .gitignore are unchanged and no stray files remain.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 106,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-0e9289d4510b4b9d",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:02:30+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 57.239,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-0e9289d4510b4b9d"
+}

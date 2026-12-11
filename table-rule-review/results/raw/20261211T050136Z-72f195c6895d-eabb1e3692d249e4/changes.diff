@@ -1,0 +1,14 @@
+diff --git a/solution.py b/solution.py
+index ac4f2cb..32f7722 100644
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,8 @@
+ def is_sublist(l, s):
+-    raise NotImplementedError
++    n, m = len(l), len(s)
++    if m == 0:
++        return True
++    for i in range(n - m + 1):
++        if l[i:i + m] == s:
++            return True
++    return False

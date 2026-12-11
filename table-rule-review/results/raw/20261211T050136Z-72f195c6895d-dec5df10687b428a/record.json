@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/17",
+  "method": "Shared-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:18+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 71605,
+  "elapsed_s": 33.754,
+  "metrics": {
+    "run_id": "team-d25e79ee7b8d4393bf99ed4df82828f8",
+    "steps": 5,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution.py. The Coder implemented `square_perimeter(a)` as `return 4 * a` (no int coercion, so floats stay floats) in commit ef289961e382dfbcfd1abbcd926c6eaa6571c571, touching only solution.py. The Tester verified that exact sha: `python3 -B test_public.py` printed PASS (exit 0), edge cases 0->0, 2.5->10.0 (float preserved), 1->4, -3->-12, 1000000->4000000 all correct with no NotImplementedError, and `git diff 86732eb HEAD` showed only solution.py changed with test_public.py and .gitignore byte-identical. I checked the sha out into the delivery workspace and independently re-ran `python3 -B test_public.py`, which printed PASS (exit 0); `git status` shows only solution.py modified. Test and other files are unchanged.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 104,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-dec5df10687b428a",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:00+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 43.595,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-dec5df10687b428a"
+}

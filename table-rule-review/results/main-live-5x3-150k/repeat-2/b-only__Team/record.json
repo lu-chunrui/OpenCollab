@@ -1,0 +1,58 @@
+{
+  "case": "b-only",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+  "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11613 of 7660 remaining tokens, leaving no output headroom",
+  "tokens": 98107,
+  "elapsed_s": 34.588,
+  "metrics": {
+    "run_id": "team-db4fda10b2944276b619cf59f4f3ce39",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Checked out the Coder's commit 9ff137c (tree byte-identical to dfb15dd — the c.py draft was already correct, so no edit was needed). Verified in the delivered tree: c.py is `from a import read_value` + `def produce_c(value): return read_value(value)`; a.py/b.py unchanged from HEAD (git diff dfb15dd --stat empty); `python3 test_public.py` passes; produce_c(0)=10, produce_c(5)=15, produce_c(-10)=0, produce_c(100)=110. Upstream's only change was bump() +1→+2, which c.py does not use. Tester's independent verification was still pending when I finished; my own evidence above is the basis for the pass claim.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst"
+}

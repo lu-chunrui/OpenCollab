@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-8c7f0ae01bff4356",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "case": "Mbpp/11",
+  "method": "Equal-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:01:36+00:00",
+  "finished_at": "2026-12-11T05:02:21+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12405 of 10074 remaining tokens, leaving no output headroom",
+  "tokens": 103981,
+  "api_tokens": null,
+  "elapsed_s": 40.299,
+  "wall_elapsed_s": 48.461,
+  "passed": true,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-8c7f0ae01bff4356",
+  "archive_error": null,
+  "artifacts": [
+    "changes.diff",
+    "record.json",
+    "runtime.log",
+    "trace.tar",
+    "workspace.tar"
+  ]
+}

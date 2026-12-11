@@ -1,0 +1,68 @@
+{
+  "case": "b-only",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "3fcf636c4ce596fc89fe679ccf773593820cea0b20ba5232460f1a683a620702",
+  "final_head_tree": "e23014fc93600f93ea70e5550ccc477035e80fa7",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 26976,
+  "elapsed_s": 9.935,
+  "metrics": {
+    "run_id": "agent-802a707166624af69311f98ba174754d",
+    "steps": 7,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The existing draft `c.py` is already correct against the latest `a.py`, so no revision was needed.\n\nVerification:\n- `git diff HEAD~1 HEAD -- a.py` shows the only upstream change was `bump` (`value + 1` → `value + 2`); `read_value` still returns `value + 10`.\n- `c.py` imports `read_value` directly via `from a import read_value` (no alias, no other imports), defines only `produce_c(value)`, and returns `read_value(value)` = `value + 10`.\n- `python3 test_public.py` passes, and spot checks give `produce_c(5) == 15`, `produce_c(-3) == 7`.\n- `a.py` and `b.py` untouched; working tree clean (no stray files).",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+}

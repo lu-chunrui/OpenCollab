@@ -1,6 +1,6 @@
 # main-live-5x1-100k
 # task method repeat
-# source = three-file-results/main-live-5x1-100k.json [runs]
+# source = results/three-file-results/main-live-5x1-100k.json [runs]
 # arms = ["Single2","Duo","Team","draft-impact"]
 # repeats = 1
 # framework = "OpenCollab 0.9.6"

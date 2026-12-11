@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/95",
+  "method": "Shared-after",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:03:07+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 81437,
+  "elapsed_s": 31.864,
+  "metrics": {
+    "run_id": "team-c405aa586eae4b95b0394aa13b360a5e",
+    "steps": 6,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Delivered the verified solution.py. The Coder implemented `Find_Min_Length(lst)` as `min(len(inner) for inner in lst)` in commit 3c9234f9c3a7985c55019d78566f8c973b1887ab; I checked that commit out into the delivery workspace (`git checkout <sha> -- solution.py`). The Tester reported PASS for that commit, and I re-verified independently: `python3 -B test_public.py` prints PASS with exit 0, and direct edge-case calls ([[1],[1,2]]→1, [[1,2],[1,2,3],[1,2,3,4]]→2, [[3,3,3],[4,4,4,4]]→3, [[1,2,3],[]]→0, [[]]→0, [[1,2,3]]→3) all match. `git status` shows only solution.py modified; test_public.py and other files are unchanged.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 108,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": true,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-1d53a1fa1bce422f",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:47+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 41.715,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-1d53a1fa1bce422f"
+}

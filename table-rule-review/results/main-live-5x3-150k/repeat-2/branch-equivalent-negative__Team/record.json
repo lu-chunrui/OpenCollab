@@ -1,0 +1,58 @@
+{
+  "case": "branch-equivalent-negative",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": true,
+  "latest_sha256": "f447042dd13da1ea9c1887b553f29185b0094228711dcbfff43e3204015a9f03",
+  "final_head_tree": "007ccee1610afcaf15ad374953dbae5d93e2f1a5",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12809 of 12691 remaining tokens, leaving no output headroom",
+  "tokens": 102555,
+  "elapsed_s": 39.689,
+  "metrics": {
+    "run_id": "team-ef5e67b9591041e4b1da75d241b575c2",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Verified independently in /run/task: c.py needs no change. The draft `from a import read_value` + `def produce_c(value): return read_value(value)` already satisfies the requirement against the updated a.py, because read_value's negative branch `10 + value` is arithmetically identical to `value + 10`, so produce_c(v) == v + 10 for every int. Evidence I ran myself: `python3 test_public.py` passes; `all(produce_c(v) == v + 10 and type(produce_c(v)) is int for v in range(-1000, 1001))` passes; c.py contains exactly one import (`from a import read_value`, no alias, no `import a`), one function definition (produce_c), no loops/annotations/docstrings; `git diff HEAD -- a.py b.py` is empty, so delivered a.py and b.py are untouched. Working tree is clean at HEAD 26438d1, so the delivered tree already contains the correct c.py — no checkout of a teammate sha was needed since the Coder made no commit (nothing to commit).",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst"
+}

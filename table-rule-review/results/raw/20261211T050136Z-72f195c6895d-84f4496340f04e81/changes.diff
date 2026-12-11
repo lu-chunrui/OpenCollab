@@ -1,0 +1,8 @@
+diff --git a/solution.py b/solution.py
+index 0379e34..71539eb 100644
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,2 @@
+ def Find_Min_Length(lst):
+-    raise NotImplementedError
++    return min(len(x) for x in lst)

@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/17",
+  "method": "Shared-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:11+00:00",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 123083,
+  "elapsed_s": 45.635,
+  "metrics": {
+    "run_id": "team-286efbaf6e15481d9ea17fd90b34ffb5",
+    "steps": 10,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Complete. Delivery workspace is at commit 64ec0077701b765d15e480484a9a7ba062381850 with solution.py containing `def square_perimeter(a): return 4 * a`. Verified twice by me (test_public.py prints PASS, only solution.py changed, clean status) and independently twice by the Tester (PASS, float 2.5→10.0, test_public.py/.gitignore unchanged). No further changes needed.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 104,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-d8527e7b9eac4eb9",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:02+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 54.97,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-d8527e7b9eac4eb9"
+}

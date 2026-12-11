@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "created_at": "2026-12-11T05:01:36+00:00",
+  "settings": {
+    "dataset": "MBPP+ v0.2.0, 6 selected tasks",
+    "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "budget": 150000,
+    "model": "deepseek-flash",
+    "timeout_s": 180,
+    "temperature": 0.2,
+    "parallel": 8,
+    "serialized_turns": true,
+    "team_delivery": "analyst",
+    "before_base": "500ea571b5ebce3ea52576735dee146bb547d9f2",
+    "experimental_fix_modes": [
+      "equal",
+      "shared"
+    ]
+  },
+  "runs": [
+    {
+      "case": "Mbpp/11",
+      "method": "Equal-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/11",
+      "method": "Equal-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/11",
+      "method": "Shared-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/11",
+      "method": "Shared-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Equal-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Shared-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Shared-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Equal-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Shared-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Shared-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Equal-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Equal-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Shared-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Equal-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Equal-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Shared-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Equal-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Equal-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Shared-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Shared-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Equal-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Shared-before",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Shared-after",
+      "repeat": 1
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Equal-before",
+      "repeat": 1
+    }
+  ]
+}

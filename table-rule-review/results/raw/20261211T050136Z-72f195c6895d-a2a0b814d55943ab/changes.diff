@@ -1,0 +1,8 @@
+diff --git a/solution.py b/solution.py
+index 74f80ae..c62cdeb 100644
+--- a/solution.py
++++ b/solution.py
+@@ -1,2 +1,2 @@
+ def square_perimeter(a):
+-    raise NotImplementedError
++    return 4 * a

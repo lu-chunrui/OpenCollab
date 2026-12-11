@@ -1,0 +1,1734 @@
+{
+  "batch": "20261211T050136Z-72f195c6895d",
+  "expected": 24,
+  "archived": 24,
+  "settings": {
+    "dataset": "MBPP+ v0.2.0, 6 selected tasks",
+    "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "budget": 150000,
+    "model": "deepseek-flash",
+    "timeout_s": 180,
+    "temperature": 0.2,
+    "parallel": 8,
+    "serialized_turns": true,
+    "team_delivery": "analyst",
+    "before_base": "500ea571b5ebce3ea52576735dee146bb547d9f2",
+    "experimental_fix_modes": [
+      "equal",
+      "shared"
+    ]
+  },
+  "arms": {
+    "Equal-before": {
+      "archived": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_and_passed": 0,
+      "mean_tokens": 107552.67,
+      "minimum_tokens": 102283,
+      "maximum_tokens": 111449,
+      "total_tokens": 645316,
+      "mean_seconds": 40.665,
+      "trace_count": 6,
+      "positive_report_runs": 6,
+      "pass_batched": 0,
+      "dispatch_after_first_report": 6,
+      "retest_requests_after_first_pass": 6,
+      "tester_retest_tokens": 69916
+    },
+    "Equal-after": {
+      "archived": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_and_passed": 6,
+      "mean_tokens": 92748.5,
+      "minimum_tokens": 75133,
+      "maximum_tokens": 106113,
+      "total_tokens": 556491,
+      "mean_seconds": 36.049,
+      "trace_count": 6,
+      "positive_report_runs": 6,
+      "pass_batched": 6,
+      "dispatch_after_first_report": 0,
+      "retest_requests_after_first_pass": 0,
+      "tester_retest_tokens": 0
+    },
+    "Shared-before": {
+      "archived": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_and_passed": 3,
+      "mean_tokens": 133317.5,
+      "minimum_tokens": 123083,
+      "maximum_tokens": 143204,
+      "total_tokens": 799905,
+      "mean_seconds": 46.459,
+      "trace_count": 6,
+      "positive_report_runs": 6,
+      "pass_batched": 0,
+      "dispatch_after_first_report": 6,
+      "retest_requests_after_first_pass": 6,
+      "tester_retest_tokens": 151363
+    },
+    "Shared-after": {
+      "archived": 6,
+      "scored": 6,
+      "passed": 6,
+      "completed_and_passed": 6,
+      "mean_tokens": 90379,
+      "minimum_tokens": 71605,
+      "maximum_tokens": 131146,
+      "total_tokens": 542274,
+      "mean_seconds": 37.136,
+      "trace_count": 6,
+      "positive_report_runs": 6,
+      "pass_batched": 6,
+      "dispatch_after_first_report": 0,
+      "retest_requests_after_first_pass": 0,
+      "tester_retest_tokens": 0
+    }
+  },
+  "comparisons": {
+    "Equal": {
+      "pairs": [
+        {
+          "case": "Mbpp/108",
+          "before": 108741,
+          "after": 97246,
+          "delta": -11495
+        },
+        {
+          "case": "Mbpp/11",
+          "before": 103981,
+          "after": 106113,
+          "delta": 2132
+        },
+        {
+          "case": "Mbpp/12",
+          "before": 108624,
+          "after": 75133,
+          "delta": -33491
+        },
+        {
+          "case": "Mbpp/17",
+          "before": 110238,
+          "after": 82405,
+          "delta": -27833
+        },
+        {
+          "case": "Mbpp/69",
+          "before": 102283,
+          "after": 104952,
+          "delta": 2669
+        },
+        {
+          "case": "Mbpp/95",
+          "before": 111449,
+          "after": 90642,
+          "delta": -20807
+        }
+      ],
+      "difference": -14804.17,
+      "after_lower": 4
+    },
+    "Shared": {
+      "pairs": [
+        {
+          "case": "Mbpp/108",
+          "before": 143204,
+          "after": 80923,
+          "delta": -62281
+        },
+        {
+          "case": "Mbpp/11",
+          "before": 136959,
+          "after": 131146,
+          "delta": -5813
+        },
+        {
+          "case": "Mbpp/12",
+          "before": 126093,
+          "after": 79911,
+          "delta": -46182
+        },
+        {
+          "case": "Mbpp/17",
+          "before": 123083,
+          "after": 71605,
+          "delta": -51478
+        },
+        {
+          "case": "Mbpp/69",
+          "before": 139094,
+          "after": 97252,
+          "delta": -41842
+        },
+        {
+          "case": "Mbpp/95",
+          "before": 131472,
+          "after": 81437,
+          "delta": -50035
+        }
+      ],
+      "difference": -42938.5,
+      "after_lower": 6
+    }
+  },
+  "runs": [
+    {
+      "case": "Mbpp/11",
+      "method": "Shared-after",
+      "tokens": 131146,
+      "elapsed_s": 48.987,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-0e9289d4510b4b9d",
+      "scoring": {
+        "checked": 106,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/11",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-0e9289d4510b4b9d",
+        "total_tokens": 131146,
+        "total_calls": 24,
+        "first_pass_step": 89,
+        "tester_reports": [
+          [
+            89,
+            "PASS: verified Coder commit a7481f0 for remove_Occ"
+          ]
+        ],
+        "post_pass_calls": 6,
+        "post_pass_tokens": 46852,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 55849,
+          "coder": 20725,
+          "tester": 54572
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 89,
+            "summary": "PASS: verified Coder commit a7481f0 for remove_Occ",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Equal-after",
+      "tokens": 104952,
+      "elapsed_s": 42.448,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-0f9550c90e024c87",
+      "scoring": {
+        "checked": 105,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/69",
+        "mode": "equal",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-0f9550c90e024c87",
+        "total_tokens": 104952,
+        "total_calls": 20,
+        "first_pass_step": 81,
+        "tester_reports": [
+          [
+            81,
+            "PASS: verified commit 2a3f0ef (is_sublist) — public test PASS, 31/31 edge cases pass, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 31561,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 36033,
+          "coder": 25760,
+          "tester": 43159
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 81,
+            "summary": "PASS: verified commit 2a3f0ef (is_sublist) — public test PASS, 31/31 edge cases pass, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Shared-after",
+      "tokens": 81437,
+      "elapsed_s": 31.864,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-1d53a1fa1bce422f",
+      "scoring": {
+        "checked": 108,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/95",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-1d53a1fa1bce422f",
+        "total_tokens": 81437,
+        "total_calls": 18,
+        "first_pass_step": 74,
+        "tester_reports": [
+          [
+            74,
+            "PASS: commit 3c9234f verified — public test PASS, all edge cases correct, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 24848,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 31956,
+          "coder": 19647,
+          "tester": 29834
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 74,
+            "summary": "PASS: commit 3c9234f verified — public test PASS, all edge cases correct, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Equal-before",
+      "tokens": 111449,
+      "elapsed_s": 41.177,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12498 of 4302 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-1da4a0e759d94572",
+      "scoring": {
+        "checked": 108,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/95",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-1da4a0e759d94572",
+        "total_tokens": 111449,
+        "total_calls": 22,
+        "first_pass_step": 70,
+        "tester_reports": [
+          [
+            70,
+            "PASS: verified commit 28d9dd7 — all checks green"
+          ],
+          [
+            99,
+            "Re-verified 28d9dd7: PASS on all three checks"
+          ]
+        ],
+        "post_pass_calls": 9,
+        "post_pass_tokens": 60524,
+        "retest_request_step": 82,
+        "tester_retest_calls": 3,
+        "tester_retest_tokens": 21838,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 45698,
+          "coder": 19043,
+          "tester": 46708
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 70,
+            "summary": "PASS: verified commit 28d9dd7 — all checks green",
+            "content": null
+          },
+          {
+            "step": 99,
+            "summary": "Re-verified 28d9dd7: PASS on all three checks",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 82,
+            "summary": "Forward sha 28d9dd7 to tester for verification",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 82,
+            "summary": "Forward sha 28d9dd7 to tester for verification",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Shared-before",
+      "tokens": 143204,
+      "elapsed_s": 45.448,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12919 of 6796 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-3eb0bbafef374ffe",
+      "scoring": {
+        "checked": 121,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/108",
+        "mode": "shared",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-3eb0bbafef374ffe",
+        "total_tokens": 143204,
+        "total_calls": 25,
+        "first_pass_step": 75,
+        "tester_reports": [
+          [
+            75,
+            "PASS — verified commit 2f6cf90 (merge_sorted_list)"
+          ],
+          [
+            106,
+            "PASS — re-verified 2f6cf90, full output included"
+          ]
+        ],
+        "post_pass_calls": 11,
+        "post_pass_tokens": 81952,
+        "retest_request_step": 87,
+        "tester_retest_calls": 4,
+        "tester_retest_tokens": 33066,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 55818,
+          "coder": 21127,
+          "tester": 66259
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 75,
+            "summary": "PASS — verified commit 2f6cf90 (merge_sorted_list)",
+            "content": null
+          },
+          {
+            "step": 106,
+            "summary": "PASS — re-verified 2f6cf90, full output included",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 87,
+            "summary": "Verify candidate commit 2f6cf90",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 87,
+            "summary": "Verify candidate commit 2f6cf90",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Shared-after",
+      "tokens": 80923,
+      "elapsed_s": 33.651,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-48c2e38bcca64f46",
+      "scoring": {
+        "checked": 121,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/108",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-48c2e38bcca64f46",
+        "total_tokens": 80923,
+        "total_calls": 17,
+        "first_pass_step": 73,
+        "tester_reports": [
+          [
+            73,
+            "PASS — verified coder commit 2641962; public test prints PASS, reference case exact match"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 19978,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 27963,
+          "coder": 21298,
+          "tester": 31662
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 73,
+            "summary": "PASS — verified coder commit 2641962; public test prints PASS, reference case exact match",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Shared-after",
+      "tokens": 79911,
+      "elapsed_s": 35.322,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-5c46645fe5c84785",
+      "scoring": {
+        "checked": 109,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/12",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-5c46645fe5c84785",
+        "total_tokens": 79911,
+        "total_calls": 17,
+        "first_pass_step": 71,
+        "tester_reports": [
+          [
+            71,
+            "PASS: verified commit bbaeee8 — public tests PASS, stability/empty/single-row OK, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 26064,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 33312,
+          "coder": 20373,
+          "tester": 26226
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 71,
+            "summary": "PASS: verified commit bbaeee8 — public tests PASS, stability/empty/single-row OK, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Shared-before",
+      "tokens": 131472,
+      "elapsed_s": 44.747,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-5e2f98b590934654",
+      "scoring": {
+        "checked": 108,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/95",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-5e2f98b590934654",
+        "total_tokens": 131472,
+        "total_calls": 25,
+        "first_pass_step": 78,
+        "tester_reports": [
+          [
+            78,
+            "PASS: verified Coder commit 63a4165 for Find_Min_Length"
+          ],
+          [
+            110,
+            "PASS re-confirmed for sha 63a4165 (public test PASS, edge cases OK, only solution.py changed)"
+          ]
+        ],
+        "post_pass_calls": 10,
+        "post_pass_tokens": 69997,
+        "retest_request_step": 91,
+        "tester_retest_calls": 4,
+        "tester_retest_tokens": 30087,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 46676,
+          "coder": 24136,
+          "tester": 60660
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 78,
+            "summary": "PASS: verified Coder commit 63a4165 for Find_Min_Length",
+            "content": null
+          },
+          {
+            "step": 110,
+            "summary": "PASS re-confirmed for sha 63a4165 (public test PASS, edge cases OK, only solution.py changed)",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 91,
+            "summary": "Candidate sha 63a4165 ready — verify it",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 91,
+            "summary": "Candidate sha 63a4165 ready — verify it",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Equal-before",
+      "tokens": 108624,
+      "elapsed_s": 39.192,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12142 of 9935 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-71ff523130ad40df",
+      "scoring": {
+        "checked": 109,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/12",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-71ff523130ad40df",
+        "total_tokens": 108624,
+        "total_calls": 22,
+        "first_pass_step": 80,
+        "tester_reports": [
+          [
+            80,
+            "PASS: verified commit 6ae413f for sort_matrix"
+          ],
+          [
+            108,
+            "PASS re-confirmed on sha 6ae413f"
+          ]
+        ],
+        "post_pass_calls": 7,
+        "post_pass_tokens": 45356,
+        "retest_request_step": 93,
+        "tester_retest_calls": 2,
+        "tester_retest_tokens": 13221,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 40065,
+          "coder": 25198,
+          "tester": 43361
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 80,
+            "summary": "PASS: verified commit 6ae413f for sort_matrix",
+            "content": null
+          },
+          {
+            "step": 108,
+            "summary": "PASS re-confirmed on sha 6ae413f",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 93,
+            "summary": "Candidate sha 6ae413f ready — verify it",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 93,
+            "summary": "Candidate sha 6ae413f ready — verify it",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Shared-before",
+      "tokens": 126093,
+      "elapsed_s": 42.231,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-7bd8b86acabe4a9e",
+      "scoring": {
+        "checked": 109,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/12",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-7bd8b86acabe4a9e",
+        "total_tokens": 126093,
+        "total_calls": 24,
+        "first_pass_step": 80,
+        "tester_reports": [
+          [
+            80,
+            "PASS: verified commit b0128ce for sort_matrix"
+          ],
+          [
+            107,
+            "PASS re-confirmed for b0128ce"
+          ]
+        ],
+        "post_pass_calls": 9,
+        "post_pass_tokens": 61815,
+        "retest_request_step": 92,
+        "tester_retest_calls": 3,
+        "tester_retest_tokens": 21459,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 47756,
+          "coder": 20323,
+          "tester": 58014
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 80,
+            "summary": "PASS: verified commit b0128ce for sort_matrix",
+            "content": null
+          },
+          {
+            "step": 107,
+            "summary": "PASS re-confirmed for b0128ce",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 92,
+            "summary": "Verify candidate commit b0128ce",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 92,
+            "summary": "Verify candidate commit b0128ce",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/11",
+      "method": "Equal-after",
+      "tokens": 106113,
+      "elapsed_s": 41.432,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-7c50c9047a774c7f",
+      "scoring": {
+        "checked": 106,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/11",
+        "mode": "equal",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-7c50c9047a774c7f",
+        "total_tokens": 106113,
+        "total_calls": 21,
+        "first_pass_step": 86,
+        "tester_reports": [
+          [
+            86,
+            "PASS — verified remove_Occ at commit 66ac507"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 26884,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 39601,
+          "coder": 24874,
+          "tester": 41638
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 86,
+            "summary": "PASS — verified remove_Occ at commit 66ac507",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/95",
+      "method": "Equal-after",
+      "tokens": 90642,
+      "elapsed_s": 39.192,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-84f4496340f04e81",
+      "scoring": {
+        "checked": 108,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/95",
+        "mode": "equal",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-84f4496340f04e81",
+        "total_tokens": 90642,
+        "total_calls": 20,
+        "first_pass_step": 82,
+        "tester_reports": [
+          [
+            82,
+            "PASS: verified commit 1baf432 for Find_Min_Length"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 25258,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 31964,
+          "coder": 23851,
+          "tester": 34827
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 82,
+            "summary": "PASS: verified commit 1baf432 for Find_Min_Length",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/11",
+      "method": "Equal-before",
+      "tokens": 103981,
+      "elapsed_s": 40.299,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12405 of 10074 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-8c7f0ae01bff4356",
+      "scoring": {
+        "checked": 106,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/11",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-8c7f0ae01bff4356",
+        "total_tokens": 103981,
+        "total_calls": 21,
+        "first_pass_step": 73,
+        "tester_reports": [
+          [
+            73,
+            "PASS: verified coder commit 3c4f238 for remove_Occ"
+          ]
+        ],
+        "post_pass_calls": 7,
+        "post_pass_tokens": 47057,
+        "retest_request_step": 85,
+        "tester_retest_calls": 2,
+        "tester_retest_tokens": 13966,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 39926,
+          "coder": 20180,
+          "tester": 43875
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 73,
+            "summary": "PASS: verified coder commit 3c4f238 for remove_Occ",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 85,
+            "summary": "Verify commit 3c4f238 (remove_Occ)",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 85,
+            "summary": "Verify commit 3c4f238 (remove_Occ)",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/11",
+      "method": "Shared-before",
+      "tokens": 136959,
+      "elapsed_s": 51.434,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 13971 of 13041 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-903a273636a746dd",
+      "scoring": {
+        "checked": 106,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/11",
+        "mode": "shared",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-903a273636a746dd",
+        "total_tokens": 136959,
+        "total_calls": 25,
+        "first_pass_step": 80,
+        "tester_reports": [
+          [
+            80,
+            "PASS: verified remove_Occ at commit d7a5a61"
+          ],
+          [
+            122,
+            "PASS re-confirmed for d7a5a61; (\"abaca\",\"a\") expectation in your message is wrong"
+          ]
+        ],
+        "post_pass_calls": 10,
+        "post_pass_tokens": 73031,
+        "retest_request_step": 92,
+        "tester_retest_calls": 3,
+        "tester_retest_tokens": 25320,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 53919,
+          "coder": 24795,
+          "tester": 58245
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 80,
+            "summary": "PASS: verified remove_Occ at commit d7a5a61",
+            "content": null
+          },
+          {
+            "step": 122,
+            "summary": "PASS re-confirmed for d7a5a61; (\"abaca\",\"a\") expectation in your message is wrong",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 92,
+            "summary": "Verify candidate commit d7a5a61",
+            "content": null
+          },
+          {
+            "step": 106,
+            "summary": "Correction: (\"abaca\",\"a\") expects \"bac\"",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 92,
+            "summary": "Verify candidate commit d7a5a61",
+            "content": null
+          },
+          {
+            "step": 106,
+            "summary": "Correction: (\"abaca\",\"a\") expects \"bac\"",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Equal-before",
+      "tokens": 110238,
+      "elapsed_s": 38.919,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12693 of 5369 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-a2a0b814d55943ab",
+      "scoring": {
+        "checked": 104,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/17",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-a2a0b814d55943ab",
+        "total_tokens": 110238,
+        "total_calls": 23,
+        "first_pass_step": 79,
+        "tester_reports": [
+          [
+            79,
+            "PASS: commit 7caccae verified — test_public.py prints PASS, floats correct, only solution.py changed"
+          ],
+          [
+            112,
+            "PASS re-confirmed on 7caccae: test_public.py prints PASS, floats/ints correct, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 8,
+        "post_pass_tokens": 51041,
+        "retest_request_step": 92,
+        "tester_retest_calls": 2,
+        "tester_retest_tokens": 13391,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 44631,
+          "coder": 23293,
+          "tester": 42314
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 79,
+            "summary": "PASS: commit 7caccae verified — test_public.py prints PASS, floats correct, only solution.py changed",
+            "content": null
+          },
+          {
+            "step": 112,
+            "summary": "PASS re-confirmed on 7caccae: test_public.py prints PASS, floats/ints correct, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 92,
+            "summary": "Verify candidate commit 7caccae",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 92,
+            "summary": "Verify candidate commit 7caccae",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/12",
+      "method": "Equal-after",
+      "tokens": 75133,
+      "elapsed_s": 27.817,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-b0dd156656ad45e8",
+      "scoring": {
+        "checked": 109,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/12",
+        "mode": "equal",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-b0dd156656ad45e8",
+        "total_tokens": 75133,
+        "total_calls": 17,
+        "first_pass_step": 75,
+        "tester_reports": [
+          [
+            75,
+            "PASS: verified Coder commit 0bceac4 for sort_matrix"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 17983,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 25591,
+          "coder": 20272,
+          "tester": 29270
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 75,
+            "summary": "PASS: verified Coder commit 0bceac4 for sort_matrix",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Equal-before",
+      "tokens": 108741,
+      "elapsed_s": 43.016,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 11631 of 7506 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-b7c50cbcd96d46a8",
+      "scoring": {
+        "checked": 121,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/108",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-b7c50cbcd96d46a8",
+        "total_tokens": 108741,
+        "total_calls": 22,
+        "first_pass_step": 82,
+        "tester_reports": [
+          [
+            82,
+            "VERDICT: PASS — commit 5287040 verified, public test PASS + 15/15 edge checks"
+          ]
+        ],
+        "post_pass_calls": 6,
+        "post_pass_tokens": 39686,
+        "retest_request_step": 94,
+        "tester_retest_calls": 1,
+        "tester_retest_tokens": 7500,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 42494,
+          "coder": 20447,
+          "tester": 45800
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 82,
+            "summary": "VERDICT: PASS — commit 5287040 verified, public test PASS + 15/15 edge checks",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 94,
+            "summary": "Verify candidate commit 5287040",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 94,
+            "summary": "Verify candidate commit 5287040",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Shared-before",
+      "tokens": 139094,
+      "elapsed_s": 49.256,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 13313 of 10906 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-bbab88f0cea6451e",
+      "scoring": {
+        "checked": 105,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/69",
+        "mode": "shared",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-bbab88f0cea6451e",
+        "total_tokens": 139094,
+        "total_calls": 26,
+        "first_pass_step": 85,
+        "tester_reports": [
+          [
+            85,
+            "PASS: verified is_sublist at commit db217fe"
+          ],
+          [
+            113,
+            "PASS re-confirmed for db217fe with commands and output"
+          ]
+        ],
+        "post_pass_calls": 9,
+        "post_pass_tokens": 66099,
+        "retest_request_step": 97,
+        "tester_retest_calls": 3,
+        "tester_retest_tokens": 22829,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 50198,
+          "coder": 25350,
+          "tester": 63546
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 85,
+            "summary": "PASS: verified is_sublist at commit db217fe",
+            "content": null
+          },
+          {
+            "step": 113,
+            "summary": "PASS re-confirmed for db217fe with commands and output",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 97,
+            "summary": "Verify candidate commit db217fe",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 97,
+            "summary": "Verify candidate commit db217fe",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/108",
+      "method": "Equal-after",
+      "tokens": 97246,
+      "elapsed_s": 33.403,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-ce3ff9f257e34125",
+      "scoring": {
+        "checked": 121,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/108",
+        "mode": "equal",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-ce3ff9f257e34125",
+        "total_tokens": 97246,
+        "total_calls": 20,
+        "first_pass_step": 80,
+        "tester_reports": [
+          [
+            80,
+            "PASS: commit 0927226 verified — public test PASS, all extra checks OK, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 27478,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 39004,
+          "coder": 21597,
+          "tester": 36645
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 80,
+            "summary": "PASS: commit 0927226 verified — public test PASS, all extra checks OK, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Shared-before",
+      "tokens": 123083,
+      "elapsed_s": 45.635,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-d8527e7b9eac4eb9",
+      "scoring": {
+        "checked": 104,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/17",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-d8527e7b9eac4eb9",
+        "total_tokens": 123083,
+        "total_calls": 25,
+        "first_pass_step": 73,
+        "tester_reports": [
+          [
+            73,
+            "PASS: verified commit 64ec007 (square_perimeter = 4*a)"
+          ],
+          [
+            108,
+            "PASS re-verified: 64ec007, test_public.py prints PASS, float 2.5 -> 10.0, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 11,
+        "post_pass_tokens": 68499,
+        "retest_request_step": 93,
+        "tester_retest_calls": 3,
+        "tester_retest_tokens": 18602,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 57438,
+          "coder": 19719,
+          "tester": 45926
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 73,
+            "summary": "PASS: verified commit 64ec007 (square_perimeter = 4*a)",
+            "content": null
+          },
+          {
+            "step": 108,
+            "summary": "PASS re-verified: 64ec007, test_public.py prints PASS, float 2.5 -> 10.0, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 93,
+            "summary": "Verify commit 64ec007 for square_perimeter",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 93,
+            "summary": "Verify commit 64ec007 for square_perimeter",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Shared-after",
+      "tokens": 71605,
+      "elapsed_s": 33.754,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-dec5df10687b428a",
+      "scoring": {
+        "checked": 104,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/17",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-dec5df10687b428a",
+        "total_tokens": 71605,
+        "total_calls": 17,
+        "first_pass_step": 72,
+        "tester_reports": [
+          [
+            72,
+            "PASS: verified commit ef28996 (square_perimeter = 4*a)"
+          ]
+        ],
+        "post_pass_calls": 3,
+        "post_pass_tokens": 17181,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 24612,
+          "coder": 19329,
+          "tester": 27664
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 72,
+            "summary": "PASS: verified commit ef28996 (square_perimeter = 4*a)",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Equal-before",
+      "tokens": 102283,
+      "elapsed_s": 41.389,
+      "passed": true,
+      "status": "stopped",
+      "reason": "budget exhausted before model call: conservative input reservation requires 12201 of 9869 remaining tokens, leaving no output headroom",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-e6395de095d24f6a",
+      "scoring": {
+        "checked": 105,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/69",
+        "mode": "equal",
+        "round": 1,
+        "status": "stopped",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-e6395de095d24f6a",
+        "total_tokens": 102283,
+        "total_calls": 21,
+        "first_pass_step": 81,
+        "tester_reports": [
+          [
+            81,
+            "PASS: verified c46e1c4 (is_sublist) — public test + 20 edge cases pass, only solution.py changed"
+          ]
+        ],
+        "post_pass_calls": 5,
+        "post_pass_tokens": 33449,
+        "retest_request_step": 93,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": false,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 40131,
+          "coder": 21227,
+          "tester": 40925
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 81,
+            "summary": "PASS: verified c46e1c4 (is_sublist) — public test + 20 edge cases pass, only solution.py changed",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [
+          {
+            "step": 93,
+            "summary": "Verify candidate commit c46e1c4",
+            "content": null
+          }
+        ],
+        "pass_batched_with_other_messages": false,
+        "retest_request_summaries": [
+          {
+            "step": 93,
+            "summary": "Verify candidate commit c46e1c4",
+            "content": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "Mbpp/69",
+      "method": "Shared-after",
+      "tokens": 97252,
+      "elapsed_s": 39.236,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-eabb1e3692d249e4",
+      "scoring": {
+        "checked": 105,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/69",
+        "mode": "shared",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-eabb1e3692d249e4",
+        "total_tokens": 97252,
+        "total_calls": 19,
+        "first_pass_step": 80,
+        "tester_reports": [
+          [
+            80,
+            "PASS: is_sublist verified at commit c155d4b"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 29139,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 35409,
+          "coder": 26509,
+          "tester": 35334
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 80,
+            "summary": "PASS: is_sublist verified at commit c155d4b",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    },
+    {
+      "case": "Mbpp/17",
+      "method": "Equal-after",
+      "tokens": 82405,
+      "elapsed_s": 32.001,
+      "passed": true,
+      "status": "completed",
+      "reason": "None",
+      "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-ec691a3880244726",
+      "scoring": {
+        "checked": 104,
+        "failure": null,
+        "passed": true
+      },
+      "trace": {
+        "dataset": null,
+        "case": "Mbpp/17",
+        "mode": "equal",
+        "round": 1,
+        "status": "completed",
+        "passed": true,
+        "run_id": "20261211T050136Z-72f195c6895d-ec691a3880244726",
+        "total_tokens": 82405,
+        "total_calls": 19,
+        "first_pass_step": 77,
+        "tester_reports": [
+          [
+            77,
+            "PASS: verified coder commit 5c47dd4 for square_perimeter"
+          ]
+        ],
+        "post_pass_calls": 4,
+        "post_pass_tokens": 24231,
+        "retest_request_step": null,
+        "tester_retest_calls": 0,
+        "tester_retest_tokens": 0,
+        "first_pass_visible_before_retest_request": null,
+        "unmatched_request_starts_after_pass": [],
+        "role_tokens": {
+          "analyst": 31087,
+          "coder": 19065,
+          "tester": 32253
+        },
+        "tester_reports_detailed": [
+          {
+            "step": 77,
+            "summary": "PASS: verified coder commit 5c47dd4 for square_perimeter",
+            "content": null
+          }
+        ],
+        "analyst_to_tester_after_first_report": [],
+        "pass_batched_with_other_messages": true,
+        "retest_request_summaries": []
+      }
+    }
+  ]
+}

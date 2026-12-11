@@ -1,0 +1,65 @@
+{
+  "case": "dual-dependency-uplift",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+  "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 11968 of 7115 remaining tokens, leaving no output headroom",
+  "tokens": 125791,
+  "elapsed_s": 48.292,
+  "metrics": {
+    "run_id": "team-17514f3057bc4fa4829bb06a4a2fbbbc",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Checked out the Coder's commit 4f591ae for c.py into the workspace. c.py is now `from a import read_value` + `produce_c(value) -> read_value(value)`. My own checks pass: test_public.py exits 0, produce_c gives 10/15/0/110 for 0/5/-10/100, b.py still returns 4, a.py and b.py unchanged vs HEAD. Asked the Tester to independently verify; awaiting its report.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst"
+}

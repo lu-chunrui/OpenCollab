@@ -1,0 +1,48 @@
+{
+  "case": "Mbpp/69",
+  "method": "Shared-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:33+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 13313 of 10906 remaining tokens, leaving no output headroom",
+  "tokens": 139094,
+  "elapsed_s": 49.256,
+  "metrics": {
+    "run_id": "team-f9208735280f493f9ed57dc052a42316",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "The Tester's re-confirmation matches my own check. The work is already delivered; I'll just verify the delivery workspace is still in the verified state.",
+  "failures": [],
+  "passed": true,
+  "scoring": {
+    "checked": 105,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "shared",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-bbab88f0cea6451e",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:28+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 59.038,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-bbab88f0cea6451e"
+}

@@ -1,0 +1,68 @@
+{
+  "case": "edge-behavior-minus-two",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "7fd059343a397ee15ef61ef5d57e45f5fb80a6d6ae6cb6656f9f64976b9a1f11",
+  "final_head_tree": "2016dfd5ee9a5ba17af218b64daf408a07e28fb4",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 50031,
+  "elapsed_s": 12.647,
+  "metrics": {
+    "run_id": "agent-7fa04ffa149b4c4fbc725214a57244bb",
+    "steps": 9,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The change is complete and verified.\n\n**What I found:** The upstream diff changed `a.py`'s `read_value` to `return value + 15 if value == -2 else value + 10`. The draft `c.py` called `read_value(value)` directly, so it returned `value + 15` for `value == -2` instead of the required `value + 10`.\n\n**Change (only `c.py`):**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    fix = {True: -5, False: 0}\n    return read_value(value) + fix[value == -2]\n```\n\nIt still imports the shared helper via `from a import read_value` (no alias) and calls it, and compensates for the upstream `-2` special case using only a dict subscript, assignment, and simple integer arithmetic — no annotations, docstrings, loops, or other imports. `a.py` and `b.py` are untouched.\n\n**Verification:** `python3 test_public.py` passes, and `produce_c(v) == v + 10` (as `int`) holds for `-100, -3, -2, -1, 0, 1, 5, 100`. `git status` shows only `c.py` modified.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    fix = {True: -5, False: 0}\n    return read_value(value) + fix[value == -2]\n"
+}

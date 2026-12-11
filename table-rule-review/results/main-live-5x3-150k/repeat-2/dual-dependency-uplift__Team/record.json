@@ -1,0 +1,65 @@
+{
+  "case": "dual-dependency-uplift",
+  "arm": "Team",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+  "final_head_tree": "0b465316b2daef392d6c60f7cdb34aa09fcab5dc",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12050 of 6318 remaining tokens, leaving no output headroom",
+  "tokens": 116244,
+  "elapsed_s": 40.946,
+  "metrics": {
+    "run_id": "team-c8fb74678963486d85078cf7051eeeaa",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "The Coder's commit is checked out and I've verified it myself. Let me confirm the Tester's independent verdict before closing.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n",
+  "team_seat_budget": "equal",
+  "team_delivery": "analyst"
+}

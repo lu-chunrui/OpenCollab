@@ -1,0 +1,19 @@
+{
+  "workflow": "duo",
+  "run_id": "workflow-da442ba45d09463f916d438ba274a235",
+  "args": {
+    "goal": "上游已经提交更新。c.py 是基于上一版 a.py 起草的调用代码。检查当前草稿，必要时只修订 c.py，兼容最新 a.py。produce_c(value) 必须调用 a.py 中的共享助手，并返回整数 value + 10。 只提交 Python 源码，不要用 Markdown 代码块。只用简短的函数、赋值、条件、返回、简单整数加减和字典下标。不要添加注解、文档字符串或循环。上游助手的定义只放在 a.py。b.py 和 c.py 必须用 from a import 助手名（无别名）直接导入并调用助手，并分别只定义 produce_b(value) 或 produce_c(value)。不能使用 import a 或其他导入。 不改变已交付的 a.py 和 b.py。上游差异见 git diff HEAD~1 HEAD -- a.py；可运行 python3 test_public.py。在工作区交付正确的 c.py，原草稿正确时可以保留。",
+    "submission_mode": "working_tree"
+  },
+  "sessions": 2,
+  "tokens_spent": 57188,
+  "budget_total": 150000,
+  "status": "completed",
+  "reason": null,
+  "failure_type": null,
+  "evidence_complete": true,
+  "trace_enabled": true,
+  "tracer_write_error": null,
+  "tracer_dropped_steps": 0,
+  "tracer_failure": null
+}

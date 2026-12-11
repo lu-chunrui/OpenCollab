@@ -1,0 +1,55 @@
+{
+  "case": "Mbpp/12",
+  "method": "Equal-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:01:36+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12142 of 9935 remaining tokens, leaving no output headroom",
+  "tokens": 108624,
+  "elapsed_s": 39.192,
+  "metrics": {
+    "run_id": "team-e79c3438e9674574a4f020c469790234",
+    "steps": 7,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Done and verified. The Coder implemented `sort_matrix(M)` as `return sorted(M, key=sum)` in commit 6ae413f6a91ef61179544571fd71b97afb105cc5; Python's `sorted` is stable, so rows with equal sums keep their original relative order. I checked that sha out into the delivery workspace (`git checkout <sha> -- solution.py`), where `git status` shows only solution.py modified, `test_public.py` is unchanged, and `python3 -B test_public.py` prints PASS. The Tester independently verified the same commit: public test PASS plus probes for tie stability (including multi-tie), negative values with empty rows, single row, empty matrix, and no input mutation — all PASS, with the diff vs base touching only solution.py. No defects found.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "scoring": {
+    "checked": 109,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-71ff523130ad40df",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:02:22+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 49.546,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-71ff523130ad40df"
+}

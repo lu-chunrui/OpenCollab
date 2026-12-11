@@ -1,0 +1,68 @@
+{
+  "case": "dual-dependency-uplift",
+  "arm": "Single2",
+  "sdk_token_budget": 150000,
+  "draft_c": "from a import read_value, bump\n\n\ndef produce_c(value):\n    return read_value(value) + bump(value) - (value + 1)\n",
+  "draft_passes_old": true,
+  "draft_passes_new": false,
+  "latest_sha256": "697f8be3912ceede6d7fbc7acddfb72fbec8937fc245b1980e60a684262a025b",
+  "final_head_tree": "6559286eae8de80001d203ad4cb6c69674393740",
+  "status": "completed",
+  "reason": "None",
+  "tokens": 49311,
+  "elapsed_s": 12.813,
+  "metrics": {
+    "run_id": "agent-c381432fee034afc959fa9b5e3d28c15",
+    "steps": 9,
+    "outcome": "completed",
+    "phase": "done",
+    "terminal_reason": "completed",
+    "markup_recovered": 0,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null,
+    "agent_profile": "single2",
+    "agent_tool_names": [
+      "bash",
+      "file_read",
+      "file_write",
+      "apply_patch",
+      "git_diff",
+      "grep"
+    ]
+  },
+  "output": "The change is complete and verified.\n\n**What I found:** The upstream diff changed `a.py`'s `bump` from `value + 1` to `value + 4`. The draft `c.py` computed `read_value(value) + bump(value) - (value + 1)`, which under the new upstream yields `value + 13` instead of the required `value + 10`.\n\n**Fix (only `c.py`):**\n```python\nfrom a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n```\n`read_value(value)` is the shared helper in `a.py` and already returns `value + 10`, so `produce_c` calls it directly. This satisfies all constraints: `from a import` with no alias, no other imports, only a short function with a return, no annotations/docstrings/loops, and `a.py`/`b.py` untouched.\n\n**Verification:** `python3 test_public.py` passes, and edge checks (`0, 1, -5, 100`) confirm `produce_c(v) == v + 10` as an `int`. `git status` shows only `c.py` modified; no stray files remain.",
+  "failures": [],
+  "passed": true,
+  "c_check": {
+    "passed": true,
+    "actual": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ],
+    "expected": [
+      -10,
+      7,
+      8,
+      9,
+      10,
+      11,
+      15,
+      22,
+      110
+    ]
+  },
+  "upstream_preserved": true,
+  "b_preserved": true,
+  "final_c": "from a import read_value\n\n\ndef produce_c(value):\n    return read_value(value)\n"
+}

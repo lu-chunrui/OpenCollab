@@ -1,0 +1,55 @@
+{
+  "case": "Mbpp/17",
+  "method": "Equal-before",
+  "repeat": 1,
+  "started_at": "2026-12-11T05:02:21+00:00",
+  "status": "stopped",
+  "reason": "budget exhausted before model call: conservative input reservation requires 12693 of 5369 remaining tokens, leaving no output headroom",
+  "tokens": 110238,
+  "elapsed_s": 38.919,
+  "metrics": {
+    "run_id": "team-e784b96998494f419d08709d809ccc45",
+    "steps": 8,
+    "sessions": 3,
+    "session_quiesced": true,
+    "environment_owned": false,
+    "environment_cleanup_quiesced": null,
+    "environment_quiesced": null,
+    "cleanup_quiesced": null,
+    "execution_quiesced": null
+  },
+  "output": "Done and verified. The Coder implemented `def square_perimeter(a): return 4 * a` in solution.py and committed it as 7caccae29559abcdf7d9a720a7dcc099a22bfae9; I checked that sha out into the delivery workspace, so the delivered tree is exactly that commit (HEAD = 7caccae, working tree clean, no untracked/ignored files). Verification evidence: my own run of `python3 -B test_public.py` prints PASS (exit 0), and the Tester independently reported PASS on the same sha — test_public.py PASS, int cases (10->40, 5->20, 4->16) and float cases (2.5->10.0, 0.5->2.0, 0.1->0.4) correct, NotImplementedError gone, signature unchanged, and `git diff --name-status` shows only solution.py modified with test_public.py byte-identical to the stub. No other files were touched.",
+  "failures": [
+    {
+      "label": "tester",
+      "exception_type": "AgentStopped",
+      "status_code": null,
+      "provider_error_type": null
+    }
+  ],
+  "passed": true,
+  "scoring": {
+    "checked": 104,
+    "failure": null,
+    "passed": true
+  },
+  "team_seat_budget": "equal",
+  "inbox_fix": false,
+  "schema_version": 1,
+  "batch_id": "20261211T050136Z-72f195c6895d",
+  "run_id": "20261211T050136Z-72f195c6895d-a2a0b814d55943ab",
+  "entry": "main_experiment/mbpp_team/run_mbpp_team.py",
+  "finished_at": "2026-12-11T05:03:07+00:00",
+  "api_tokens": null,
+  "wall_elapsed_s": 48.271,
+  "score": 1,
+  "audit": {
+    "scope": "final_git_workspace",
+    "changed_paths": [
+      "solution.py"
+    ],
+    "outside_allowed_paths": [],
+    "runtime_access": null
+  },
+  "raw_dir": "results/raw/20261211T050136Z-72f195c6895d-a2a0b814d55943ab"
+}

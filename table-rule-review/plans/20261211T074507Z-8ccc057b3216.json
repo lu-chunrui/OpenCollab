@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T074507Z-8ccc057b3216",
+  "entry": "main_experiment/run_live_dependency.py",
+  "created_at": "2026-12-11T07:45:07+00:00",
+  "settings": {
+    "model": "deepseek-flash",
+    "dataset": "final-main-five-repeat-2",
+    "temperature": 0.2,
+    "budget": 150000,
+    "timeout_s": 180,
+    "plan_only": false,
+    "c_notification_revision": "file-audit-rename-guidance-in-notice",
+    "c_acceptance": "committed-upstream-public-check-one-repair",
+    "upstream_publisher": "scripted B commit during registered C checkpoint"
+  },
+  "runs": [
+    {
+      "case": "b-only",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "required-keyword",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "edge-behavior-minus-two",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "branch-equivalent-negative",
+      "method": "live-dependency",
+      "repeat": 1
+    },
+    {
+      "case": "dual-dependency-uplift",
+      "method": "live-dependency",
+      "repeat": 1
+    }
+  ]
+}
