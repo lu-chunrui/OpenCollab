@@ -8,10 +8,10 @@ Dependency Checkpoint 研究的是上游代码在协作中途变化时，下游�
 | --- | --- |
 | 自主设计与端到端实现 | 输入是旧版上游、B 的变更和 C 的任务。输出为通知记录和最终的下游代码。验收检查返回值、类型、共享助手的实际使用，以及已交付文件是否保持原样。[项目实现](table-rule-review/live_dependency.py) · [运行入口](table-rule-review/main_experiment/run_live_dependency.py) · [通知与补修测试](table-rule-review/tests/test_live_dependency.py) |
 | 对照实验 | 五道代表题覆盖无关变更、必填参数、边界变化、等价改写和双依赖。主实验比较 Single2、Duo V8、Team 与 Dependency Checkpoint，保存通过数、耗时和模型 token。五题主对照每组每题每档一次。另有 Team 两道关键题每个预算模式三次的独立重复，以及 Shared 修复后的同题重复。[五题计划](table-rule-review/plans/main-live-5x1-150k.txt) · [重复对照](table-rule-review/results/team-budget-key-2x2x3-150k/summary.json) · [单次运行索引](table-rule-review/results/runs.jsonl) |
-| 框架问题与复现 | 预建 Team 中，Tester 已发出的 PASS 可能在 Analyst 开始模型调用时仍留在收件箱，从而触发重复验收。模型是否重派取决于它看到的上下文。无隔离 Bash 的观察属于另行记录的实验配置限制。[版本、时序与影响](#预建-team-的验收消息交付缺陷与-token-增量) · [原版默认 Team 对照](table-rule-review/results/evidence/required-keyword-default-team.json) |
-| 改进与回归 | Shared 预建 Team 在进入模型调用前合批交付已排队消息。最小离线用例控制 Coder 和 Tester 的消息先后，断言 Analyst 首轮同时看到交接和 PASS，且只运行一轮。框架代码通过固定版本外部安装，改动作为补丁保存在项目仓库。[调度器补丁](table-rule-review/framework-patches/prebuilt-team-inbox-batching.patch) · [回归测试](table-rule-review/framework-patches/prebuilt-team-inbox-batching.patch) · [Shared 同题对照](table-rule-review/results/evidence/20261211T041526Z-bb70062a0c78/shared-inbox-rerun-comparison.json) · [MBPP+ 对照](table-rule-review/results/evidence/20261211T050136Z-72f195c6895d/mbpp-team-comparison.json) |
+| 框架问题与复现 | 预建 Team 中，Tester 已发出的 PASS 可能在 Analyst 开始模型调用时仍留在收件箱，从而触发重复验收。模型是否重派取决于它看到的上下文。本次 Team 实验也出现了 Bash 调用问题。在共享容器中，Tester 通过 Bash 进入了 Analyst 的工作区并运行测试。另一次复跑中，Tester 切换分支后，交付目录中的代码回到了旧版，公开测试再次失败。[Bash 调用实验记录](#从验收通过记录发现工作区越界) · [版本、时序与影响](#预建-team-的验收消息交付缺陷与-token-增量) · [原版默认 Team 对照](table-rule-review/results/evidence/required-keyword-default-team.json) |
+| 改进与回归 | Shared 预建 Team 在进入模型调用前合批交付已排队消息。最小离线用例控制 Coder 和 Tester 的消息先后，断言 Analyst 首轮同时看到交接和 PASS，且只运行一轮。框架代码通过固定版本外部安装，改动作为补丁保存在项目仓库。[调度器补丁](table-rule-review/framework-patches/prebuilt-team-inbox-batching.patch) · [回归测试](table-rule-review/tests/) · [Shared 同题对照](table-rule-review/results/evidence/20261211T041526Z-bb70062a0c78/shared-inbox-rerun-comparison.json) · [MBPP+ 对照](table-rule-review/results/evidence/20261211T050136Z-72f195c6895d/mbpp-team-comparison.json) |
 
-**交付进度。** [项目仓库](https://github.com/lu-chunrui/OpenCollab) 是本地配置的远程地址。本地改进的 GitHub 提交链接及上游 Issue 或补充反馈链接待登记。15 万 token 五题主对照已补齐每题每种方法三次，见[三次重复结果](#15-万-token-主实验三次重复)。
+ [项目仓库](https://github.com/lu-chunrui/OpenCollab) 是本地配置的远程地址。预建 Team 消息延迟问题复现步骤、运行记录和改进方案见[上游 Issue 草稿](table-rule-review/issue-drafts/prebuilt-team-message-delivery.md)。15 万 token 五题主对照已补齐每题每种方法三次，见[三次重复结果](#15-万-token-主实验三次重复)。
 
 ## 研究动机
 
@@ -397,7 +397,8 @@ PY
 .
 ├── table-rule-review/               Dependency Checkpoint 实验项目
 │   ├── config/                      Team 配置与本地模型环境示例
-│   ├── framework-patches/           框架补丁及基线参考文件
+│   ├── framework-patches/           Team 收件箱消息批量交付补丁及修复前参考文件
+│   ├── issue-drafts/                上游 Issue 草稿，链接运行记录与时序证据
 │   ├── requirements.txt             固定 OpenCollab 外部依赖 commit
 │   ├── live_dependency.py           最终版：登记依赖、筛选变更、验收与补修
 │   ├── live_dependency_cases.py     中途通知实验题库
@@ -422,4 +423,4 @@ PY
     └── lu/                          baseline 和 shared 镜像构建材料
 ~~~
 
-查阅 Team 消息交付问题可从[补丁](table-rule-review/framework-patches/prebuilt-team-inbox-batching.patch)、[回归测试](table-rule-review/tests/)和[项目配置](table-rule-review/config/team.collab.yaml)进入。容器构建和挂载步骤见[Docker 使用说明](docker/README.md)。
+`issue-drafts/` 保存待提交的上游问题草稿。预建 Team 消息交付问题见[Issue 草稿](table-rule-review/issue-drafts/prebuilt-team-message-delivery.md)。Team 在共享容器中启用 `allow_unisolated_shell=True` 时的 Bash 跨工作区访问，见[工作区越界记录](#从验收通过记录发现工作区越界)。收件箱补丁及回归参考见[补丁](table-rule-review/framework-patches/prebuilt-team-inbox-batching.patch)、[测试](table-rule-review/tests/)和[Team 配置](table-rule-review/config/team.collab.yaml)。容器构建和挂载步骤见[Docker 使用说明](docker/README.md)。
